@@ -235,12 +235,12 @@ export const DEMOS: Record<string, () => ReactNode> = {
     </div>
   ),
   badge: () => (
-    <div className="flex gap-2">
+    <Card className="flex-row flex-wrap gap-2 rounded-2xl p-5">
       <Badge>Aktif</Badge>
       <Badge variant="secondary">Taslak</Badge>
       <Badge variant="outline">Bekliyor</Badge>
       <Badge variant="destructive">Süresi doldu</Badge>
-    </div>
+    </Card>
   ),
   card: () => (
     <Card className="w-full max-w-sm gap-2 rounded-2xl p-6">
@@ -313,11 +313,18 @@ export const DEMOS: Record<string, () => ReactNode> = {
     </InputOTP>
   ),
   alert: () => (
-    <Alert className="max-w-md">
-      <Bell />
-      <AlertTitle>Aboneliğin 5 gün sonra bitiyor</AlertTitle>
-      <AlertDescription>Yenilemeyi açarsan kesinti olmaz.</AlertDescription>
-    </Alert>
+    <div className="flex w-full max-w-md flex-col gap-3">
+      <Alert>
+        <Bell />
+        <AlertTitle>Aboneliğin 5 gün sonra bitiyor</AlertTitle>
+        <AlertDescription>Yenilemeyi açarsan kesinti olmaz.</AlertDescription>
+      </Alert>
+      <Alert variant="destructive">
+        <Bell />
+        <AlertTitle>Ödeme alınamadı</AlertTitle>
+        <AlertDescription>Kartını güncellemezsen abonelik bugün biter.</AlertDescription>
+      </Alert>
+    </div>
   ),
   'alert-dialog': () => (
     <AlertDialog>
@@ -432,10 +439,12 @@ export const DEMOS: Record<string, () => ReactNode> = {
     </Toggle>
   ),
   'toggle-group': () => (
-    <ToggleGroup type="single" defaultValue="desktop">
-      <ToggleGroupItem value="desktop">Masaüstü</ToggleGroupItem>
-      <ToggleGroupItem value="mobile">Mobil</ToggleGroupItem>
-    </ToggleGroup>
+    <Card className="rounded-2xl p-5">
+      <ToggleGroup type="single" defaultValue="desktop">
+        <ToggleGroupItem value="desktop">Masaüstü</ToggleGroupItem>
+        <ToggleGroupItem value="mobile">Mobil</ToggleGroupItem>
+      </ToggleGroup>
+    </Card>
   ),
   avatar: () => (
     <div className="flex gap-2">

@@ -49,8 +49,17 @@ console.log(
     `\n${list.join(' ')}`,
 );
 if (flag === '--dry' || !list.length) process.exit(0);
+// Kept items can still arrive as another item's dependency; put them back afterwards.
+const keptFiles = new Map();
+for (const n of keep)
+  for (const dir of ['src/shared/ui/primitives', 'src/shared/ui/react', 'src/shared/hooks'])
+    for (const ext of ['.tsx', '.ts']) {
+      const f = path.join(project, dir, n + ext);
+      if (fs.existsSync(f)) keptFiles.set(f, fs.readFileSync(f));
+    }
 execFileSync(
   'npx',
   ['shadcn@latest', 'add', ...list.map((n) => `@nuven/${n}`), '--overwrite', '--yes'],
   { cwd: project, stdio: 'inherit' },
 );
+for (const [f, buf] of keptFiles) fs.writeFileSync(f, buf);

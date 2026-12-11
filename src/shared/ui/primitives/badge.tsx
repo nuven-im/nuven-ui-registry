@@ -10,10 +10,11 @@ const badgeVariants = cva(
     variants: {
       variant: {
         default: 'border-transparent bg-primary text-primary-foreground',
-        secondary: 'border-transparent bg-secondary text-secondary-foreground',
+        /** Grey: for white cards and tables. */
+        secondary: 'border-transparent bg-background text-foreground',
         destructive:
           'border-transparent bg-destructive text-destructive-foreground',
-        outline: 'border-border text-foreground',
+        outline: 'border-border bg-card text-foreground',
       },
     },
     defaultVariants: { variant: 'default' },
