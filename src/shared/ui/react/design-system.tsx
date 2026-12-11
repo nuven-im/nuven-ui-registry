@@ -23,7 +23,7 @@ import { cn } from '@/shared/lib/utils';
 
 /**
  * Section component to wrap content in a section element.
- * Default rhythm is the site's section spacing; override it with `className` (e.g. `py-14`).
+ * Default rhythm is the site's section spacing (--section-y); override it with `className` (e.g. `py-14`).
  * Every other prop (`aria-labelledby`, `data-*`, …) is passed through to the element.
  */
 export const Section = ({
@@ -40,9 +40,11 @@ export const Section = ({
   <section
     data-flush={flush || undefined}
     className={cn(
-      'relative py-[clamp(4.5rem,10vw,8rem)]',
+      // Spacing is the site's: set --section-y (and --section-flush-y) in its globals.css.
+      // Marketing sites stack sections like tiles (0.625rem); panels use the default.
+      'relative py-(--section-y,clamp(4.5rem,10vw,8rem))',
       // The section above a flush one gives up most of its bottom padding.
-      '[main>&:has(+section[data-flush])]:pb-[clamp(1.5rem,3vw,2.5rem)]',
+      '[main>&:has(+section[data-flush])]:pb-(--section-flush-y,clamp(1.5rem,3vw,2.5rem))',
       flush && 'pt-0',
       className,
     )}
