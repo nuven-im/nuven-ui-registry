@@ -94,5 +94,6 @@
   "pill": "Küçük hap etiket.",
   "segmented-links": "Sayfa değiştiren segment bağlantılar (Bugün / Hafta / Ay).",
   "top-list-card": "En çok listesi kartı: sıra, ad, değer.",
-  "text-area-field": "Etiketli çok satırlı alan (Field + Textarea)."
+  "text-area-field": "Etiketli çok satırlı alan (Field + Textarea).",
+  "app-sidebar": "Panellerin kenar çubuğu: Nuven logosu ve ürün adı, isteğe bağlı şirket seçici, gruplu menü. Admin, Business, Canlı Destek, Docs ve UI bunu kullanır."
 }

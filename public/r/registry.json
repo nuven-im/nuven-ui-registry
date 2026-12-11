@@ -972,6 +972,29 @@
       ]
     },
     {
+      "name": "app-sidebar",
+      "type": "registry:component",
+      "title": "App Sidebar",
+      "description": "Panellerin kenar çubuğu: Nuven logosu ve ürün adı, isteğe bağlı şirket seçici, gruplu menü. Admin, Business, Canlı Destek, Docs ve UI bunu kullanır.",
+      "categories": [
+        "nuven"
+      ],
+      "dependencies": [
+        "lucide-react@^0.545.0"
+      ],
+      "registryDependencies": [
+        "https://ui.nuven.im/r/mark.json",
+        "https://ui.nuven.im/r/sidebar.json"
+      ],
+      "files": [
+        {
+          "path": "src/shared/ui/react/app-sidebar.tsx",
+          "type": "registry:component",
+          "target": "src/shared/ui/react/app-sidebar.tsx"
+        }
+      ]
+    },
+    {
       "name": "area-chart",
       "type": "registry:component",
       "title": "Area Chart",
