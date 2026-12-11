@@ -1,0 +1,45 @@
+// Connects a Nuven project to the registry and brings its shared UI up to date:
+//   node scripts/sync.mjs ../nuven-live-chat-website [--dry]
+// 1. adds "@nuven" to the project's components.json registries;
+// 2. finds every file under src/shared/ui/{primitives,react}, src/shared/hooks and
+//    src/shared/lib/utils.ts that is also a registry item;
+// 3. runs `shadcn add @nuven/<those> --overwrite`, so they match the registry exactly.
+// Files the project has that the registry doesn't are left alone.
+import { execFileSync } from 'node:child_process';
+import fs from 'node:fs';
+import path from 'node:path';
+
+const [, , target, flag] = process.argv;
+if (!target) throw new Error('usage: node scripts/sync.mjs <project dir> [--dry]');
+const project = path.resolve(target);
+const BASE = process.env.NUVEN_UI_URL || 'https://ui.nuven.im';
+
+const registry = JSON.parse(
+  fs.readFileSync(path.join(import.meta.dirname, '..', 'registry.json'), 'utf8'),
+);
+const names = new Set(registry.items.map((i) => i.name));
+
+const cfgPath = path.join(project, 'components.json');
+const cfg = JSON.parse(fs.readFileSync(cfgPath, 'utf8'));
+cfg.registries = { ...cfg.registries, '@nuven': `${BASE}/r/{name}.json` };
+if (flag !== '--dry') fs.writeFileSync(cfgPath, JSON.stringify(cfg, null, 2) + '\n');
+
+const found = new Set();
+for (const dir of ['src/shared/ui/primitives', 'src/shared/ui/react', 'src/shared/hooks']) {
+  const abs = path.join(project, dir);
+  if (!fs.existsSync(abs)) continue;
+  for (const f of fs.readdirSync(abs)) {
+    const n = f.replace(/\.(tsx|ts)$/, '');
+    if (names.has(n)) found.add(n);
+  }
+}
+if (fs.existsSync(path.join(project, 'src/shared/lib/utils.ts'))) found.add('utils');
+
+const list = [...found].sort();
+console.log(`${path.basename(project)}: ${list.length} items\n${list.join(' ')}`);
+if (flag === '--dry' || !list.length) process.exit(0);
+execFileSync(
+  'npx',
+  ['shadcn@latest', 'add', ...list.map((n) => `@nuven/${n}`), '--overwrite', '--yes'],
+  { cwd: project, stdio: 'inherit' },
+);

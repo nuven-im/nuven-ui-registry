@@ -49,7 +49,7 @@ export function LanguageMenu({
               lang={o.lang}
               aria-current={o.current ? 'page' : undefined}
             >
-              {o.label}
+              <span className="flex-1">{o.label}</span>
               {o.current && (
                 <Check className="size-4 text-primary" aria-hidden />
               )}
