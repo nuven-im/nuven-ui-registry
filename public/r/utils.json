@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "utils",
+  "title": "Utils",
+  "description": "cn(): Tailwind sınıflarını birleştirir. Neredeyse her bileşen kullanır.",
+  "dependencies": [
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "src/shared/lib/utils.ts",
+      "content": "import { clsx, type ClassValue } from 'clsx';\nimport { twMerge } from 'tailwind-merge';\n\n/**\n * Utility function for merging and combining CSS class names with Tailwind CSS\n *\n * @description\n * A powerful utility function that combines the functionality of `clsx` and `tailwind-merge`\n * to provide intelligent CSS class name handling. This function is essential for component\n * libraries and design systems where class name conflicts and conditional styling are common.\n *\n * @rationale\n * - `clsx`: Handles conditional class names and various input formats\n * - `tailwind-merge`: Resolves Tailwind CSS class conflicts intelligently\n * - Combined: Provides the best of both worlds for robust class name management\n *\n * @functionality\n * 1. Processes conditional class names using clsx\n * 2. Resolves Tailwind CSS class conflicts using twMerge\n * 3. Returns optimized, conflict-free class string\n *\n * @param {...ClassValue[]} inputs - Variable number of class value inputs\n *   Accepts multiple formats:\n *   - Strings: \"text-red-500 bg-blue-100\"\n *   - Objects: { \"text-red-500\": isError, \"text-green-500\": isSuccess }\n *   - Arrays: [\"text-base\", condition && \"text-lg\"]\n *   - Mixed: Any combination of the above\n *\n * @returns {string} Optimized CSS class string with resolved conflicts\n *\n * @example\n * ```typescript\n * // Basic usage\n * cn(\"text-red-500\", \"bg-blue-100\")\n * // Returns: \"text-red-500 bg-blue-100\"\n *\n * // Conditional classes\n * cn(\"text-base\", isLarge && \"text-lg\", isError && \"text-red-500\")\n * // Returns: \"text-base text-lg text-red-500\" (if both conditions are true)\n *\n * // Conflict resolution\n * cn(\"text-red-500\", \"text-blue-500\")\n * // Returns: \"text-blue-500\" (last wins, conflict resolved)\n *\n * // Object syntax\n * cn({\n *   \"text-red-500\": hasError,\n *   \"text-green-500\": isSuccess,\n *   \"font-bold\": isImportant\n * })\n *\n * // Component usage\n * function Button({ className, variant, size, ...props }) {\n *   return (\n *     <button\n *       className={cn(\n *         \"inline-flex items-center justify-center rounded-md\",\n *         \"font-medium transition-colors focus-visible:outline-none\",\n *         {\n *           \"bg-primary text-primary-foreground\": variant === \"default\",\n *           \"bg-destructive text-destructive-foreground\": variant === \"destructive\",\n *           \"h-10 px-4 py-2\": size === \"default\",\n *           \"h-9 px-3\": size === \"sm\",\n *         },\n *         className\n *       )}\n *       {...props}\n *     />\n *   );\n * }\n * ```\n *\n * @performance\n * - Lightweight utility with minimal overhead\n * - Efficient class deduplication and conflict resolution\n * - No runtime CSS parsing, only string manipulation\n * - Optimized for component re-rendering scenarios\n *\n * @design_system_benefits\n * - Consistent class name handling across components\n * - Predictable conflict resolution for design tokens\n * - Seamless integration with component variant systems\n * - Enhanced developer experience with TypeScript support\n *\n * @best_practices\n * - Always place user-provided className last for proper overrides\n * - Use object syntax for complex conditional logic\n * - Combine with component variants for scalable design systems\n * - Consider memoization for frequently called scenarios\n *\n * @dependencies\n * - clsx: ^2.0.0+ for conditional class handling\n * - tailwind-merge: ^2.0.0+ for Tailwind conflict resolution\n *\n * @author Enterprise Development Team\n * @since 1.0.0\n * @version 1.0.0\n * @category Utility Functions\n * @tags css, tailwind, clsx, styling, design-system\n */\nexport function cn(...inputs: ClassValue[]): string {\n  // Combine clsx for conditional handling and twMerge for conflict resolution\n  return twMerge(clsx(inputs));\n}\n",
+      "type": "registry:lib"
+    }
+  ],
+  "categories": [
+    "lib"
+  ],
+  "type": "registry:lib"
+}

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "input",
+  "title": "Input",
+  "description": "Giriş alanı: beyaz kartta gri, gri sayfada beyaz.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ui.nuven.im/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "src/shared/ui/primitives/input.tsx",
+      "content": "import * as React from 'react';\n\nimport { cn } from '@/shared/lib/utils';\n\nfunction Input({\n  className,\n  type,\n  value,\n  size = 'default',\n  ...props\n}: { size?: 'default' | 'lg' } & Omit<React.ComponentProps<'input'>, 'size'>) {\n  return (\n    <input\n      type={type}\n      data-slot=\"input\"\n      data-size={size || 'default'}\n      {...(value !== undefined\n        ? {\n            value,\n            ...(props.onChange ? {} : { readOnly: true }),\n          }\n        : {})}\n      className={cn(\n        'flex w-full min-w-0 rounded-full border border-transparent bg-background px-4 py-1 text-base text-foreground caret-primary outline-none selection:bg-primary selection:text-primary-foreground file:inline-flex file:h-7 file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus:border-primary focus:ring-1 focus:ring-primary disabled:cursor-not-allowed disabled:opacity-50 data-[size=default]:h-11 data-[size=lg]:h-12 md:text-sm',\n        'aria-invalid:border-destructive aria-invalid:ring-destructive',\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nexport { Input };\n",
+      "type": "registry:ui"
+    }
+  ],
+  "categories": [
+    "primitives"
+  ],
+  "type": "registry:ui"
+}

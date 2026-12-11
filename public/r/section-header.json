@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "section-header",
+  "title": "Section Header",
+  "description": "Bölüm başlığı: kicker, başlık, açıklama.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ui.nuven.im/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "src/shared/ui/react/section-header.tsx",
+      "content": "import type { ReactNode } from 'react';\n\nimport { cn } from '@/shared/lib/utils';\n\n/**\n * A section's opening as a product tile, the way the home page does it: a\n * centred kicker, headline and lead on a blue (or white) panel, sitting a\n * tile's gap above the section's cards.\n */\nexport function SectionHeader({\n  id,\n  kicker,\n  title,\n  lead,\n  tone = 'blue',\n  hidden,\n  className,\n}: {\n  /** Id of the headline, for the section's `aria-labelledby`. */\n  id?: string;\n  kicker?: ReactNode;\n  title: ReactNode;\n  lead?: ReactNode;\n  tone?: 'blue' | 'white';\n  /** Keep it for screen readers only (the page title already says it). */\n  hidden?: boolean;\n  className?: string;\n}) {\n  const blue = tone === 'blue';\n  return (\n    <header\n      className={cn(\n        hidden\n          ? 'sr-only'\n          : 'mb-5 flex flex-col items-center rounded-3xl px-6 py-12 text-center sm:px-10 sm:py-16',\n        !hidden &&\n          (blue\n            ? 'bg-primary text-primary-foreground'\n            : 'bg-card text-foreground'),\n        className,\n      )}\n    >\n      {kicker && (\n        <p\n          className={cn(\n            'mb-2 text-lg font-semibold',\n            blue ? 'text-primary-foreground/85' : 'text-primary',\n          )}\n        >\n          {kicker}\n        </p>\n      )}\n      <h2\n        id={id}\n        className=\"max-w-3xl text-3xl font-semibold tracking-tight text-balance md:text-5xl\"\n      >\n        {title}\n      </h2>\n      {lead && (\n        <p\n          className={cn(\n            'mt-4 max-w-2xl text-lg text-pretty md:text-xl',\n            blue ? 'text-primary-foreground/85' : 'text-muted-foreground',\n          )}\n        >\n          {lead}\n        </p>\n      )}\n    </header>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "src/shared/ui/react/section-header.tsx"
+    }
+  ],
+  "categories": [
+    "nuven"
+  ],
+  "type": "registry:component"
+}

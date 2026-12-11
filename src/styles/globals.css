@@ -4,14 +4,44 @@
 @config '../../tailwind.config.ts';
 
 @font-face {
-  font-family: 'DM Sans';
-  src: url('/fonts/dm-sans.ttf') format('truetype');
+  font-family: 'Poppins';
+  src: url('/fonts/poppins-regular.ttf') format('truetype');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 
+@font-face {
+  font-family: 'Poppins';
+  src: url('/fonts/poppins-medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Poppins';
+  src: url('/fonts/poppins-semibold.ttf') format('truetype');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Poppins';
+  src: url('/fonts/poppins-bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 @layer base {
+  /* Photos and logos are not draggable anywhere on the site. */
+  img {
+    -webkit-user-drag: none;
+    user-select: none;
+  }
+
   * {
     border: hsl(var(--border));
   }
@@ -19,4 +49,127 @@
   body {
     @apply min-h-screen border-border bg-background font-sans text-foreground;
   }
+}
+
+@keyframes mascot-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-14px) rotate(2deg);
+  }
+}
+.mascot-float {
+  animation: mascot-float 4.5s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mascot-float {
+    animation: none;
+  }
+}
+
+/* Accordion panels stay mounted (SEO) and animate their height; keep them laid out while closed. */
+[data-slot='accordion-content'][hidden] {
+  display: block !important;
+}
+
+@keyframes nav-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.95);
+  }
+}
+
+@keyframes nav-out {
+  to {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.97);
+  }
+}
+
+/* The dropdown's icon pops in a beat after the panel opens. */
+@keyframes nav-mascot {
+  0%,
+  30% {
+    opacity: 0;
+    transform: translateY(10px) rotate(-10deg) scale(0.7);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(-3px) rotate(4deg) scale(1.06);
+  }
+}
+
+/* Clickable things show a pointer; disabled ones don't. */
+@layer base {
+  button:not(:disabled),
+  [role='button']:not([aria-disabled='true']),
+  [role='tab'],
+  [role='option'],
+  [role='menuitem'],
+  [role='menuitemcheckbox'],
+  [role='menuitemradio'],
+  [role='combobox'],
+  [role='checkbox'],
+  [role='radio'],
+  [role='switch'],
+  summary,
+  label[for],
+  select,
+  input[type='checkbox'],
+  input[type='radio'],
+  input[type='file'],
+  a[href] {
+    cursor: pointer;
+  }
+  button:disabled,
+  [aria-disabled='true'],
+  [data-disabled] {
+    cursor: not-allowed;
+  }
+}
+
+/* Help article editor: the same small subset the widget shows. */
+.prose-nuven h2 {
+  @apply mt-6 mb-2 text-xl font-semibold tracking-tight first:mt-0;
+}
+.prose-nuven h3 {
+  @apply mt-5 mb-2 text-lg font-semibold tracking-tight first:mt-0;
+}
+.prose-nuven p {
+  @apply my-3 first:mt-0;
+}
+.prose-nuven ul {
+  @apply my-3 list-disc pl-6;
+}
+.prose-nuven ol {
+  @apply my-3 list-decimal pl-6;
+}
+.prose-nuven li > p {
+  @apply my-1;
+}
+.prose-nuven a {
+  @apply font-medium text-primary underline underline-offset-4;
+}
+.prose-nuven strong {
+  @apply font-semibold;
+}
+.prose-nuven em {
+  @apply italic;
+}
+.prose-nuven blockquote {
+  @apply my-3 border-l-4 border-primary bg-background px-4 py-2;
+}
+.prose-nuven blockquote > p {
+  @apply my-1;
+}
+.prose-nuven hr {
+  @apply my-6 border-border;
+}
+.prose-nuven img {
+  @apply my-3 h-auto max-w-full rounded-xl;
+}
+.prose-nuven img.ProseMirror-selectednode {
+  @apply ring-2 ring-primary;
 }

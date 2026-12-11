@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "page-header",
+  "title": "Page Header",
+  "description": "Panel sayfa başlığı: başlık, açıklama, docs linki, sağda eylem.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ui.nuven.im/r/docs-link.json",
+    "https://ui.nuven.im/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "src/shared/ui/react/page-header.tsx",
+      "content": "import { DocsLink } from './docs-link';\nimport { cn } from '@/shared/lib/utils';\n\n/** A page's large title, one quiet line under it, and an optional item on the right. */\nexport function PageHeader({\n  title,\n  description,\n  aside,\n  docs,\n  className,\n}: {\n  title: string;\n  description?: React.ReactNode;\n  aside?: React.ReactNode;\n  /** docs.nuven.im path explaining this page, e.g. \"/business/istatistikler\". */\n  docs?: string;\n  className?: string;\n}) {\n  return (\n    <header\n      className={cn(\n        'flex flex-wrap items-end justify-between gap-4',\n        className,\n      )}\n    >\n      <div className=\"flex flex-col gap-1.5\">\n        <h1 className=\"font-sans text-3xl leading-tight font-semibold tracking-tight\">\n          {title}\n        </h1>\n        {description && (\n          <p className=\"max-w-2xl text-base text-muted-foreground\">\n            {description}\n          </p>\n        )}\n        {docs && <DocsLink to={docs} className=\"mt-1\" />}\n      </div>\n      {aside}\n    </header>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "src/shared/ui/react/page-header.tsx"
+    }
+  ],
+  "categories": [
+    "nuven"
+  ],
+  "type": "registry:component"
+}

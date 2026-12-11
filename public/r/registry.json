@@ -1,0 +1,1547 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "nuven",
+  "homepage": "https://ui.nuven.im",
+  "items": [
+    {
+      "name": "utils",
+      "type": "registry:lib",
+      "title": "Utils",
+      "description": "cn(): Tailwind sınıflarını birleştirir. Neredeyse her bileşen kullanır.",
+      "categories": [
+        "lib"
+      ],
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/shared/lib/utils.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "theme",
+      "type": "registry:file",
+      "title": "Theme",
+      "description": "Nuven renkleri, köşe yuvarlıkları, Poppins ve beyaz sidebar: themes.css + tailwind.config.ts.",
+      "categories": [
+        "theme"
+      ],
+      "dependencies": [
+        "tailwindcss-animate",
+        "tailwindcss-radix"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/styles/themes.css",
+          "type": "registry:file",
+          "target": "src/styles/themes.css"
+        },
+        {
+          "path": "tailwind.config.ts",
+          "type": "registry:file",
+          "target": "tailwind.config.ts"
+        }
+      ]
+    },
+    {
+      "name": "accordion",
+      "type": "registry:ui",
+      "title": "Accordion",
+      "description": "Açılıp kapanan bölümler (SSS, yardım panelleri).",
+      "categories": [
+        "primitives"
+      ],
+      "dependencies": [
+        "@radix-ui/react-accordion@^1.3.4",
+        "lucide-react@^0.545.0"
+      ],
+      "registryDependencies": [
+        "https://ui.nuven.im/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/shared/ui/primitives/accordion.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "alert-dialog",
+      "type": "registry:ui",
+      "title": "Alert Dialog",
+      "description": "Onay isteyen pencere: silme, ayrılma gibi geri dönüşsüz işlemler.",
+      "categories": [
+        "primitives"
+      ],
+      "dependencies": [
+        "@radix-ui/react-alert-dialog@^1.2.4"
+      ],
+      "registryDependencies": [
+        "https://ui.nuven.im/r/button.json",
+        "https://ui.nuven.im/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/shared/ui/primitives/alert-dialog.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "alert",
+      "type": "registry:ui",
+      "title": "Alert",
+      "description": "Sayfa içinde bilgi veya uyarı kutusu.",
+      "categories": [
+        "primitives"
+      ],
+      "dependencies": [
+        "class-variance-authority@^0.7.1"
+      ],
+      "registryDependencies": [
+        "https://ui.nuven.im/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/shared/ui/primitives/alert.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "avatar",
+      "type": "registry:ui",
+      "title": "Avatar",
+      "description": "Kişi fotoğrafı, yoksa baş harfler.",
+      "categories": [
+        "primitives"
+      ],
+      "dependencies": [
+        "@radix-ui/react-avatar@^1.3.4"
+      ],
+      "registryDependencies": [
+        "https://ui.nuven.im/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/shared/ui/primitives/avatar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "description": "Küçük durum etiketi.",
+      "categories": [
+        "primitives"
+      ],
+      "dependencies": [
+        "class-variance-authority@^0.7.1"
+      ],
+      "registryDependencies": [
+        "https://ui.nuven.im/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/shared/ui/primitives/badge.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "breadcrumb",
+      "type": "registry:ui",
+      "title": "Breadcrumb",
+      "description": "Sayfa yolu (Ana sayfa › Bölüm › Sayfa).",
+      "categories": [
+        "primitives"
+      ],
+      "dependencies": [
+        "@radix-ui/react-slot@^1.5.3",
+        "lucide-react@^0.545.0"
+      ],
+      "registryDependencies": [
+        "https://ui.nuven.im/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/shared/ui/primitives/breadcrumb.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "Düğme: default, outline, ghost, destructive, selected; sm, lg, icon boyutları.",
+      "categories": [
+        "primitives"
+      ],
+      "dependencies": [
+        "@radix-ui/react-slot@^1.5.3",
+        "class-variance-authority@^0.7.1",
+        "lucide-react@^0.545.0"
+      ],
+      "registryDependencies": [
+        "https://ui.nuven.im/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/shared/ui/primitives/button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "calendar",
+      "type": "registry:ui",
+      "title": "Calendar",
+      "description": "Takvim (react-day-picker). Tarih seçmek için DatePicker'ı kullan.",
+      "categories": [
+        "primitives"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://ui.nuven.im/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/shared/ui/primitives/calendar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "card",
+      "type": "registry:ui",
+      "title": "Card",
+      "description": "Beyaz kart; gri sayfanın üstünde durur.",
+      "categories": [
+        "primitives"
+      ],
+      "dependencies": [
+        "@radix-ui/react-slot@^1.5.3"
+      ],
+      "registryDependencies": [
+        "https://ui.nuven.im/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/shared/ui/primitives/card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "chart",
+      "type": "registry:ui",
+      "title": "Chart",
+      "description": "Recharts grafikleri için tema ve tooltip sarmalayıcısı.",
+      "categories": [
+        "primitives"
+      ],
+      "dependencies": [
+        "recharts@^2.15.4"
+      ],
+      "registryDependencies": [
+        "https://ui.nuven.im/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/shared/ui/primitives/chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "title": "Checkbox",
+      "description": "Onay kutusu.",
+      "categories": [
+        "primitives"
+      ],
+      "dependencies": [
+        "lucide-react@^0.545.0",
+        "radix-ui@^1.4.3"
+      ],
+      "registryDependencies": [
+        "https://ui.nuven.im/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/shared/ui/primitives/checkbox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "command",
+      "type": "registry:ui",
+      "title": "Command",
+      "description": "Arama ve komut listesi (⌘K) — dialog içinde de açılır.",
+      "categories": [
+        "primitives"
+      ],
+      "dependencies": [
+        "@radix-ui/react-dialog@^1.3.4",
+        "cmdk@^1.1.1",
+        "lucide-react@^0.545.0"
+      ],
+      "registryDependencies": [
+        "https://ui.nuven.im/r/dialog.json",
+        "https://ui.nuven.im/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/shared/ui/primitives/command.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dialog",
+      "type": "registry:ui",
+      "title": "Dialog",
+      "description": "Pencere; telefonda alttan açılan çekmeceye dönüşür.",
+      "categories": [
+        "primitives"
+      ],
+      "dependencies": [
+        "@radix-ui/react-dialog@^1.3.4",
+        "lucide-react@^0.545.0"
+      ],
+      "registryDependencies": [
+        "https://ui.nuven.im/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/shared/ui/primitives/dialog.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "drawer",
+      "type": "registry:ui",
+      "title": "Drawer",
+      "description": "Alttan açılan çekmece (vaul).",
+      "categories": [
+        "primitives"
+      ],
+      "dependencies": [
+        "vaul@^1.1.2"
+      ],
+      "registryDependencies": [
+        "https://ui.nuven.im/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/shared/ui/primitives/drawer.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dropdown-menu",
+      "type": "registry:ui",
+      "title": "Dropdown Menu",
+      "description": "Açılır menü; yuvarlak köşeler, gri hover.",
+      "categories": [
+        "primitives"
+      ],
+      "dependencies": [
+        "@radix-ui/react-dropdown-menu@^2.2.4",
+        "lucide-react@^0.545.0"
+      ],
+      "registryDependencies": [
+        "https://ui.nuven.im/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/shared/ui/primitives/dropdown-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "empty",
+      "type": "registry:ui",
+      "title": "Empty",
+      "description": "Boş durum: ikon, başlık, açıklama ve eylem.",
+      "categories": [
+        "primitives"
+      ],
+      "dependencies": [
+        "class-variance-authority@^0.7.1"
+      ],
+      "registryDependencies": [
+        "https://ui.nuven.im/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/shared/ui/primitives/empty.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "floating-input",
+      "type": "registry:ui",
+      "title": "Floating Input",
+      "description": "Etiketi içinde yüzen giriş alanı.",
+      "categories": [
+        "primitives"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://ui.nuven.im/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/shared/ui/primitives/floating-input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "form",
+      "type": "registry:ui",
+      "title": "Form",
+      "description": "react-hook-form + zod ile form alanları ve hata mesajları.",
+      "categories": [
+        "primitives"
+      ],
+      "dependencies": [
+        "@radix-ui/react-label@^2.1.20",
+        "@radix-ui/react-slot@^1.5.3",
+        "react-hook-form@^7.66.0"
+      ],
+      "registryDependencies": [
+        "https://ui.nuven.im/r/label.json",
+        "https://ui.nuven.im/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/shared/ui/primitives/form.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "input-group",
+      "type": "registry:ui",
+      "title": "Input Group",
+      "description": "Ön/arka ek alabilen giriş (ikon, düğme, metin).",
+      "categories": [
+        "primitives"
+      ],
+      "dependencies": [
+        "class-variance-authority@^0.7.1"
+      ],
+      "registryDependencies": [
+        "https://ui.nuven.im/r/button.json",
+        "https://ui.nuven.im/r/input.json",
+        "https://ui.nuven.im/r/textarea.json",
+        "https://ui.nuven.im/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/shared/ui/primitives/input-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "input-otp",
+      "type": "registry:ui",
+      "title": "Input Otp",
+      "description": "Tek kullanımlık kod girişi (6 hane).",
+      "categories": [
+        "primitives"
+      ],
+      "dependencies": [
+        "input-otp@^1.4.2",
+        "lucide-react@^0.545.0"
+      ],
+      "registryDependencies": [
+        "https://ui.nuven.im/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/shared/ui/primitives/input-otp.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "title": "Input",
+      "description": "Giriş alanı: beyaz kartta gri, gri sayfada beyaz.",
+      "categories": [
+        "primitives"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://ui.nuven.im/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/shared/ui/primitives/input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "item",
+      "type": "registry:ui",
+      "title": "Item",
+      "description": "Liste satırı: medya, başlık, açıklama, eylem.",
+      "categories": [
+        "primitives"
+      ],
+      "dependencies": [
+        "@radix-ui/react-slot@^1.5.3",
+        "class-variance-authority@^0.7.1"
+      ],
+      "registryDependencies": [
+        "https://ui.nuven.im/r/separator.json",
+        "https://ui.nuven.im/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/shared/ui/primitives/item.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "label",
+      "type": "registry:ui",
+      "title": "Label",
+      "description": "Form etiketi.",
+      "categories": [
+        "primitives"
+      ],
+      "dependencies": [
+        "@radix-ui/react-label@^2.1.20"
+      ],
+      "registryDependencies": [
+        "https://ui.nuven.im/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/shared/ui/primitives/label.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "navigation-menu",
+      "type": "registry:ui",
+      "title": "Navigation Menu",
+      "description": "Üst menü, alt menülerle.",
+      "categories": [
+        "primitives"
+      ],
+      "dependencies": [
+        "@radix-ui/react-navigation-menu@^1.4.4",
+        "class-variance-authority@^0.7.1",
+        "lucide-react@^0.545.0"
+      ],
+      "registryDependencies": [
+        "https://ui.nuven.im/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/shared/ui/primitives/navigation-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "pagination",
+      "type": "registry:ui",
+      "title": "Pagination",
+      "description": "Sayfalama.",
+      "categories": [
+        "primitives"
+      ],
+      "dependencies": [
+        "@radix-ui/react-slot@^1.5.3"
+      ],
+      "registryDependencies": [
+        "https://ui.nuven.im/r/button.json",
+        "https://ui.nuven.im/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/shared/ui/primitives/pagination.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "popover",
+      "type": "registry:ui",
+      "title": "Popover",
+      "description": "Bir öğeye bağlı küçük açılır panel.",
+      "categories": [
+        "primitives"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://ui.nuven.im/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/shared/ui/primitives/popover.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "radio-group",
+      "type": "registry:ui",
+      "title": "Radio Group",
+      "description": "Tek seçimli seçenekler.",
+      "categories": [
+        "primitives"
+      ],
+      "dependencies": [
+        "radix-ui@^1.4.3"
+      ],
+      "registryDependencies": [
+        "https://ui.nuven.im/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/shared/ui/primitives/radio-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "scroll-area",
+      "type": "registry:ui",
+      "title": "Scroll Area",
+      "description": "İnce kaydırma çubuklu alan.",
+      "categories": [
+        "primitives"
+      ],
+      "dependencies": [
+        "@radix-ui/react-scroll-area@^1.4.3"
+      ],
+      "registryDependencies": [
+        "https://ui.nuven.im/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/shared/ui/primitives/scroll-area.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "title": "Select",
+      "description": "Seçim kutusu; native select yerine her zaman bu.",
+      "categories": [
+        "primitives"
+      ],
+      "dependencies": [
+        "@radix-ui/react-select@^2.4.4",
+        "lucide-react@^0.545.0"
+      ],
+      "registryDependencies": [
+        "https://ui.nuven.im/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/shared/ui/primitives/select.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "separator",
+      "type": "registry:ui",
+      "title": "Separator",
+      "description": "Ayraç çizgisi.",
+      "categories": [
+        "primitives"
+      ],
+      "dependencies": [
+        "@radix-ui/react-separator@^1.2.3"
+      ],
+      "registryDependencies": [
+        "https://ui.nuven.im/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/shared/ui/primitives/separator.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sheet",
+      "type": "registry:ui",
+      "title": "Sheet",
+      "description": "Yandan açılan panel (mobil menü gibi).",
+      "categories": [
+        "primitives"
+      ],
+      "dependencies": [
+        "@radix-ui/react-dialog@^1.3.4",
+        "lucide-react@^0.545.0"
+      ],
+      "registryDependencies": [
+        "https://ui.nuven.im/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/shared/ui/primitives/sheet.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sidebar",
+      "type": "registry:ui",
+      "title": "Sidebar",
+      "description": "Panel sidebar'ı; arka planı her zaman beyaz (--sidebar-background).",
+      "categories": [
+        "primitives"
+      ],
+      "dependencies": [
+        "@radix-ui/react-slot@^1.5.3",
+        "class-variance-authority@^0.7.1",
+        "lucide-react@^0.545.0"
+      ],
+      "registryDependencies": [
+        "https://ui.nuven.im/r/button.json",
+        "https://ui.nuven.im/r/separator.json",
+        "https://ui.nuven.im/r/sheet.json",
+        "https://ui.nuven.im/r/use-mobile.json",
+        "https://ui.nuven.im/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/shared/ui/primitives/sidebar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "skeleton",
+      "type": "registry:ui",
+      "title": "Skeleton",
+      "description": "Yüklenirken yer tutucu.",
+      "categories": [
+        "primitives"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://ui.nuven.im/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/shared/ui/primitives/skeleton.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "spinner",
+      "type": "registry:ui",
+      "title": "Spinner",
+      "description": "Yükleniyor göstergesi.",
+      "categories": [
+        "primitives"
+      ],
+      "dependencies": [
+        "lucide-react@^0.545.0"
+      ],
+      "registryDependencies": [
+        "https://ui.nuven.im/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/shared/ui/primitives/spinner.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "store-badge",
+      "type": "registry:ui",
+      "title": "Store Badge",
+      "description": "App Store rozeti.",
+      "categories": [
+        "primitives"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://ui.nuven.im/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/shared/ui/primitives/store-badge.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "switch",
+      "type": "registry:ui",
+      "title": "Switch",
+      "description": "Aç/kapa anahtarı.",
+      "categories": [
+        "primitives"
+      ],
+      "dependencies": [
+        "radix-ui@^1.4.3"
+      ],
+      "registryDependencies": [
+        "https://ui.nuven.im/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/shared/ui/primitives/switch.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "table",
+      "type": "registry:ui",
+      "title": "Table",
+      "description": "Tablo.",
+      "categories": [
+        "primitives"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://ui.nuven.im/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/shared/ui/primitives/table.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "Tabs",
+      "description": "Sekmeler.",
+      "categories": [
+        "primitives"
+      ],
+      "dependencies": [
+        "@radix-ui/react-tabs@^1.2.4"
+      ],
+      "registryDependencies": [
+        "https://ui.nuven.im/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/shared/ui/primitives/tabs.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "textarea",
+      "type": "registry:ui",
+      "title": "Textarea",
+      "description": "Çok satırlı giriş alanı.",
+      "categories": [
+        "primitives"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://ui.nuven.im/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/shared/ui/primitives/textarea.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toggle-group",
+      "type": "registry:ui",
+      "title": "Toggle Group",
+      "description": "Birlikte çalışan aç/kapa düğmeleri (segment).",
+      "categories": [
+        "primitives"
+      ],
+      "dependencies": [
+        "@radix-ui/react-toggle-group@^1.2.4",
+        "class-variance-authority@^0.7.1"
+      ],
+      "registryDependencies": [
+        "https://ui.nuven.im/r/toggle.json",
+        "https://ui.nuven.im/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/shared/ui/primitives/toggle-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toggle",
+      "type": "registry:ui",
+      "title": "Toggle",
+      "description": "Basılı kalabilen düğme.",
+      "categories": [
+        "primitives"
+      ],
+      "dependencies": [
+        "class-variance-authority@^0.7.1",
+        "radix-ui@^1.4.3"
+      ],
+      "registryDependencies": [
+        "https://ui.nuven.im/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/shared/ui/primitives/toggle.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "Tooltip",
+      "description": "Üzerine gelince çıkan ipucu.",
+      "categories": [
+        "primitives"
+      ],
+      "dependencies": [
+        "@radix-ui/react-tooltip@^1.4.4"
+      ],
+      "registryDependencies": [
+        "https://ui.nuven.im/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/shared/ui/primitives/tooltip.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "accent",
+      "type": "registry:component",
+      "title": "Accent",
+      "description": "Başlıkta vurgulanan kelime (primary renk).",
+      "categories": [
+        "nuven"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://ui.nuven.im/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/shared/ui/react/accent.tsx",
+          "type": "registry:component",
+          "target": "src/shared/ui/react/accent.tsx"
+        }
+      ]
+    },
+    {
+      "name": "announcement-bar",
+      "type": "registry:component",
+      "title": "Announcement Bar",
+      "description": "Sayfanın üstündeki duyuru şeridi.",
+      "categories": [
+        "nuven"
+      ],
+      "dependencies": [
+        "lucide-react@^0.545.0"
+      ],
+      "registryDependencies": [
+        "https://ui.nuven.im/r/design-system.json"
+      ],
+      "files": [
+        {
+          "path": "src/shared/ui/react/announcement-bar.tsx",
+          "type": "registry:component",
+          "target": "src/shared/ui/react/announcement-bar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "cell-grid",
+      "type": "registry:component",
+      "title": "Cell Grid",
+      "description": "Arka plan için hücre ızgarası deseni.",
+      "categories": [
+        "nuven"
+      ],
+      "dependencies": [
+        "@radix-ui/react-slot@^1.5.3"
+      ],
+      "registryDependencies": [
+        "https://ui.nuven.im/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/shared/ui/react/cell-grid.tsx",
+          "type": "registry:component",
+          "target": "src/shared/ui/react/cell-grid.tsx"
+        }
+      ]
+    },
+    {
+      "name": "country-flag",
+      "type": "registry:component",
+      "title": "Country Flag",
+      "description": "Ülke bayrağı (ISO kodu ile).",
+      "categories": [
+        "nuven"
+      ],
+      "dependencies": [
+        "country-flag-icons@^1.6.20",
+        "lucide-react@^0.545.0"
+      ],
+      "registryDependencies": [
+        "https://ui.nuven.im/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/shared/ui/react/country-flag.tsx",
+          "type": "registry:component",
+          "target": "src/shared/ui/react/country-flag.tsx"
+        }
+      ]
+    },
+    {
+      "name": "date-picker",
+      "type": "registry:component",
+      "title": "Date Picker",
+      "description": "Tarih seçici: shadcn Calendar + Popover; native date input yerine.",
+      "categories": [
+        "nuven"
+      ],
+      "dependencies": [
+        "lucide-react@^0.545.0",
+        "react-day-picker@^10.0.2"
+      ],
+      "registryDependencies": [
+        "https://ui.nuven.im/r/button.json",
+        "https://ui.nuven.im/r/calendar.json",
+        "https://ui.nuven.im/r/popover.json",
+        "https://ui.nuven.im/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/shared/ui/react/date-picker.tsx",
+          "type": "registry:component",
+          "target": "src/shared/ui/react/date-picker.tsx"
+        }
+      ]
+    },
+    {
+      "name": "design-system",
+      "type": "registry:component",
+      "title": "Design System",
+      "description": "Sayfa iskeleti: Section, Container, Nav.",
+      "categories": [
+        "nuven"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://ui.nuven.im/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/shared/ui/react/design-system.tsx",
+          "type": "registry:component",
+          "target": "src/shared/ui/react/design-system.tsx"
+        }
+      ]
+    },
+    {
+      "name": "docs-link",
+      "type": "registry:component",
+      "title": "Docs Link",
+      "description": "docs.nuven.im'deki ilgili sayfaya “Nasıl kullanılır?” bağlantısı.",
+      "categories": [
+        "nuven"
+      ],
+      "dependencies": [
+        "lucide-react@^0.545.0"
+      ],
+      "registryDependencies": [
+        "https://ui.nuven.im/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/shared/ui/react/docs-link.tsx",
+          "type": "registry:component",
+          "target": "src/shared/ui/react/docs-link.tsx"
+        }
+      ]
+    },
+    {
+      "name": "field",
+      "type": "registry:component",
+      "title": "Field",
+      "description": "Etiket + alan + yardım/hata metni düzeni.",
+      "categories": [
+        "nuven"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://ui.nuven.im/r/label.json",
+        "https://ui.nuven.im/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/shared/ui/react/field.tsx",
+          "type": "registry:component",
+          "target": "src/shared/ui/react/field.tsx"
+        }
+      ]
+    },
+    {
+      "name": "form-notice",
+      "type": "registry:component",
+      "title": "Form Notice",
+      "description": "Form altında başarı veya hata bildirimi.",
+      "categories": [
+        "nuven"
+      ],
+      "dependencies": [
+        "lucide-react@^0.545.0"
+      ],
+      "registryDependencies": [
+        "https://ui.nuven.im/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/shared/ui/react/form-notice.tsx",
+          "type": "registry:component",
+          "target": "src/shared/ui/react/form-notice.tsx"
+        }
+      ]
+    },
+    {
+      "name": "heading",
+      "type": "registry:component",
+      "title": "Heading",
+      "description": "Sayfa ve bölüm başlıkları.",
+      "categories": [
+        "nuven"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://ui.nuven.im/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/shared/ui/react/heading.tsx",
+          "type": "registry:component",
+          "target": "src/shared/ui/react/heading.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icon-tile",
+      "type": "registry:component",
+      "title": "Icon Tile",
+      "description": "Renkli kutu içinde ikon.",
+      "categories": [
+        "nuven"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://ui.nuven.im/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/shared/ui/react/icon-tile.tsx",
+          "type": "registry:component",
+          "target": "src/shared/ui/react/icon-tile.tsx"
+        }
+      ]
+    },
+    {
+      "name": "kicker",
+      "type": "registry:component",
+      "title": "Kicker",
+      "description": "Başlığın üstündeki küçük üst başlık.",
+      "categories": [
+        "nuven"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://ui.nuven.im/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/shared/ui/react/kicker.tsx",
+          "type": "registry:component",
+          "target": "src/shared/ui/react/kicker.tsx"
+        }
+      ]
+    },
+    {
+      "name": "language-menu",
+      "type": "registry:component",
+      "title": "Language Menu",
+      "description": "Dil seçici: küre ikonu, diller kendi adlarıyla.",
+      "categories": [
+        "nuven"
+      ],
+      "dependencies": [
+        "lucide-react@^0.545.0"
+      ],
+      "registryDependencies": [
+        "https://ui.nuven.im/r/dropdown-menu.json",
+        "https://ui.nuven.im/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/shared/ui/react/language-menu.tsx",
+          "type": "registry:component",
+          "target": "src/shared/ui/react/language-menu.tsx"
+        }
+      ]
+    },
+    {
+      "name": "lead",
+      "type": "registry:component",
+      "title": "Lead",
+      "description": "Başlık altındaki açıklama paragrafı.",
+      "categories": [
+        "nuven"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://ui.nuven.im/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/shared/ui/react/lead.tsx",
+          "type": "registry:component",
+          "target": "src/shared/ui/react/lead.tsx"
+        }
+      ]
+    },
+    {
+      "name": "mark",
+      "type": "registry:component",
+      "title": "Mark",
+      "description": "Nuven logosu (işaret).",
+      "categories": [
+        "nuven"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://ui.nuven.im/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/shared/ui/react/mark.tsx",
+          "type": "registry:component",
+          "target": "src/shared/ui/react/mark.tsx"
+        }
+      ]
+    },
+    {
+      "name": "notify",
+      "type": "registry:component",
+      "title": "Notify",
+      "description": "Toast bildirimleri (başarı, hata).",
+      "categories": [
+        "nuven"
+      ],
+      "dependencies": [
+        "lucide-react@^0.545.0"
+      ],
+      "registryDependencies": [
+        "https://ui.nuven.im/r/alert-dialog.json",
+        "https://ui.nuven.im/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/shared/ui/react/notify.tsx",
+          "type": "registry:component",
+          "target": "src/shared/ui/react/notify.tsx"
+        }
+      ]
+    },
+    {
+      "name": "number-field",
+      "type": "registry:component",
+      "title": "Number Field",
+      "description": "Sayı girişi, −/+ düğmeleriyle; native number input yerine.",
+      "categories": [
+        "nuven"
+      ],
+      "dependencies": [
+        "lucide-react@^0.545.0"
+      ],
+      "registryDependencies": [
+        "https://ui.nuven.im/r/input-group.json",
+        "https://ui.nuven.im/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/shared/ui/react/number-field.tsx",
+          "type": "registry:component",
+          "target": "src/shared/ui/react/number-field.tsx"
+        }
+      ]
+    },
+    {
+      "name": "page-header",
+      "type": "registry:component",
+      "title": "Page Header",
+      "description": "Panel sayfa başlığı: başlık, açıklama, docs linki, sağda eylem.",
+      "categories": [
+        "nuven"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://ui.nuven.im/r/docs-link.json",
+        "https://ui.nuven.im/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/shared/ui/react/page-header.tsx",
+          "type": "registry:component",
+          "target": "src/shared/ui/react/page-header.tsx"
+        }
+      ]
+    },
+    {
+      "name": "section-header",
+      "type": "registry:component",
+      "title": "Section Header",
+      "description": "Bölüm başlığı: kicker, başlık, açıklama.",
+      "categories": [
+        "nuven"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://ui.nuven.im/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/shared/ui/react/section-header.tsx",
+          "type": "registry:component",
+          "target": "src/shared/ui/react/section-header.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sidebar-tip",
+      "type": "registry:component",
+      "title": "Sidebar Tip",
+      "description": "Sidebar altında dönen ipucu kartı.",
+      "categories": [
+        "nuven"
+      ],
+      "dependencies": [
+        "lucide-react@^0.545.0"
+      ],
+      "registryDependencies": [
+        "https://ui.nuven.im/r/button.json",
+        "https://ui.nuven.im/r/card.json",
+        "https://ui.nuven.im/r/sidebar.json"
+      ],
+      "files": [
+        {
+          "path": "src/shared/ui/react/sidebar-tip.tsx",
+          "type": "registry:component",
+          "target": "src/shared/ui/react/sidebar-tip.tsx"
+        }
+      ]
+    },
+    {
+      "name": "stat-tile",
+      "type": "registry:component",
+      "title": "Stat Tile",
+      "description": "İstatistik kutusu: etiket, sayı, alt bilgi.",
+      "categories": [
+        "nuven"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://ui.nuven.im/r/card.json",
+        "https://ui.nuven.im/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/shared/ui/react/stat-tile.tsx",
+          "type": "registry:component",
+          "target": "src/shared/ui/react/stat-tile.tsx"
+        }
+      ]
+    },
+    {
+      "name": "surface",
+      "type": "registry:component",
+      "title": "Surface",
+      "description": "Gri/beyaz yüzey kutusu.",
+      "categories": [
+        "nuven"
+      ],
+      "dependencies": [
+        "@radix-ui/react-slot@^1.5.3"
+      ],
+      "registryDependencies": [
+        "https://ui.nuven.im/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/shared/ui/react/surface.tsx",
+          "type": "registry:component",
+          "target": "src/shared/ui/react/surface.tsx"
+        }
+      ]
+    },
+    {
+      "name": "table-card",
+      "type": "registry:component",
+      "title": "Table Card",
+      "description": "Başlıklı ve eylemli tablo kartı.",
+      "categories": [
+        "nuven"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://ui.nuven.im/r/card.json",
+        "https://ui.nuven.im/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/shared/ui/react/table-card.tsx",
+          "type": "registry:component",
+          "target": "src/shared/ui/react/table-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "text-field",
+      "type": "registry:component",
+      "title": "Text Field",
+      "description": "Etiketli metin alanı (Field + Input).",
+      "categories": [
+        "nuven"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://ui.nuven.im/r/field.json",
+        "https://ui.nuven.im/r/input.json"
+      ],
+      "files": [
+        {
+          "path": "src/shared/ui/react/text-field.tsx",
+          "type": "registry:component",
+          "target": "src/shared/ui/react/text-field.tsx"
+        }
+      ]
+    },
+    {
+      "name": "top-bar",
+      "type": "registry:component",
+      "title": "Top Bar",
+      "description": "Panel üst çubuğu: sidebar düğmesi ve sayfa adı.",
+      "categories": [
+        "nuven"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://ui.nuven.im/r/design-system.json",
+        "https://ui.nuven.im/r/mark.json",
+        "https://ui.nuven.im/r/sidebar.json"
+      ],
+      "files": [
+        {
+          "path": "src/shared/ui/react/top-bar.tsx",
+          "type": "registry:component",
+          "target": "src/shared/ui/react/top-bar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "wordmark",
+      "type": "registry:component",
+      "title": "Wordmark",
+      "description": "Logo + “Nuven” + isteğe bağlı ürün adı (Business, Docs).",
+      "categories": [
+        "nuven"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://ui.nuven.im/r/mark.json",
+        "https://ui.nuven.im/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/shared/ui/react/wordmark.tsx",
+          "type": "registry:component",
+          "target": "src/shared/ui/react/wordmark.tsx"
+        }
+      ]
+    },
+    {
+      "name": "use-in-view",
+      "type": "registry:hook",
+      "title": "Use In View",
+      "description": "Öğe ekrana girince haber veren hook.",
+      "categories": [
+        "hooks"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/shared/hooks/use-in-view.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-mobile",
+      "type": "registry:hook",
+      "title": "Use Mobile",
+      "description": "Ekran mobil genişlikte mi?",
+      "categories": [
+        "hooks"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/shared/hooks/use-mobile.ts",
+          "type": "registry:hook"
+        }
+      ]
+    }
+  ]
+}

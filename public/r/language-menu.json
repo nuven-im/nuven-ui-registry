@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "language-menu",
+  "title": "Language Menu",
+  "description": "Dil seçici: küre ikonu, diller kendi adlarıyla.",
+  "dependencies": [
+    "lucide-react@^0.545.0"
+  ],
+  "registryDependencies": [
+    "https://ui.nuven.im/r/dropdown-menu.json",
+    "https://ui.nuven.im/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "src/shared/ui/react/language-menu.tsx",
+      "content": "'use client';\n\nimport { Check, Globe } from 'lucide-react';\nimport Link from 'next/link';\n\nimport { cn } from '@/shared/lib/utils';\nimport {\n  DropdownMenu,\n  DropdownMenuContent,\n  DropdownMenuItem,\n  DropdownMenuTrigger,\n} from '@/shared/ui/primitives/dropdown-menu';\n\ntype Option = { href: string; lang: string; label: string; current: boolean };\n\n/** Language picker: a globe button with a menu of languages, each in its own name. */\nexport function LanguageMenu({\n  options,\n  label,\n  compact = false,\n  className,\n}: {\n  options: Option[];\n  /** Accessible name of the button (\"Language\"). */\n  label: string;\n  /** Short code on the button (header) instead of the full name (footer). */\n  compact?: boolean;\n  className?: string;\n}) {\n  const current = options.find((o) => o.current);\n  return (\n    <DropdownMenu modal={false}>\n      <DropdownMenuTrigger\n        aria-label={label}\n        className={cn(\n          'inline-flex h-8 w-fit cursor-pointer items-center gap-1.5 rounded-full px-2.5 text-xs text-muted-foreground outline-none hover:text-foreground focus-visible:ring-4 focus-visible:ring-primary',\n          className,\n        )}\n      >\n        <Globe className=\"size-4\" aria-hidden />\n        {compact ? current?.lang.toUpperCase() : current?.label}\n      </DropdownMenuTrigger>\n      <DropdownMenuContent align={compact ? 'end' : 'start'}>\n        {options.map((o) => (\n          <DropdownMenuItem key={o.lang} asChild>\n            <Link\n              href={o.href}\n              hrefLang={o.lang}\n              lang={o.lang}\n              aria-current={o.current ? 'page' : undefined}\n            >\n              {o.label}\n              {o.current && (\n                <Check className=\"size-4 text-primary\" aria-hidden />\n              )}\n            </Link>\n          </DropdownMenuItem>\n        ))}\n      </DropdownMenuContent>\n    </DropdownMenu>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "src/shared/ui/react/language-menu.tsx"
+    }
+  ],
+  "categories": [
+    "nuven"
+  ],
+  "type": "registry:component"
+}

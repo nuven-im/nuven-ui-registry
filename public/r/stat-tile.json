@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "stat-tile",
+  "title": "Stat Tile",
+  "description": "İstatistik kutusu: etiket, sayı, alt bilgi.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ui.nuven.im/r/card.json",
+    "https://ui.nuven.im/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "src/shared/ui/react/stat-tile.tsx",
+      "content": "import { cn } from '@/shared/lib/utils';\nimport { Card } from '@/shared/ui/primitives/card';\n\n/** One headline number with a label and an optional hint. */\nexport function StatTile({\n  label,\n  value,\n  hint,\n  emphasis = false,\n  className,\n}: {\n  label: string;\n  value: string;\n  hint?: string;\n  /** The page's main figure: a little larger. */\n  emphasis?: boolean;\n  className?: string;\n}) {\n  return (\n    <Card className={cn('min-w-0 gap-1 rounded-2xl p-4 sm:p-6', className)}>\n      <span className=\"text-sm text-muted-foreground\">{label}</span>\n      <span\n        className={cn(\n          'font-sans font-semibold tracking-tight text-foreground tabular-nums',\n          emphasis\n            ? 'text-3xl leading-tight sm:text-4xl'\n            : 'text-2xl leading-tight sm:text-3xl',\n        )}\n      >\n        {value}\n      </span>\n      {hint && <span className=\"text-xs text-muted-foreground\">{hint}</span>}\n    </Card>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "src/shared/ui/react/stat-tile.tsx"
+    }
+  ],
+  "categories": [
+    "nuven"
+  ],
+  "type": "registry:component"
+}

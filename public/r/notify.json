@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "notify",
+  "title": "Notify",
+  "description": "Toast bildirimleri (başarı, hata).",
+  "dependencies": [
+    "lucide-react@^0.545.0"
+  ],
+  "registryDependencies": [
+    "https://ui.nuven.im/r/alert-dialog.json",
+    "https://ui.nuven.im/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "src/shared/ui/react/notify.tsx",
+      "content": "'use client';\n\nimport { CircleAlert, CircleCheck, Info } from 'lucide-react';\nimport { useSyncExternalStore } from 'react';\n\nimport { cn } from '@/shared/lib/utils';\nimport {\n  AlertDialog,\n  AlertDialogAction,\n  AlertDialogContent,\n  AlertDialogDescription,\n  AlertDialogFooter,\n  AlertDialogHeader,\n  AlertDialogTitle,\n} from '@/shared/ui/primitives/alert-dialog';\n\n/**\n * Feedback for the user, always as an alert dialog (never a toast).\n *\n *   notify.success('Kaydedildi.')\n *   notify.error(err.message)\n *   notify.info('Sohbeti başka biri üstlendi.', { title: 'Sohbet alındı' })\n *\n * Messages queue up and show one at a time; mount <NotifyHost /> once in the root layout.\n */\ntype Kind = 'success' | 'error' | 'info';\ntype Notice = { id: number; kind: Kind; title: string; body?: string };\n\nconst DEFAULT_TITLE: Record<Kind, string> = {\n  success: 'Tamam',\n  error: 'Bir sorun oluştu',\n  info: 'Bilgi',\n};\n\nlet queue: Notice[] = [];\nlet nextId = 0;\nconst listeners = new Set<() => void>();\nconst emit = () => listeners.forEach((l) => l());\n\n/** \"Kaydedildi. Değişiklikler…\" → title \"Kaydedildi\", body \"Değişiklikler…\". */\nfunction split(kind: Kind, message: string): Pick<Notice, 'title' | 'body'> {\n  const text = message.trim();\n  if (kind === 'error') return { title: DEFAULT_TITLE.error, body: text };\n  const m = /^([^]{2,60}?[.!?])\\s+([^]+)$/u.exec(text);\n  if (m) return { title: m[1].replace(/\\.$/u, ''), body: m[2] };\n  return { title: text.replace(/\\.$/u, '') || DEFAULT_TITLE[kind] };\n}\n\nconst push =\n  (kind: Kind) =>\n  (message: string, opts: { title?: string } = {}) => {\n    const n = opts.title\n      ? { title: opts.title, body: message }\n      : split(kind, message);\n    // The same message twice in a row (e.g. a failing poll) shows once.\n    const last = queue[queue.length - 1];\n    if (\n      last &&\n      last.kind === kind &&\n      last.title === n.title &&\n      last.body === n.body\n    )\n      return;\n    queue = [...queue, { id: ++nextId, kind, ...n }];\n    emit();\n  };\n\nexport const notify = {\n  success: push('success'),\n  error: push('error'),\n  info: push('info'),\n};\n\nconst subscribe = (l: () => void) => {\n  listeners.add(l);\n  return () => listeners.delete(l);\n};\n\nconst ICON = { success: CircleCheck, error: CircleAlert, info: Info };\n\nexport function NotifyHost() {\n  const current = useSyncExternalStore(\n    subscribe,\n    () => queue[0] ?? null,\n    () => null,\n  );\n  const dismiss = () => {\n    queue = queue.slice(1);\n    emit();\n  };\n  const Icon = current ? ICON[current.kind] : Info;\n  return (\n    <AlertDialog open={!!current} onOpenChange={(o) => !o && dismiss()}>\n      {current && (\n        <AlertDialogContent key={current.id} className=\"max-w-sm\">\n          <AlertDialogHeader className=\"items-center text-center sm:items-center sm:text-center\">\n            <span\n              className={cn(\n                'mb-1 flex size-12 items-center justify-center rounded-full',\n                current.kind === 'error'\n                  ? 'bg-destructive text-destructive-foreground'\n                  : 'bg-primary text-primary-foreground',\n              )}\n            >\n              <Icon className=\"size-6\" />\n            </span>\n            <AlertDialogTitle>{current.title}</AlertDialogTitle>\n            {current.body ? (\n              <AlertDialogDescription>{current.body}</AlertDialogDescription>\n            ) : (\n              <AlertDialogDescription className=\"sr-only\">\n                {current.title}\n              </AlertDialogDescription>\n            )}\n          </AlertDialogHeader>\n          <AlertDialogFooter className=\"sm:justify-center\">\n            <AlertDialogAction className=\"w-full sm:w-full\" onClick={dismiss}>\n              Tamam\n            </AlertDialogAction>\n          </AlertDialogFooter>\n        </AlertDialogContent>\n      )}\n    </AlertDialog>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "src/shared/ui/react/notify.tsx"
+    }
+  ],
+  "categories": [
+    "nuven"
+  ],
+  "type": "registry:component"
+}

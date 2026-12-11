@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sidebar-tip",
+  "title": "Sidebar Tip",
+  "description": "Sidebar altında dönen ipucu kartı.",
+  "dependencies": [
+    "lucide-react@^0.545.0"
+  ],
+  "registryDependencies": [
+    "https://ui.nuven.im/r/button.json",
+    "https://ui.nuven.im/r/card.json",
+    "https://ui.nuven.im/r/sidebar.json"
+  ],
+  "files": [
+    {
+      "path": "src/shared/ui/react/sidebar-tip.tsx",
+      "content": "'use client';\n\nimport { ChevronLeft, ChevronRight, Lightbulb } from 'lucide-react';\nimport { useState } from 'react';\n\nimport { Button } from '@/shared/ui/primitives/button';\nimport { Card } from '@/shared/ui/primitives/card';\nimport { SidebarFooter } from '@/shared/ui/primitives/sidebar';\n\nexport type Tip = { title: string; body: string };\n\n/**\n * The tip card at the bottom of the sidebar: one tip at a time, starting at the tip of the day,\n * with arrows to page through them.\n */\nexport function SidebarTip({ tips }: { tips: Tip[] }) {\n  // Tip of the day (UTC): the server and the browser start on the same one.\n  const [i, setI] = useState(\n    () => Math.floor(Date.now() / 86_400_000) % Math.max(1, tips.length),\n  );\n  if (!tips.length) return null;\n  const tip = tips[i % tips.length];\n  const go = (d: number) => setI((n) => (n + d + tips.length) % tips.length);\n\n  return (\n    <SidebarFooter className=\"p-3 group-data-[collapsible=icon]:hidden\">\n      <Card className=\"gap-3 bg-background p-4\">\n        <div className=\"flex items-center gap-2.5\">\n          <span className=\"flex size-9 shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground\">\n            <Lightbulb aria-hidden className=\"size-[18px]\" />\n          </span>\n          <span className=\"flex flex-col leading-tight\">\n            <span className=\"text-xs font-medium text-muted-foreground\">\n              İpucu {(i % tips.length) + 1}/{tips.length}\n            </span>\n            <span className=\"text-sm font-semibold\">{tip.title}</span>\n          </span>\n        </div>\n        <p\n          aria-live=\"polite\"\n          className=\"min-h-[4.5rem] text-xs leading-relaxed text-muted-foreground\"\n        >\n          {tip.body}\n        </p>\n        <div className=\"flex items-center justify-between\">\n          <span aria-hidden className=\"flex gap-1\">\n            {tips.map((t, n) => (\n              <span\n                key={t.title}\n                className={\n                  n === i % tips.length\n                    ? 'h-1.5 w-4 rounded-full bg-primary'\n                    : 'size-1.5 rounded-full bg-border'\n                }\n              />\n            ))}\n          </span>\n          <span className=\"flex gap-1\">\n            <Button\n              type=\"button\"\n              variant=\"secondary\"\n              size=\"icon\"\n              className=\"size-7\"\n              aria-label=\"Önceki ipucu\"\n              onClick={() => go(-1)}\n            >\n              <ChevronLeft className=\"size-4\" />\n            </Button>\n            <Button\n              type=\"button\"\n              variant=\"secondary\"\n              size=\"icon\"\n              className=\"size-7\"\n              aria-label=\"Sonraki ipucu\"\n              onClick={() => go(1)}\n            >\n              <ChevronRight className=\"size-4\" />\n            </Button>\n          </span>\n        </div>\n      </Card>\n    </SidebarFooter>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "src/shared/ui/react/sidebar-tip.tsx"
+    }
+  ],
+  "categories": [
+    "nuven"
+  ],
+  "type": "registry:component"
+}

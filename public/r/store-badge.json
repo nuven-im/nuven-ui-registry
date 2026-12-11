@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "store-badge",
+  "title": "Store Badge",
+  "description": "App Store rozeti.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ui.nuven.im/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "src/shared/ui/primitives/store-badge.tsx",
+      "content": "import type { ReactNode } from 'react';\n\nimport { cn } from '@/shared/lib/utils';\n\n/**\n * The one shape for every store button (App Store, Google Play): glyph, a\n * small caption and the store name stacked tight on two lines.\n */\nexport function StoreBadge({\n  icon,\n  caption,\n  name,\n  small,\n  className,\n  children,\n  ...rest\n}: {\n  icon: ReactNode;\n  caption: string;\n  name: string;\n  small?: boolean;\n  className?: string;\n  children?: ReactNode;\n} & Omit<React.HTMLAttributes<HTMLElement>, 'children'> & {\n    href?: string;\n    rel?: string;\n  }) {\n  const Tag = rest.href ? 'a' : 'span';\n  return (\n    <Tag\n      {...rest}\n      className={cn(\n        'relative inline-flex items-center rounded-xl',\n        small ? 'h-10 gap-2 pr-4 pl-3' : 'h-12 gap-2.5 pr-5 pl-3.5',\n        className,\n      )}\n    >\n      <span\n        aria-hidden\n        className={cn(\n          'flex shrink-0 items-center justify-center [&>svg]:size-full',\n          small ? 'size-[18px]' : 'size-6',\n        )}\n      >\n        {icon}\n      </span>\n      {/* leading-none comes after the size: tailwind-merge drops it otherwise. */}\n      <span className=\"flex flex-col text-start whitespace-nowrap\">\n        <span\n          className={cn(\n            'font-medium opacity-85',\n            small ? 'text-[10px]' : 'text-[11px]',\n            'leading-none',\n          )}\n        >\n          {caption}\n        </span>\n        <span\n          className={cn(\n            'mt-1 font-semibold tracking-tight',\n            small ? 'text-[15px]' : 'text-lg',\n            'leading-none',\n          )}\n        >\n          {name}\n        </span>\n      </span>\n      {children}\n    </Tag>\n  );\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "categories": [
+    "primitives"
+  ],
+  "type": "registry:ui"
+}

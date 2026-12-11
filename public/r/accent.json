@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "accent",
+  "title": "Accent",
+  "description": "Başlıkta vurgulanan kelime (primary renk).",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ui.nuven.im/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "src/shared/ui/react/accent.tsx",
+      "content": "import { cn } from '@/shared/lib/utils';\n\n/**\n * The second half of a headline, set in a softer tone of the same colour — Apple's way of\n * letting one phrase lead and the rest follow without shouting.\n */\nexport function Accent({ className, ...props }: React.ComponentProps<'span'>) {\n  return <span className={cn('opacity-55', className)} {...props} />;\n}\n",
+      "type": "registry:component",
+      "target": "src/shared/ui/react/accent.tsx"
+    }
+  ],
+  "categories": [
+    "nuven"
+  ],
+  "type": "registry:component"
+}

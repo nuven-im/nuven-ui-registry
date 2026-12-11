@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "number-field",
+  "title": "Number Field",
+  "description": "Sayı girişi, −/+ düğmeleriyle; native number input yerine.",
+  "dependencies": [
+    "lucide-react@^0.545.0"
+  ],
+  "registryDependencies": [
+    "https://ui.nuven.im/r/input-group.json",
+    "https://ui.nuven.im/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "src/shared/ui/react/number-field.tsx",
+      "content": "'use client';\n\nimport { Minus, Plus } from 'lucide-react';\nimport { useState } from 'react';\n\nimport { cn } from '@/shared/lib/utils';\nimport {\n  InputGroup,\n  InputGroupAddon,\n  InputGroupButton,\n  InputGroupInput,\n  InputGroupText,\n} from '@/shared/ui/primitives/input-group';\n\n/**\n * Every number in the panel: shadcn InputGroup with −/+ inside and no native spinners.\n * `value` null means empty (the placeholder shows, e.g. \"Sınırsız\"); the form gets `name`.\n */\nexport function NumberField({\n  name,\n  value,\n  onChange,\n  min = 0,\n  max = 1_000_000,\n  step = 1,\n  placeholder,\n  suffix,\n  className,\n  required,\n  id,\n}: {\n  name: string;\n  value: number | null;\n  onChange: (v: number | null) => void;\n  min?: number;\n  max?: number;\n  step?: number;\n  placeholder?: string;\n  /** A unit after the number: %, ay, kişi… */\n  suffix?: string;\n  className?: string;\n  required?: boolean;\n  id?: string;\n}) {\n  const clamp = (n: number) => Math.min(max, Math.max(min, n));\n  return (\n    <InputGroup className={cn('h-11', className)}>\n      <InputGroupAddon align=\"inline-start\">\n        <InputGroupButton\n          size=\"icon-sm\"\n          aria-label=\"Azalt\"\n          disabled={value === null || value <= min}\n          onClick={() => onChange(value === null ? null : clamp(value - step))}\n        >\n          <Minus />\n        </InputGroupButton>\n      </InputGroupAddon>\n      <InputGroupInput\n        id={id}\n        name={name}\n        type=\"number\"\n        inputMode=\"numeric\"\n        min={min}\n        max={max}\n        step={step}\n        required={required}\n        placeholder={placeholder}\n        value={value ?? ''}\n        onChange={(e) =>\n          onChange(e.target.value === '' ? null : clamp(Number(e.target.value)))\n        }\n        className=\"[appearance:textfield] px-0 text-center font-medium tabular-nums [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none\"\n      />\n      {suffix && (\n        <InputGroupAddon align=\"inline-end\" className=\"pe-0\">\n          <InputGroupText>{suffix}</InputGroupText>\n        </InputGroupAddon>\n      )}\n      <InputGroupAddon align=\"inline-end\">\n        <InputGroupButton\n          size=\"icon-sm\"\n          aria-label=\"Artır\"\n          disabled={value !== null && value >= max}\n          onClick={() => onChange(clamp((value ?? min) + step))}\n        >\n          <Plus />\n        </InputGroupButton>\n      </InputGroupAddon>\n    </InputGroup>\n  );\n}\n\n/** The same field holding its own value, for plain forms (server components, form actions). */\nexport function NumberInput({\n  defaultValue = null,\n  ...props\n}: Omit<Parameters<typeof NumberField>[0], 'value' | 'onChange'> & {\n  defaultValue?: number | null;\n}) {\n  const [value, setValue] = useState<number | null>(defaultValue);\n  return <NumberField {...props} value={value} onChange={setValue} />;\n}\n",
+      "type": "registry:component",
+      "target": "src/shared/ui/react/number-field.tsx"
+    }
+  ],
+  "categories": [
+    "nuven"
+  ],
+  "type": "registry:component"
+}

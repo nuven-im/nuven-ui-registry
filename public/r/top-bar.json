@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "top-bar",
+  "title": "Top Bar",
+  "description": "Panel üst çubuğu: sidebar düğmesi ve sayfa adı.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ui.nuven.im/r/design-system.json",
+    "https://ui.nuven.im/r/mark.json",
+    "https://ui.nuven.im/r/sidebar.json"
+  ],
+  "files": [
+    {
+      "path": "src/shared/ui/react/top-bar.tsx",
+      "content": "'use client';\n\nimport Link from 'next/link';\nimport { usePathname } from 'next/navigation';\n\nimport { SidebarTrigger } from '@/shared/ui/primitives/sidebar';\nimport { Nav } from '@/shared/ui/react/design-system';\nimport { Mark } from '@/shared/ui/react/mark';\n\n/**\n * The panel's top bar, on every screen size: the sidebar toggle and the current page's title\n * (the logo stands in for the title on phones, where the sidebar is hidden).\n */\nexport function TopBar({\n  product,\n  titles,\n  children,\n  account,\n  announcement,\n}: {\n  product: string;\n  /** Page titles by path; the longest matching prefix wins. */\n  titles: Record<string, string>;\n  children?: React.ReactNode;\n  /** The account menu, at the far right on every screen size. */\n  account?: React.ReactNode;\n  /** The blue strip above the bar (see AnnouncementBar); it takes over the safe-area padding. */\n  announcement?: React.ReactNode;\n}) {\n  const pathname = usePathname();\n  const key =\n    Object.keys(titles)\n      .filter((p) =>\n        p === '/'\n          ? pathname === '/'\n          : pathname === p || pathname.startsWith(`${p}/`),\n      )\n      .sort((a, b) => b.length - a.length)[0] ?? '/';\n  return (\n    <header\n      className={`sticky top-0 z-40 shrink-0 border-b border-border bg-card ${announcement ? '' : 'pt-[env(safe-area-inset-top)]'}`}\n    >\n      {announcement}\n      <Nav aria-label=\"Panel\" containerClassName=\"flex h-14 items-center gap-3\">\n        <SidebarTrigger\n          aria-label=\"Menüyü aç veya kapat\"\n          className=\"size-10 cursor-pointer rounded-full max-md:order-last\"\n        />\n        <Link href=\"/\" className=\"flex items-center gap-2.5 md:hidden\">\n          <Mark uid=\"top-bar\" className=\"size-8\" />\n          <span className=\"flex flex-col leading-tight\">\n            <span className=\"font-sans font-semibold tracking-tight\">\n              Nuven\n            </span>\n            <span className=\"text-xs text-muted-foreground\">{product}</span>\n          </span>\n        </Link>\n        <span aria-hidden className=\"h-5 w-px bg-border max-md:hidden\" />\n        <h2 className=\"truncate font-sans text-base font-semibold tracking-tight max-md:hidden\">\n          {titles[key]}\n        </h2>\n        <div className=\"ml-auto flex items-center gap-2\">\n          {children && (\n            <div className=\"flex items-center gap-2 max-md:hidden\">\n              {children}\n            </div>\n          )}\n          {account}\n        </div>\n      </Nav>\n    </header>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "src/shared/ui/react/top-bar.tsx"
+    }
+  ],
+  "categories": [
+    "nuven"
+  ],
+  "type": "registry:component"
+}

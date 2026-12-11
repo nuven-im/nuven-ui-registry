@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "form-notice",
+  "title": "Form Notice",
+  "description": "Form altında başarı veya hata bildirimi.",
+  "dependencies": [
+    "lucide-react@^0.545.0"
+  ],
+  "registryDependencies": [
+    "https://ui.nuven.im/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "src/shared/ui/react/form-notice.tsx",
+      "content": "import { CircleAlert, CircleCheck } from 'lucide-react';\n\nimport { cn } from '@/shared/lib/utils';\n\n/** A one-line result under a form: green when it worked, red when it didn't. */\nexport function FormNotice({\n  tone,\n  children,\n  className,\n}: {\n  tone: 'success' | 'error';\n  children: React.ReactNode;\n  className?: string;\n}) {\n  const Icon = tone === 'success' ? CircleCheck : CircleAlert;\n  return (\n    <p\n      role={tone === 'error' ? 'alert' : 'status'}\n      className={cn(\n        'flex items-start gap-2 text-sm',\n        tone === 'success' ? 'text-primary' : 'text-destructive',\n        className,\n      )}\n    >\n      <Icon className=\"mt-0.5 size-4 shrink-0\" aria-hidden />\n      <span>{children}</span>\n    </p>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "src/shared/ui/react/form-notice.tsx"
+    }
+  ],
+  "categories": [
+    "nuven"
+  ],
+  "type": "registry:component"
+}

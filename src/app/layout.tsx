@@ -1,30 +1,26 @@
-import { NavigationEvents } from '@/shared/layout/navigation-events';
-import { ClientProviders } from '@/shared/providers/client-provider';
-import { mergeOpenGraph, SITE_NAME, SITE_URL } from '@/shared/seo';
-import { Layout } from '@/shared/ui/react/design-system';
-import '@/styles/globals.css';
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
+import type { ReactNode } from 'react';
 
-type Props = {
-  children: React.ReactNode;
-};
+import { Shell } from '@/components/shell';
+import { BASE, getSections } from '@/lib/registry';
+import '@/styles/globals.css';
 
 export const metadata: Metadata = {
-  metadataBase: new URL(SITE_URL || 'http://localhost:3000'),
-  title: { default: SITE_NAME, template: `%s — ${SITE_NAME}` },
-  openGraph: mergeOpenGraph(),
-  icons: { icon: '/favicon.ico' },
+  metadataBase: new URL(BASE),
+  title: { default: 'Nuven UI', template: '%s — Nuven UI' },
+  description:
+    'Nuven sitelerinin ve panellerinin ortak bileşenleri: shadcn registry olarak tek yerden.',
+  icons: { icon: '/favicon.ico', apple: '/icon.png' },
 };
 
-export default function RootLayout({ children }: Props) {
+export const viewport: Viewport = { themeColor: '#ffffff', colorScheme: 'light' };
+
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <Layout>
-      <body className="overflow-x-hidden">
-        <ClientProviders>
-          <NavigationEvents />
-          {children}
-        </ClientProviders>
+    <html lang="tr" className="antialiased">
+      <body className="min-h-svh overflow-x-hidden bg-background font-sans text-foreground">
+        <Shell sections={getSections()}>{children}</Shell>
       </body>
-    </Layout>
+    </html>
   );
 }

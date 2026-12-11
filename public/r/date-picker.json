@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "date-picker",
+  "title": "Date Picker",
+  "description": "Tarih seçici: shadcn Calendar + Popover; native date input yerine.",
+  "dependencies": [
+    "lucide-react@^0.545.0",
+    "react-day-picker@^10.0.2"
+  ],
+  "registryDependencies": [
+    "https://ui.nuven.im/r/button.json",
+    "https://ui.nuven.im/r/calendar.json",
+    "https://ui.nuven.im/r/popover.json",
+    "https://ui.nuven.im/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "src/shared/ui/react/date-picker.tsx",
+      "content": "'use client';\n\nimport { CalendarDays, X } from 'lucide-react';\nimport { useState } from 'react';\nimport { tr } from 'react-day-picker/locale';\n\nimport { cn } from '@/shared/lib/utils';\nimport { Button } from '@/shared/ui/primitives/button';\nimport { Calendar } from '@/shared/ui/primitives/calendar';\nimport {\n  Popover,\n  PopoverContent,\n  PopoverTrigger,\n} from '@/shared/ui/primitives/popover';\n\n/** YYYY-MM-DD in local time (what forms send). */\nconst iso = (d: Date) =>\n  `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;\n\n/**\n * A date field in the panel's input look: a grey pill that opens shadcn's calendar. Inside a\n * form it sends `name` as YYYY-MM-DD ('' when empty).\n */\nexport function DatePicker({\n  name,\n  placeholder = 'Tarih seç',\n  fromToday = false,\n  className,\n}: {\n  name: string;\n  placeholder?: string;\n  /** Days before today can't be picked. */\n  fromToday?: boolean;\n  className?: string;\n}) {\n  const [date, setDate] = useState<Date | undefined>();\n  const [open, setOpen] = useState(false);\n  const today = new Date(new Date().setHours(0, 0, 0, 0));\n  return (\n    <>\n      <input type=\"hidden\" name={name} value={date ? iso(date) : ''} />\n      <Popover open={open} onOpenChange={setOpen}>\n        <PopoverTrigger asChild>\n          <Button\n            type=\"button\"\n            variant=\"ghost\"\n            className={cn(\n              'h-11 w-full justify-start gap-2 rounded-full bg-background px-4 font-normal text-foreground hover:bg-background hover:text-foreground active:scale-100',\n              !date && 'text-muted-foreground hover:text-muted-foreground',\n              className,\n            )}\n          >\n            <CalendarDays className=\"size-4\" aria-hidden />\n            <span className=\"flex-1 text-start\">\n              {date\n                ? date.toLocaleDateString('tr-TR', {\n                    day: 'numeric',\n                    month: 'long',\n                    year: 'numeric',\n                  })\n                : placeholder}\n            </span>\n            {date && (\n              <span\n                role=\"button\"\n                tabIndex={0}\n                aria-label=\"Temizle\"\n                className=\"rounded-full p-0.5 hover:bg-muted\"\n                onClick={(e) => {\n                  e.stopPropagation();\n                  setDate(undefined);\n                }}\n                onKeyDown={(e) => {\n                  if (e.key === 'Enter') {\n                    e.stopPropagation();\n                    setDate(undefined);\n                  }\n                }}\n              >\n                <X className=\"size-4\" aria-hidden />\n              </span>\n            )}\n          </Button>\n        </PopoverTrigger>\n        <PopoverContent className=\"w-auto p-0\" align=\"start\">\n          <Calendar\n            mode=\"single\"\n            locale={tr}\n            selected={date}\n            defaultMonth={date}\n            disabled={fromToday ? { before: today } : undefined}\n            onSelect={(d) => {\n              setDate(d);\n              setOpen(false);\n            }}\n          />\n        </PopoverContent>\n      </Popover>\n    </>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "src/shared/ui/react/date-picker.tsx"
+    }
+  ],
+  "categories": [
+    "nuven"
+  ],
+  "type": "registry:component"
+}

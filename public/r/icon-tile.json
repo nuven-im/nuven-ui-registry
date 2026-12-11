@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-tile",
+  "title": "Icon Tile",
+  "description": "Renkli kutu içinde ikon.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ui.nuven.im/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "src/shared/ui/react/icon-tile.tsx",
+      "content": "import { cn } from '@/shared/lib/utils';\n\n/** Rounded tile that holds a single icon, like a Settings row icon. */\nexport function IconTile({\n  className,\n  ...props\n}: React.ComponentProps<'span'>) {\n  return (\n    <span\n      className={cn(\n        'inline-grid size-11 place-items-center rounded-xl bg-primary text-primary-foreground',\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n",
+      "type": "registry:component",
+      "target": "src/shared/ui/react/icon-tile.tsx"
+    }
+  ],
+  "categories": [
+    "nuven"
+  ],
+  "type": "registry:component"
+}

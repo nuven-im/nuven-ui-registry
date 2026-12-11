@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "country-flag",
+  "title": "Country Flag",
+  "description": "Ülke bayrağı (ISO kodu ile).",
+  "dependencies": [
+    "country-flag-icons@^1.6.20",
+    "lucide-react@^0.545.0"
+  ],
+  "registryDependencies": [
+    "https://ui.nuven.im/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "src/shared/ui/react/country-flag.tsx",
+      "content": "import * as FLAGS from 'country-flag-icons/string/3x2';\nimport { Globe } from 'lucide-react';\n\nimport { cn } from '@/shared/lib/utils';\n\n/**\n * A country's flag as a crisp SVG image (bundled, no outside request), or a\n * globe when the country is unknown.\n */\nexport function CountryFlag({\n  code,\n  className,\n}: {\n  /** Two-letter country code (\"TR\"); anything else shows the globe. */\n  code?: string;\n  className?: string;\n}) {\n  const svg = code ? (FLAGS as Record<string, string>)[code] : undefined;\n  if (!svg) {\n    return (\n      <Globe\n        aria-hidden\n        className={cn('h-4 w-6 shrink-0 text-muted-foreground', className)}\n      />\n    );\n  }\n  return (\n    // eslint-disable-next-line @next/next/no-img-element -- inline SVG data, nothing to optimise\n    <img\n      src={`data:image/svg+xml;utf8,${encodeURIComponent(svg)}`}\n      alt=\"\"\n      width={24}\n      height={16}\n      className={cn(\n        'h-4 w-6 shrink-0 rounded-sm object-cover ring-1 ring-border',\n        className,\n      )}\n    />\n  );\n}\n",
+      "type": "registry:component",
+      "target": "src/shared/ui/react/country-flag.tsx"
+    }
+  ],
+  "categories": [
+    "nuven"
+  ],
+  "type": "registry:component"
+}

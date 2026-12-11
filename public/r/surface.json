@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "surface",
+  "title": "Surface",
+  "description": "Gri/beyaz yüzey kutusu.",
+  "dependencies": [
+    "@radix-ui/react-slot@^1.5.3"
+  ],
+  "registryDependencies": [
+    "https://ui.nuven.im/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "src/shared/ui/react/surface.tsx",
+      "content": "import { Slot } from '@radix-ui/react-slot';\n\nimport { cn } from '@/shared/lib/utils';\n\ntype Props = React.ComponentProps<'div'> & {\n  /** Render the child element (li, a, Link, details…) as the surface. */\n  asChild?: boolean;\n  /** Clickable or featured card: lifts gently on hover. */\n  interactive?: boolean;\n  /** A cell inside a CellGrid: square, edged by shared hairlines. */\n  cell?: boolean;\n};\n\n/**\n * The site's panel, as on Apple's product pages: a soft grey plate with a\n * continuous rounded corner. No border, no glow — the shape alone separates\n * it from the page. Interactive panels rise a hair and cast a faint shadow.\n */\nexport function Surface({\n  asChild,\n  interactive,\n  cell,\n  className,\n  ...props\n}: Props) {\n  const Comp = asChild ? Slot : 'div';\n  return (\n    <Comp\n      data-slot=\"surface\"\n      data-interactive={interactive || undefined}\n      className={cn(\n        'relative overflow-hidden bg-card',\n        cell ? 'shadow-xs' : 'rounded-2xl',\n        interactive &&\n          'transition-[transform,background-color] duration-300 ease-out' +\n            (cell ? ' hover:bg-muted' : ' hover:scale-[1.01]'),\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n",
+      "type": "registry:component",
+      "target": "src/shared/ui/react/surface.tsx"
+    }
+  ],
+  "categories": [
+    "nuven"
+  ],
+  "type": "registry:component"
+}

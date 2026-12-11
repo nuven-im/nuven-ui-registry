@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "text-field",
+  "title": "Text Field",
+  "description": "Etiketli metin alanı (Field + Input).",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ui.nuven.im/r/field.json",
+    "https://ui.nuven.im/r/input.json"
+  ],
+  "files": [
+    {
+      "path": "src/shared/ui/react/text-field.tsx",
+      "content": "import { Input } from '@/shared/ui/primitives/input';\n\nimport { Field } from './field';\n\ntype Props = Omit<React.ComponentProps<'input'>, 'size'> & {\n  label: string;\n  hint?: string;\n  /** `bg-card` when the field sits on the gray page instead of a white card. */\n  inputClassName?: string;\n};\n\n/** A labelled single-line text input in the iOS Settings style. */\nexport function TextField({\n  label,\n  hint,\n  className,\n  inputClassName,\n  ...props\n}: Props) {\n  return (\n    <Field label={label} hint={hint} className={className}>\n      <Input size=\"lg\" className={inputClassName} {...props} />\n    </Field>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "src/shared/ui/react/text-field.tsx"
+    }
+  ],
+  "categories": [
+    "nuven"
+  ],
+  "type": "registry:component"
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "field",
+  "title": "Field",
+  "description": "Etiket + alan + yardım/hata metni düzeni.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ui.nuven.im/r/label.json",
+    "https://ui.nuven.im/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "src/shared/ui/react/field.tsx",
+      "content": "import { cn } from '@/shared/lib/utils';\nimport { Label } from '@/shared/ui/primitives/label';\n\n/** Label, optional hint and the control below them — the frame of every form field. */\nexport function Field({\n  label,\n  hint,\n  className,\n  children,\n}: {\n  label: string;\n  /** Small grey line under the label. */\n  hint?: string;\n  className?: string;\n  children: React.ReactNode;\n}) {\n  return (\n    // The control sits at the bottom, so fields side by side line up even when only one\n    // has a hint.\n    <Label\n      className={cn('flex h-full flex-col items-stretch gap-1.5', className)}\n    >\n      <span className=\"text-sm font-medium text-foreground\">{label}</span>\n      {hint && (\n        <span className=\"-mt-1 text-xs text-muted-foreground\">{hint}</span>\n      )}\n      <span className=\"mt-auto flex flex-col\">{children}</span>\n    </Label>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "src/shared/ui/react/field.tsx"
+    }
+  ],
+  "categories": [
+    "nuven"
+  ],
+  "type": "registry:component"
+}

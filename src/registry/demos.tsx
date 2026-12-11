@@ -1,0 +1,673 @@
+'use client';
+
+import {
+  Bell,
+  ChartColumn,
+  Inbox,
+  MessageCircle,
+  MoreHorizontal,
+  Plus,
+  Settings,
+  Trash2,
+} from 'lucide-react';
+import { useState, type ReactNode } from 'react';
+
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from '@/shared/ui/primitives/accordion';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from '@/shared/ui/primitives/alert-dialog';
+import { Alert, AlertDescription, AlertTitle } from '@/shared/ui/primitives/alert';
+import { Avatar, AvatarFallback } from '@/shared/ui/primitives/avatar';
+import { Badge } from '@/shared/ui/primitives/badge';
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from '@/shared/ui/primitives/breadcrumb';
+import { Button } from '@/shared/ui/primitives/button';
+import { Calendar } from '@/shared/ui/primitives/calendar';
+import { Card } from '@/shared/ui/primitives/card';
+import { Checkbox } from '@/shared/ui/primitives/checkbox';
+import {
+  Command,
+  CommandEmpty,
+  CommandGroup,
+  CommandInput,
+  CommandItem,
+  CommandList,
+} from '@/shared/ui/primitives/command';
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from '@/shared/ui/primitives/dialog';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from '@/shared/ui/primitives/dropdown-menu';
+import {
+  Empty,
+  EmptyContent,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyMedia,
+  EmptyTitle,
+} from '@/shared/ui/primitives/empty';
+import { Input } from '@/shared/ui/primitives/input';
+import {
+  InputOTP,
+  InputOTPGroup,
+  InputOTPSlot,
+} from '@/shared/ui/primitives/input-otp';
+import {
+  Item,
+  ItemActions,
+  ItemContent,
+  ItemDescription,
+  ItemMedia,
+  ItemTitle,
+} from '@/shared/ui/primitives/item';
+import { Label } from '@/shared/ui/primitives/label';
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from '@/shared/ui/primitives/popover';
+import { RadioGroup, RadioGroupItem } from '@/shared/ui/primitives/radio-group';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/shared/ui/primitives/select';
+import { Separator } from '@/shared/ui/primitives/separator';
+import {
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetHeader,
+  SheetTitle,
+} from '@/shared/ui/primitives/sheet';
+import { Skeleton } from '@/shared/ui/primitives/skeleton';
+import { Spinner } from '@/shared/ui/primitives/spinner';
+import { Switch } from '@/shared/ui/primitives/switch';
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '@/shared/ui/primitives/table';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/shared/ui/primitives/tabs';
+import { Textarea } from '@/shared/ui/primitives/textarea';
+import { Toggle } from '@/shared/ui/primitives/toggle';
+import { ToggleGroup, ToggleGroupItem } from '@/shared/ui/primitives/toggle-group';
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from '@/shared/ui/primitives/tooltip';
+import { Accent } from '@/shared/ui/react/accent';
+import { AnnouncementBar } from '@/shared/ui/react/announcement-bar';
+import { CountryFlag } from '@/shared/ui/react/country-flag';
+import { DatePicker } from '@/shared/ui/react/date-picker';
+import { DocsLink } from '@/shared/ui/react/docs-link';
+import { Field } from '@/shared/ui/react/field';
+import { FormNotice } from '@/shared/ui/react/form-notice';
+import { Heading } from '@/shared/ui/react/heading';
+import { IconTile } from '@/shared/ui/react/icon-tile';
+import { Kicker } from '@/shared/ui/react/kicker';
+import { LanguageMenu } from '@/shared/ui/react/language-menu';
+import { Lead } from '@/shared/ui/react/lead';
+import { Mark } from '@/shared/ui/react/mark';
+import { NumberField } from '@/shared/ui/react/number-field';
+import { PageHeader } from '@/shared/ui/react/page-header';
+import { SectionHeader } from '@/shared/ui/react/section-header';
+import { StatTile } from '@/shared/ui/react/stat-tile';
+import { Surface } from '@/shared/ui/react/surface';
+import { TableCard } from '@/shared/ui/react/table-card';
+import { TextField } from '@/shared/ui/react/text-field';
+import { Wordmark } from '@/shared/ui/react/wordmark';
+
+/** A white card on the grey page: how panel content sits. */
+const OnCard = ({ children }: { children: ReactNode }) => (
+  <Card className="w-full max-w-md gap-4 rounded-2xl p-5">{children}</Card>
+);
+
+function NumberFieldDemo() {
+  const [v, setV] = useState<number | null>(3);
+  return (
+    <OnCard>
+      <Field label="Kaç ay geçerli?">
+        <NumberField name="months" value={v} onChange={setV} min={1} max={12} suffix="ay" />
+      </Field>
+    </OnCard>
+  );
+}
+
+function SheetDemo() {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <Button variant="outline" onClick={() => setOpen(true)}>
+        Paneli aç
+      </Button>
+      <Sheet open={open} onOpenChange={setOpen}>
+        <SheetContent>
+          <SheetHeader>
+            <SheetTitle>Menü</SheetTitle>
+            <SheetDescription>Yandan açılan panel.</SheetDescription>
+          </SheetHeader>
+        </SheetContent>
+      </Sheet>
+    </>
+  );
+}
+
+const ROWS = [
+  { name: 'Ayşe Demir', role: 'Admin', chats: 42 },
+  { name: 'Mert Kaya', role: 'Temsilci', chats: 31 },
+  { name: 'Elif Şahin', role: 'Temsilci', chats: 18 },
+];
+
+const DemoTable = () => (
+  <Table>
+    <TableHeader>
+      <TableRow>
+        <TableHead>Kişi</TableHead>
+        <TableHead>Rol</TableHead>
+        <TableHead className="text-end">Sohbet</TableHead>
+      </TableRow>
+    </TableHeader>
+    <TableBody>
+      {ROWS.map((r) => (
+        <TableRow key={r.name}>
+          <TableCell className="font-medium">{r.name}</TableCell>
+          <TableCell>{r.role}</TableCell>
+          <TableCell className="text-end tabular-nums">{r.chats}</TableCell>
+        </TableRow>
+      ))}
+    </TableBody>
+  </Table>
+);
+
+/** Live examples, keyed by registry item name. Items without one show only their code. */
+export const DEMOS: Record<string, () => ReactNode> = {
+  button: () => (
+    <div className="flex flex-wrap items-center gap-3">
+      <Button>Kaydet</Button>
+      <Button variant="outline">Vazgeç</Button>
+      <Button variant="secondary">İkincil</Button>
+      <Button variant="ghost">Ghost</Button>
+      <Button variant="destructive">
+        <Trash2 /> Sil
+      </Button>
+      <Button size="icon" aria-label="Ekle">
+        <Plus />
+      </Button>
+      <Button isLoading>Kaydediliyor</Button>
+    </div>
+  ),
+  badge: () => (
+    <div className="flex gap-2">
+      <Badge>Aktif</Badge>
+      <Badge variant="secondary">Taslak</Badge>
+      <Badge variant="outline">Bekliyor</Badge>
+      <Badge variant="destructive">Süresi doldu</Badge>
+    </div>
+  ),
+  card: () => (
+    <Card className="w-full max-w-sm gap-2 rounded-2xl p-6">
+      <p className="font-sans text-lg font-semibold">Canlı destek</p>
+      <p className="text-sm text-muted-foreground">10 temsilci koltuğu, sınırsız sohbet.</p>
+    </Card>
+  ),
+  input: () => (
+    <OnCard>
+      <Label htmlFor="d-email">E-posta</Label>
+      <Input id="d-email" placeholder="ornek@sirket.com" />
+    </OnCard>
+  ),
+  textarea: () => (
+    <OnCard>
+      <Textarea placeholder="Mesajını yaz…" rows={3} />
+    </OnCard>
+  ),
+  label: () => (
+    <div className="flex items-center gap-2">
+      <Checkbox id="d-terms" />
+      <Label htmlFor="d-terms">Sözleşmeyi okudum</Label>
+    </div>
+  ),
+  checkbox: () => (
+    <div className="flex items-center gap-2">
+      <Checkbox id="d-c" defaultChecked />
+      <Label htmlFor="d-c">E-posta bildirimleri</Label>
+    </div>
+  ),
+  switch: () => (
+    <div className="flex items-center gap-3">
+      <Switch id="d-s" defaultChecked />
+      <Label htmlFor="d-s">Otomatik yenileme</Label>
+    </div>
+  ),
+  'radio-group': () => (
+    <RadioGroup defaultValue="monthly" className="gap-3">
+      <div className="flex items-center gap-2">
+        <RadioGroupItem value="monthly" id="d-m" />
+        <Label htmlFor="d-m">Aylık</Label>
+      </div>
+      <div className="flex items-center gap-2">
+        <RadioGroupItem value="yearly" id="d-y" />
+        <Label htmlFor="d-y">Yıllık (2 ay bedava)</Label>
+      </div>
+    </RadioGroup>
+  ),
+  select: () => (
+    <OnCard>
+      <Select defaultValue="auto">
+        <SelectTrigger>
+          <SelectValue />
+        </SelectTrigger>
+        <SelectContent>
+          <SelectItem value="auto">Otomatik</SelectItem>
+          <SelectItem value="tr">Türkçe</SelectItem>
+          <SelectItem value="en">English</SelectItem>
+        </SelectContent>
+      </Select>
+    </OnCard>
+  ),
+  'input-otp': () => (
+    <InputOTP maxLength={6}>
+      <InputOTPGroup>
+        {[0, 1, 2, 3, 4, 5].map((i) => (
+          <InputOTPSlot key={i} index={i} />
+        ))}
+      </InputOTPGroup>
+    </InputOTP>
+  ),
+  alert: () => (
+    <Alert className="max-w-md">
+      <Bell />
+      <AlertTitle>Aboneliğin 5 gün sonra bitiyor</AlertTitle>
+      <AlertDescription>Yenilemeyi açarsan kesinti olmaz.</AlertDescription>
+    </Alert>
+  ),
+  'alert-dialog': () => (
+    <AlertDialog>
+      <AlertDialogTrigger asChild>
+        <Button variant="destructive">Kişiyi çıkar</Button>
+      </AlertDialogTrigger>
+      <AlertDialogContent>
+        <AlertDialogHeader>
+          <AlertDialogTitle>Ayşe ekipten çıkarılsın mı?</AlertDialogTitle>
+          <AlertDialogDescription>
+            Cihazları yeni mesajları hemen almayı bırakır.
+          </AlertDialogDescription>
+        </AlertDialogHeader>
+        <AlertDialogFooter>
+          <AlertDialogCancel>Vazgeç</AlertDialogCancel>
+          <AlertDialogAction>Çıkar</AlertDialogAction>
+        </AlertDialogFooter>
+      </AlertDialogContent>
+    </AlertDialog>
+  ),
+  dialog: () => (
+    <Dialog>
+      <DialogTrigger asChild>
+        <Button variant="outline">Pencereyi aç</Button>
+      </DialogTrigger>
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>Kişi ekle</DialogTitle>
+          <DialogDescription>E-postayı gir, rolleri seç.</DialogDescription>
+        </DialogHeader>
+        <Input placeholder="ornek@sirket.com" />
+        <Button>Davet et</Button>
+      </DialogContent>
+    </Dialog>
+  ),
+  sheet: () => <SheetDemo />,
+  'dropdown-menu': () => (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <Button variant="outline" size="icon" aria-label="Diğer">
+          <MoreHorizontal />
+        </Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="start">
+        <DropdownMenuLabel>Sohbet</DropdownMenuLabel>
+        <DropdownMenuItem>
+          <Inbox /> Kuyruğa bırak
+        </DropdownMenuItem>
+        <DropdownMenuItem>
+          <Settings /> Ayarlar
+        </DropdownMenuItem>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem>
+          <Trash2 /> Kapat
+        </DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  ),
+  popover: () => (
+    <Popover>
+      <PopoverTrigger asChild>
+        <Button variant="outline">Aç</Button>
+      </PopoverTrigger>
+      <PopoverContent>Küçük bir açılır panel.</PopoverContent>
+    </Popover>
+  ),
+  tooltip: () => (
+    <TooltipProvider>
+      <Tooltip>
+        <TooltipTrigger asChild>
+          <Button variant="outline" size="icon" aria-label="Bildirimler">
+            <Bell />
+          </Button>
+        </TooltipTrigger>
+        <TooltipContent>Bildirimler</TooltipContent>
+      </Tooltip>
+    </TooltipProvider>
+  ),
+  accordion: () => (
+    <Accordion type="single" collapsible className="w-full max-w-md">
+      <AccordionItem value="a">
+        <AccordionTrigger>Widget hangi dilde açılır?</AccordionTrigger>
+        <AccordionContent>Ziyaretçinin seçimi, data-lang, sayfa dili, tarayıcı dili.</AccordionContent>
+      </AccordionItem>
+      <AccordionItem value="b">
+        <AccordionTrigger>Mesajlar ne kadar saklanır?</AccordionTrigger>
+        <AccordionContent>Son mesajdan sonra 30 gün.</AccordionContent>
+      </AccordionItem>
+    </Accordion>
+  ),
+  tabs: () => (
+    <Tabs defaultValue="today" className="w-full max-w-md">
+      <TabsList>
+        <TabsTrigger value="today">Bugün</TabsTrigger>
+        <TabsTrigger value="week">Bu hafta</TabsTrigger>
+        <TabsTrigger value="month">Bu ay</TabsTrigger>
+      </TabsList>
+      <TabsContent value="today" className="pt-3 text-sm text-muted-foreground">
+        12 yeni sohbet
+      </TabsContent>
+      <TabsContent value="week" className="pt-3 text-sm text-muted-foreground">
+        84 yeni sohbet
+      </TabsContent>
+      <TabsContent value="month" className="pt-3 text-sm text-muted-foreground">
+        311 yeni sohbet
+      </TabsContent>
+    </Tabs>
+  ),
+  toggle: () => (
+    <Toggle aria-label="Bildirimler">
+      <Bell /> Bildirim
+    </Toggle>
+  ),
+  'toggle-group': () => (
+    <ToggleGroup type="single" defaultValue="desktop">
+      <ToggleGroupItem value="desktop">Masaüstü</ToggleGroupItem>
+      <ToggleGroupItem value="mobile">Mobil</ToggleGroupItem>
+    </ToggleGroup>
+  ),
+  avatar: () => (
+    <div className="flex gap-2">
+      <Avatar>
+        <AvatarFallback>AD</AvatarFallback>
+      </Avatar>
+      <Avatar>
+        <AvatarFallback>MK</AvatarFallback>
+      </Avatar>
+    </div>
+  ),
+  breadcrumb: () => (
+    <Breadcrumb>
+      <BreadcrumbList>
+        <BreadcrumbItem>
+          <BreadcrumbLink href="#">Ana sayfa</BreadcrumbLink>
+        </BreadcrumbItem>
+        <BreadcrumbSeparator />
+        <BreadcrumbItem>
+          <BreadcrumbLink href="#">Ayarlar</BreadcrumbLink>
+        </BreadcrumbItem>
+        <BreadcrumbSeparator />
+        <BreadcrumbItem>
+          <BreadcrumbPage>Widget</BreadcrumbPage>
+        </BreadcrumbItem>
+      </BreadcrumbList>
+    </Breadcrumb>
+  ),
+  separator: () => (
+    <div className="w-full max-w-sm text-sm">
+      Üst
+      <Separator className="my-3" />
+      Alt
+    </div>
+  ),
+  skeleton: () => (
+    <div className="flex w-full max-w-sm items-center gap-3">
+      <Skeleton className="size-10 rounded-full" />
+      <div className="flex flex-1 flex-col gap-2">
+        <Skeleton className="h-4 w-3/4" />
+        <Skeleton className="h-4 w-1/2" />
+      </div>
+    </div>
+  ),
+  spinner: () => <Spinner />,
+  table: () => (
+    <Card className="w-full max-w-lg rounded-2xl p-2">
+      <DemoTable />
+    </Card>
+  ),
+  calendar: () => (
+    <Card className="w-fit rounded-2xl p-3">
+      <Calendar mode="single" />
+    </Card>
+  ),
+  command: () => (
+    <Card className="w-full max-w-md overflow-hidden rounded-2xl p-0">
+      <Command>
+        <CommandInput placeholder="Ara…" />
+        <CommandList>
+          <CommandEmpty>Sonuç yok.</CommandEmpty>
+          <CommandGroup heading="Sayfalar">
+            <CommandItem>Gelen kutusu</CommandItem>
+            <CommandItem>İstatistikler</CommandItem>
+            <CommandItem>Ayarlar</CommandItem>
+          </CommandGroup>
+        </CommandList>
+      </Command>
+    </Card>
+  ),
+  empty: () => (
+    <Empty>
+      <EmptyHeader>
+        <EmptyMedia variant="icon">
+          <MessageCircle />
+        </EmptyMedia>
+        <EmptyTitle>Açık sohbet yok</EmptyTitle>
+        <EmptyDescription>Yeni bir ziyaretçi yazınca burada görünür.</EmptyDescription>
+      </EmptyHeader>
+      <EmptyContent>
+        <Button variant="outline">Kodu al</Button>
+      </EmptyContent>
+    </Empty>
+  ),
+  item: () => (
+    <Item className="w-full max-w-md bg-card">
+      <ItemMedia>
+        <IconTile>
+          <ChartColumn className="size-5" />
+        </IconTile>
+      </ItemMedia>
+      <ItemContent>
+        <ItemTitle>İstatistikler</ItemTitle>
+        <ItemDescription>Bugün 12 yeni sohbet</ItemDescription>
+      </ItemContent>
+      <ItemActions>
+        <Button size="sm" variant="outline">
+          Aç
+        </Button>
+      </ItemActions>
+    </Item>
+  ),
+  accent: () => (
+    <Heading size="title">
+      Müşterilerinle <Accent>şifreli</Accent> konuş.
+    </Heading>
+  ),
+  'announcement-bar': () => (
+    <div className="w-full">
+      <AnnouncementBar href="#" cta="Yenile">
+        Aboneliğin 3 gün sonra bitiyor.
+      </AnnouncementBar>
+    </div>
+  ),
+  'country-flag': () => (
+    <div className="flex items-center gap-3">
+      <CountryFlag code="TR" className="h-5" />
+      <CountryFlag code="DE" className="h-5" />
+      <CountryFlag code="US" className="h-5" />
+    </div>
+  ),
+  'date-picker': () => (
+    <OnCard>
+      <Field label="Bitiş tarihi">
+        <DatePicker name="ends" fromToday />
+      </Field>
+    </OnCard>
+  ),
+  'docs-link': () => <DocsLink to="/business/widget-kurulumu" />,
+  field: () => (
+    <OnCard>
+      <Field label="Şirket adı" hint="Faturada görünür.">
+        <Input defaultValue="Kahve Dükkanı" />
+      </Field>
+    </OnCard>
+  ),
+  'form-notice': () => (
+    <div className="flex w-full max-w-md flex-col gap-3">
+      <FormNotice tone="success">Kaydedildi.</FormNotice>
+      <FormNotice tone="error">Bu kod geçersiz.</FormNotice>
+    </div>
+  ),
+  heading: () => (
+    <div className="flex flex-col gap-2">
+      <Heading size="display" as="h1">
+        Başlık
+      </Heading>
+      <Heading size="title">Bölüm başlığı</Heading>
+    </div>
+  ),
+  'icon-tile': () => (
+    <div className="flex gap-3">
+      <IconTile>
+        <Inbox className="size-5" />
+      </IconTile>
+      <IconTile>
+        <Settings className="size-5" />
+      </IconTile>
+    </div>
+  ),
+  kicker: () => <Kicker>Canlı Destek</Kicker>,
+  'language-menu': () => (
+    <LanguageMenu
+      compact
+      label="Dil"
+      options={[
+        { lang: 'tr', label: 'Türkçe', href: '#', current: true },
+        { lang: 'en', label: 'English', href: '#', current: false },
+        { lang: 'de', label: 'Deutsch', href: '#', current: false },
+        { lang: 'ru', label: 'Русский', href: '#', current: false },
+        { lang: 'ar', label: 'العربية', href: '#', current: false },
+      ]}
+    />
+  ),
+  lead: () => <Lead>Web sitene tek satır kodla canlı destek ekle.</Lead>,
+  mark: () => (
+    <div className="flex items-center gap-4">
+      <Mark className="size-12" />
+      <span className="rounded-2xl bg-primary p-3">
+        <Mark inverted className="size-12" />
+      </span>
+    </div>
+  ),
+  'number-field': () => <NumberFieldDemo />,
+  'page-header': () => (
+    <PageHeader
+      title="Widget"
+      description="Sitene ekleyeceğin sohbet balonunu kur ve görünümünü ayarla."
+      docs="/business/widget-kurulumu"
+      aside={<Button>Kaydet</Button>}
+      className="w-full"
+    />
+  ),
+  'section-header': () => (
+    <SectionHeader
+      kicker="Fiyatlar"
+      title="Tek plan, her şey dahil."
+      lead="10 temsilci koltuğu ve sınırsız sohbet."
+    />
+  ),
+  'stat-tile': () => (
+    <div className="grid w-full max-w-lg grid-cols-2 gap-3">
+      <StatTile label="Yeni sohbet" value="128" hint="bu hafta" emphasis />
+      <StatTile label="İlk yanıt" value="1 dk 40 sn" hint="ortalama" />
+    </div>
+  ),
+  surface: () => (
+    <Surface className="w-full max-w-sm p-6 text-sm">Yüzey kutusu</Surface>
+  ),
+  'table-card': () => (
+    <TableCard
+      title="Şirket ekibi"
+      meta="3/10 koltuk"
+      action={
+        <Button size="sm">
+          <Plus /> Kişi ekle
+        </Button>
+      }
+      className="w-full max-w-lg"
+    >
+      <DemoTable />
+    </TableCard>
+  ),
+  'text-field': () => (
+    <OnCard>
+      <TextField label="Görünen ad" hint="Ziyaretçiler bu adı görür." defaultValue="Ayşe" />
+    </OnCard>
+  ),
+  wordmark: () => (
+    <div className="flex flex-col gap-3">
+      <Wordmark uid="demo-1" />
+      <Wordmark uid="demo-2" product="Business" />
+    </div>
+  ),
+};

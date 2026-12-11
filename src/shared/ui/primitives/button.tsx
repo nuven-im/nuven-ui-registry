@@ -5,35 +5,45 @@ import * as React from 'react';
 
 import { cn } from '@/shared/lib/utils';
 
+/**
+ * shadcn/ui Button in Apple's language: rounded pills, sentence case, one
+ * blue for the main action and quiet fills for everything else. A press
+ * gives a little; nothing jumps. Colours come from styles/themes.css.
+ */
 const buttonVariants = cva(
-  'inline-flex items-center z-0 after:absolute after:inset-0 after:rounded-inherit after:-z-10 after:transition-all justify-center relative cursor-pointer gap-2 whitespace-nowrap text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none shrink-0 [&_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 aria-invalid:border-destructive',
+  "relative inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 whitespace-nowrap font-normal tracking-tight outline-none transition-[background-color,border-color,color,opacity,transform] duration-200 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 focus-visible:ring-3 focus-visible:ring-primary [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
-        default:
-          'items-center justify-center text-primary-foreground after:bg-primary hover:after:scale-105',
+        /** The one main action: Apple blue. */
+        default: 'bg-primary text-primary-foreground hover:bg-primary',
         destructive:
-          'bg-destructive text-white shadow-xs hover:bg-destructive/90 focus-visible:ring-destructive/20',
+          'bg-destructive text-destructive-foreground hover:bg-destructive',
+        /** Round icon button, as in iOS navigation bars. */
+        hud: 'inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full bg-card text-primary transition-colors hover:bg-primary hover:text-primary-foreground active:scale-95 disabled:cursor-default disabled:text-muted-foreground disabled:opacity-60 [&_svg]:size-4',
+        /** Secondary action: a blue outline that fills softly on hover. */
         outline:
-          'hover:text-accent-foreground after:border after:border-border hover:after:bg-accent hover:after:scale-105',
+          'border border-primary bg-transparent text-primary hover:bg-primary hover:text-primary-foreground',
         secondary:
-          'text-secondary-foreground after:bg-secondary after:border after:border-border hover:after:scale-105',
+          'bg-card text-foreground hover:bg-primary hover:text-primary-foreground',
         ghost:
-          'hover:text-accent-foreground after:bg-transparent hover:after:bg-accent hover:after:scale-105',
-        transparent: '',
-        link: "text-foreground text-sm hover:underline underline-offset-4 [&_svg:not([class*='size-'])]:size-4",
+          'text-muted-foreground hover:bg-primary hover:text-primary-foreground active:scale-[0.97]',
+        /** A filter chip that is switched on. */
+        selected: 'border border-primary bg-muted text-primary',
+        link: 'text-primary underline-offset-4 hover:underline',
       },
       size: {
-        default:
-          "h-9 px-4 py-2 has-[>svg]:px-3 [&_svg:not([class*='size-'])]:size-4",
-        sm: "h-8 gap-1.5 px-3 has-[>svg]:px-2.5 [&_svg:not([class*='size-'])]:size-4",
-        lg: "h-10 px-6 has-[>svg]:px-4 [&_svg:not([class*='size-'])]:size-4 font-bold",
-        xl: "h-12 px-6 has-[>svg]:px-4 [&_svg:not([class*='size-'])]:size-4",
-        icon: "size-8 [&_svg:not([class*='size-'])]:size-4",
-        clear: '',
+        default: 'h-9 px-4 text-sm',
+        sm: 'h-7 gap-1.5 px-3 text-xs',
+        lg: 'h-11 px-6 text-base',
+        xl: 'h-12 px-7 text-base',
+        icon: 'size-9',
+        /** Size comes from the `hud` variant itself. */
+        hud: '',
       },
       shape: {
-        circle: 'rounded-full after:rounded-full',
+        circle: 'rounded-full',
+        rounded: 'rounded-full',
       },
     },
     defaultVariants: {
@@ -66,10 +76,17 @@ function Button({
     <Comp
       data-slot="button"
       data-loading={isLoading ? 'active' : 'inactive'}
-      className={cn(buttonVariants({ variant, size, className, shape }))}
+      className={cn(buttonVariants({ variant, size, shape }), className)}
       {...props}
     >
-      {isLoading ? <LoaderCircleIcon className="animate-spin" /> : children}
+      {isLoading && !asChild ? (
+        <>
+          <LoaderCircleIcon className="animate-spin" aria-hidden />
+          {children}
+        </>
+      ) : (
+        children
+      )}
     </Comp>
   );
 }

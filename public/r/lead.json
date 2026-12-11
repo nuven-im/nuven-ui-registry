@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "lead",
+  "title": "Lead",
+  "description": "Başlık altındaki açıklama paragrafı.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ui.nuven.im/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "src/shared/ui/react/lead.tsx",
+      "content": "import { cn } from '@/shared/lib/utils';\n\n/** Intro paragraph under a headline. */\nexport function Lead({ className, ...props }: React.ComponentProps<'p'>) {\n  return (\n    <p\n      className={cn(\n        'text-lg text-pretty text-muted-foreground md:text-xl',\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n",
+      "type": "registry:component",
+      "target": "src/shared/ui/react/lead.tsx"
+    }
+  ],
+  "categories": [
+    "nuven"
+  ],
+  "type": "registry:component"
+}

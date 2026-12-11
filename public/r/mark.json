@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "mark",
+  "title": "Mark",
+  "description": "Nuven logosu (işaret).",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ui.nuven.im/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "src/shared/ui/react/mark.tsx",
+      "content": "import { cn } from '@/shared/lib/utils';\n\ntype MarkProps = {\n  /** Kept for call sites; the mark has no document-global ids. */\n  uid?: string;\n  className?: string;\n  title?: string;\n  /** On a blue tile: a white square with the blue ribbon. */\n  inverted?: boolean;\n};\n\n/** The Nuven mark: the white \"nu\" ribbon with its dot on a blue rounded square. */\nexport function Mark({ className, title, inverted }: MarkProps) {\n  return (\n    <svg\n      viewBox=\"0 0 512 512\"\n      className={cn('block shrink-0', className)}\n      role={title ? 'img' : undefined}\n      aria-hidden={title ? undefined : true}\n      aria-label={title}\n    >\n      <rect\n        width=\"512\"\n        height=\"512\"\n        rx=\"115\"\n        className={inverted ? 'fill-primary-foreground' : 'fill-primary'}\n      />\n      <g transform=\"translate(95 141) scale(2.3)\">\n        <path\n          d=\"M8 84 V40 A24 24 0 0 1 56 40 V60 A24 24 0 0 0 104 60 V16\"\n          fill=\"none\"\n          className={inverted ? 'stroke-primary' : 'stroke-primary-foreground'}\n          strokeWidth=\"16\"\n          strokeLinecap=\"round\"\n          strokeLinejoin=\"round\"\n        />\n        <circle\n          cx=\"130\"\n          cy=\"82\"\n          r=\"10\"\n          className={inverted ? 'fill-primary' : 'fill-primary-foreground'}\n        />\n      </g>\n    </svg>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "src/shared/ui/react/mark.tsx"
+    }
+  ],
+  "categories": [
+    "nuven"
+  ],
+  "type": "registry:component"
+}

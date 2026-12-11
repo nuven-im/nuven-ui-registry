@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "heading",
+  "title": "Heading",
+  "description": "Sayfa ve bölüm başlıkları.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ui.nuven.im/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "src/shared/ui/react/heading.tsx",
+      "content": "import { cn } from '@/shared/lib/utils';\n\ntype Props = React.ComponentProps<'h2'> & {\n  /** `display` for page titles, `title` for section titles. */\n  size?: 'display' | 'title';\n  /** Heading level to render (defaults to h2). */\n  as?: 'h1' | 'h2' | 'h3';\n};\n\n/** Headline in the display face: large, tight, sentence case. */\nexport function Heading({\n  size = 'title',\n  as: Comp = 'h2',\n  className,\n  ...props\n}: Props) {\n  return (\n    <Comp\n      className={cn(\n        'font-sans font-semibold text-balance text-foreground',\n        size === 'display'\n          ? 'text-5xl tracking-tight md:text-7xl'\n          : 'text-3xl tracking-tight md:text-5xl',\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n",
+      "type": "registry:component",
+      "target": "src/shared/ui/react/heading.tsx"
+    }
+  ],
+  "categories": [
+    "nuven"
+  ],
+  "type": "registry:component"
+}

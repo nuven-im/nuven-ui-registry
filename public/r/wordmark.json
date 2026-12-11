@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "wordmark",
+  "title": "Wordmark",
+  "description": "Logo + “Nuven” + isteğe bağlı ürün adı (Business, Docs).",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ui.nuven.im/r/mark.json",
+    "https://ui.nuven.im/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "src/shared/ui/react/wordmark.tsx",
+      "content": "import { cn } from '@/shared/lib/utils';\n\nimport { Mark } from './mark';\n\n/**\n * The mark followed by \"Nuven\" and an optional product name in the primary colour\n * (\"Business\", \"Docs\").\n */\nexport function Wordmark({\n  uid,\n  product,\n  className,\n}: {\n  uid: string;\n  product?: string;\n  className?: string;\n}) {\n  return (\n    <span className={cn('inline-flex items-center gap-2', className)}>\n      <Mark uid={uid} className=\"size-7\" />\n      <span className=\"font-sans text-lg font-semibold tracking-tight whitespace-nowrap\">\n        Nuven\n        {product && <span className=\"text-primary\"> {product}</span>}\n      </span>\n    </span>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "src/shared/ui/react/wordmark.tsx"
+    }
+  ],
+  "categories": [
+    "nuven"
+  ],
+  "type": "registry:component"
+}

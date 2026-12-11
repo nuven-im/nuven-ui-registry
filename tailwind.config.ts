@@ -11,7 +11,8 @@ const config = {
     container: {
       center: true,
       padding: {
-        DEFAULT: '0.6rem',
+        DEFAULT: '1.25rem',
+        sm: '2rem',
       },
       screens: {
         sm: '80rem',
@@ -61,7 +62,7 @@ const config = {
           foreground: 'hsl(var(--secondary-foreground))',
         },
         sidebar: {
-          DEFAULT: 'hsl(var(--sidebar))',
+          DEFAULT: 'hsl(var(--sidebar-background))',
           foreground: 'hsl(var(--sidebar-foreground))',
           primary: {
             DEFAULT: 'hsl(var(--sidebar-primary))',
@@ -77,7 +78,7 @@ const config = {
       },
       fontFamily: {
         sans: [
-          'DM Sans',
+          'Poppins',
           '-apple-system',
           'BlinkMacSystemFont',
           'Segoe UI',

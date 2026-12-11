@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "drawer",
+  "title": "Drawer",
+  "description": "Alttan açılan çekmece (vaul).",
+  "dependencies": [
+    "vaul@^1.1.2"
+  ],
+  "registryDependencies": [
+    "https://ui.nuven.im/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "src/shared/ui/primitives/drawer.tsx",
+      "content": "'use client';\n\nimport * as React from 'react';\nimport { Drawer as DrawerPrimitive } from 'vaul';\n\nimport { cn } from '@/shared/lib/utils';\n\n/** shadcn Drawer (vaul): a bottom sheet you can drag down to close. Used on phones. */\nfunction Drawer(props: React.ComponentProps<typeof DrawerPrimitive.Root>) {\n  return <DrawerPrimitive.Root data-slot=\"drawer\" {...props} />;\n}\n\nfunction DrawerContent({\n  className,\n  children,\n  ...props\n}: React.ComponentProps<typeof DrawerPrimitive.Content>) {\n  return (\n    <DrawerPrimitive.Portal>\n      <DrawerPrimitive.Overlay className=\"fixed inset-0 z-50 bg-black/50\" />\n      <DrawerPrimitive.Content\n        data-slot=\"drawer-content\"\n        className={cn(\n          'fixed inset-x-0 bottom-0 z-50 flex max-h-[92dvh] flex-col overflow-hidden rounded-t-3xl border-t border-border bg-card pb-[env(safe-area-inset-bottom)] outline-none',\n          className,\n        )}\n        {...props}\n      >\n        <span\n          aria-hidden\n          className=\"mx-auto my-2.5 h-[5px] w-10 shrink-0 rounded-full bg-border\"\n        />\n        {children}\n      </DrawerPrimitive.Content>\n    </DrawerPrimitive.Portal>\n  );\n}\n\nconst DrawerTitle = DrawerPrimitive.Title;\nconst DrawerDescription = DrawerPrimitive.Description;\n\nexport { Drawer, DrawerContent, DrawerDescription, DrawerTitle };\n",
+      "type": "registry:ui"
+    }
+  ],
+  "categories": [
+    "primitives"
+  ],
+  "type": "registry:ui"
+}

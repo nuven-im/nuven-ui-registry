@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "floating-input",
+  "title": "Floating Input",
+  "description": "Etiketi içinde yüzen giriş alanı.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ui.nuven.im/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "src/shared/ui/primitives/floating-input.tsx",
+      "content": "import React, { useEffect, useMemo } from 'react';\n\nimport { cn } from '@/shared/lib/utils';\n\ninterface Props extends Omit<React.ComponentProps<'input'>, 'size'> {\n  label: string;\n  size?: 'sm' | 'default' | 'lg';\n}\n\nfunction FloatingInput({\n  label,\n  value: state,\n  onChange,\n  className = '',\n  size = 'default',\n  defaultValue,\n  required,\n  ...props\n}: Props) {\n  const [value, setValue] = React.useState<\n    React.ComponentProps<'input'>['value']\n  >(defaultValue || state || '');\n\n  function handleChange(e: React.ChangeEvent<HTMLInputElement>) {\n    setValue(e.target.value);\n    onChange?.(e);\n  }\n\n  const hasValue = useMemo(() => {\n    if (!value) return false;\n    if (typeof value == 'number') {\n      return true;\n    }\n    return value.length > 0;\n  }, [value]);\n\n  useEffect(() => {\n    setValue(state);\n  }, [state]);\n\n  return (\n    <div\n      data-size={size}\n      className={cn(\n        'relative h-fit w-full data-[size=default]:h-9 data-[size=lg]:h-10',\n        className,\n      )}\n    >\n      <input\n        required={required}\n        className={cn(\n          'peer flex w-full min-w-0 rounded-lg border border-input bg-transparent px-3 pt-4 pb-1 text-base shadow-xs transition-[color,box-shadow] outline-none selection:bg-primary selection:text-primary-foreground file:inline-flex file:h-7 file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm',\n          'focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50',\n          'aria-invalid:border-destructive aria-invalid:ring-destructive/20',\n        )}\n        value={value}\n        onChange={handleChange}\n        {...props}\n      />\n      <label\n        className={cn(\n          'pointer-events-none absolute left-0 pl-3 text-muted-foreground transition-all',\n          {\n            'top-1 !text-xs': hasValue,\n            'top-1/2 -translate-y-1/2 text-sm peer-focus:top-3 peer-focus:text-xs':\n              !hasValue,\n          },\n        )}\n      >\n        {label} {required ? <span className=\"text-destructive\">*</span> : null}\n      </label>\n    </div>\n  );\n}\n\nexport { FloatingInput };\n",
+      "type": "registry:ui"
+    }
+  ],
+  "categories": [
+    "primitives"
+  ],
+  "type": "registry:ui"
+}

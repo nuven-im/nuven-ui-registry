@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "kicker",
+  "title": "Kicker",
+  "description": "Başlığın üstündeki küçük üst başlık.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ui.nuven.im/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "src/shared/ui/react/kicker.tsx",
+      "content": "import { cn } from '@/shared/lib/utils';\n\n/** Eyebrow above a headline: a short topic line in a calm accent. */\nexport function Kicker({ className, ...props }: React.ComponentProps<'p'>) {\n  return (\n    <p\n      className={cn(\n        'inline-flex items-center text-base font-semibold tracking-tight text-primary',\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n",
+      "type": "registry:component",
+      "target": "src/shared/ui/react/kicker.tsx"
+    }
+  ],
+  "categories": [
+    "nuven"
+  ],
+  "type": "registry:component"
+}

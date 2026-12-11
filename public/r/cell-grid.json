@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "cell-grid",
+  "title": "Cell Grid",
+  "description": "Arka plan için hücre ızgarası deseni.",
+  "dependencies": [
+    "@radix-ui/react-slot@^1.5.3"
+  ],
+  "registryDependencies": [
+    "https://ui.nuven.im/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "src/shared/ui/react/cell-grid.tsx",
+      "content": "import { Slot } from '@radix-ui/react-slot';\n\nimport { cn } from '@/shared/lib/utils';\n\ntype Props = React.ComponentProps<'div'> & {\n  /** Render the child list (ul, ol) as the grid. */\n  asChild?: boolean;\n  /**\n   * On phones, lay the cards out as a swipeable row (as in the App Store) instead\n   * of a stacked list. For sets of independent cards, not for ordered lists.\n   */\n  rail?: boolean;\n};\n\n/**\n * A grid of separate tiles, one small gap apart (put `Surface cell` items\n * inside). With `rail`, phones get a horizontal, snapping row where the next\n * card peeks in from the edge.\n */\nexport function CellGrid({ asChild, rail, className, ...props }: Props) {\n  const Comp = asChild ? Slot : 'div';\n  return (\n    <Comp\n      className={cn(\n        rail\n          ? [\n              'max-sm:-mx-5 max-sm:flex max-sm:snap-x max-sm:snap-mandatory max-sm:scroll-px-5 max-sm:gap-5 max-sm:overflow-x-auto max-sm:px-5 max-sm:[scrollbar-width:none] max-sm:[&::-webkit-scrollbar]:hidden',\n              'max-sm:*:w-[84%] max-sm:*:shrink-0 max-sm:*:snap-start',\n              'sm:grid sm:gap-5',\n            ]\n          : 'grid gap-5',\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n",
+      "type": "registry:component",
+      "target": "src/shared/ui/react/cell-grid.tsx"
+    }
+  ],
+  "categories": [
+    "nuven"
+  ],
+  "type": "registry:component"
+}

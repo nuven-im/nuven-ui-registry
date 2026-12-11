@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "docs-link",
+  "title": "Docs Link",
+  "description": "docs.nuven.im'deki ilgili sayfaya “Nasıl kullanılır?” bağlantısı.",
+  "dependencies": [
+    "lucide-react@^0.545.0"
+  ],
+  "registryDependencies": [
+    "https://ui.nuven.im/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "src/shared/ui/react/docs-link.tsx",
+      "content": "import { BookOpen } from 'lucide-react';\n\nimport { cn } from '@/shared/lib/utils';\n\nconst DOCS = 'https://docs.nuven.im';\n\n/** \"How does this work?\": opens the matching docs.nuven.im page (path + optional #heading) in a new tab. */\nexport function DocsLink({\n  to,\n  label = 'Nasıl kullanılır?',\n  className,\n}: {\n  to: string;\n  label?: string;\n  className?: string;\n}) {\n  return (\n    <a\n      href={`${DOCS}${to}`}\n      target=\"_blank\"\n      rel=\"noopener\"\n      className={cn(\n        'inline-flex w-fit shrink-0 items-center gap-1.5 text-sm font-medium text-primary underline-offset-4 hover:underline',\n        className,\n      )}\n    >\n      <BookOpen className=\"size-4\" aria-hidden />\n      {label}\n    </a>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "src/shared/ui/react/docs-link.tsx"
+    }
+  ],
+  "categories": [
+    "nuven"
+  ],
+  "type": "registry:component"
+}
