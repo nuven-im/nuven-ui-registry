@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "nav-link",
+  "title": "Nav Link",
+  "description": "Üst menü bağlantısı: gri yazı, hover ve aktif sayfada koyu.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ui.nuven.im/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "src/shared/ui/react/nav-link.tsx",
+      "content": "import Link from 'next/link';\n\nimport { cn } from '@/shared/lib/utils';\n\ntype Props = {\n  href: string;\n  label: string;\n  current?: boolean;\n  /** `bar` for the desktop header, `menu` for the phone sheet. */\n  variant?: 'bar' | 'menu';\n};\n\n/** A plain navigation link: quiet grey text that darkens on hover or when current. */\nexport function NavLink({ href, label, current, variant = 'bar' }: Props) {\n  return (\n    <Link\n      href={href}\n      aria-current={current ? 'page' : undefined}\n      className={cn(\n        'inline-flex items-center text-muted-foreground transition-colors duration-200 hover:text-foreground aria-[current=page]:text-foreground',\n        variant === 'bar'\n          ? 'h-10 rounded-lg px-4 text-sm font-medium tracking-tight hover:text-primary'\n          : 'h-12 w-full border-b border-border text-xl font-semibold tracking-tight text-foreground',\n      )}\n    >\n      {label}\n    </Link>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "src/shared/ui/react/nav-link.tsx"
+    }
+  ],
+  "categories": [
+    "marketing"
+  ],
+  "type": "registry:component"
+}

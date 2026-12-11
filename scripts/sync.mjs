@@ -37,7 +37,15 @@ for (const dir of ['src/shared/ui/primitives', 'src/shared/ui/react', 'src/share
     if (names.has(n)) found.add(n);
   }
 }
-if (fs.existsSync(path.join(project, 'src/shared/lib/utils.ts'))) found.add('utils');
+const libDir = path.join(project, 'src/shared/lib');
+if (fs.existsSync(libDir))
+  for (const f of fs.readdirSync(libDir)) {
+    const n = f.replace(/\.ts$/, '');
+    if (f.endsWith('.ts') && names.has(n)) found.add(n);
+  }
+
+// The theme (themes.css + tailwind.config.ts) comes along when the project has one.
+if (fs.existsSync(path.join(project, 'src/styles/themes.css'))) found.add('theme');
 
 const keepPath = path.join(project, 'nuven-ui.json');
 const keep = new Set(

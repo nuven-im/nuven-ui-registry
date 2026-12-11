@@ -30,7 +30,7 @@ const buttonVariants = cva(
           'text-muted-foreground hover:bg-primary hover:text-primary-foreground active:scale-[0.97]',
         /** A filter chip that is switched on. */
         selected: 'border border-primary bg-muted text-primary',
-        /** Quiet blue action on a card. */
+        /** Quiet grey action on a card. */
         soft: 'bg-accent text-accent-foreground hover:bg-accent',
         link: 'text-primary underline-offset-4 hover:underline',
       },

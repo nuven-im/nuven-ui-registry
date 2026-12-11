@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "live-chat",
+  "title": "Live Chat",
+  "description": "Nuven'in kendi canlı destek widget'ı; NEXT_PUBLIC_LIVECHAT_SITE ile açılır.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "src/shared/ui/react/live-chat.tsx",
+      "content": "import Script from 'next/script';\n\n/**\n * Nuven's own live chat (livechat.nuven.im), end-to-end encrypted, in the page's language\n * (data-lang). Off until NEXT_PUBLIC_LIVECHAT_SITE holds the Nuven workspace's site key.\n */\nconst SITE = process.env.NEXT_PUBLIC_LIVECHAT_SITE ?? '';\n\nexport function LiveChat({ lang }: { lang?: string }) {\n  if (!SITE) return null;\n  return (\n    <Script\n      src=\"https://livechat.nuven.im/widget/v1.js\"\n      data-site={SITE}\n      {...(lang && { 'data-lang': lang })}\n      strategy=\"lazyOnload\"\n    />\n  );\n}\n",
+      "type": "registry:component",
+      "target": "src/shared/ui/react/live-chat.tsx"
+    }
+  ],
+  "categories": [
+    "marketing"
+  ],
+  "type": "registry:component"
+}

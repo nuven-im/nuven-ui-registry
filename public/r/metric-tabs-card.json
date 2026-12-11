@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "metric-tabs-card",
+  "title": "Metric Tabs Card",
+  "description": "Sekmeli metrik kartı: her sekme bir grafik.",
+  "dependencies": [
+    "lucide-react@^0.545.0"
+  ],
+  "registryDependencies": [
+    "https://ui.nuven.im/r/area-chart.json",
+    "https://ui.nuven.im/r/card.json",
+    "https://ui.nuven.im/r/tabs.json",
+    "https://ui.nuven.im/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "src/shared/ui/react/metric-tabs-card.tsx",
+      "content": "'use client';\n\nimport { ArrowDownRight, ArrowUpRight, Minus } from 'lucide-react';\nimport { useState } from 'react';\n\nimport { cn } from '@/shared/lib/utils';\nimport { Card } from '@/shared/ui/primitives/card';\nimport {\n  Tabs,\n  TabsContent,\n  TabsList,\n  TabsTrigger,\n} from '@/shared/ui/primitives/tabs';\n\nimport { AreaChart, type AreaPoint } from './area-chart';\n\nexport type Metric = {\n  key: string;\n  label: string;\n  /** Already formatted headline value (\"1.240\", \"%38\"). */\n  value: string;\n  /**\n   * Change versus the previous period: a ratio for counts (0.12 = +12 %), percentage points\n   * for rates (0.04 = +4 pts). null when there is nothing to compare with.\n   */\n  delta: number | null;\n  deltaKind: 'ratio' | 'points';\n  /** For bounce rate: going down is good. */\n  lowerIsBetter?: boolean;\n  points: AreaPoint[];\n  kind: 'number' | 'percent';\n  unit: string;\n};\n\nfunction Delta({ metric }: { metric: Metric }) {\n  const { delta, deltaKind, lowerIsBetter } = metric;\n  if (delta === null) {\n    return (\n      <span className=\"text-xs text-muted-foreground\">önceki dönem yok</span>\n    );\n  }\n  const flat = Math.abs(delta) < 0.005;\n  const up = delta > 0;\n  const good = flat ? null : up !== Boolean(lowerIsBetter);\n  const amount =\n    deltaKind === 'points'\n      ? `${Math.abs(Math.round(delta * 100))} puan`\n      : `%${Math.abs(Math.round(delta * 100))}`;\n  const Icon = flat ? Minus : up ? ArrowUpRight : ArrowDownRight;\n  return (\n    <span\n      className={cn(\n        'inline-flex items-center gap-0.5 rounded-lg px-1.5 py-0.5 text-xs font-semibold tabular-nums',\n        good === null && 'bg-secondary text-muted-foreground',\n        good === true && 'bg-primary text-primary-foreground',\n        good === false && 'bg-destructive text-destructive-foreground',\n      )}\n    >\n      <Icon className=\"size-3.5\" aria-hidden />\n      <span className=\"sr-only\">\n        {flat ? 'değişmedi' : up ? 'arttı:' : 'azaldı:'}\n      </span>\n      {flat ? '0' : amount}\n    </span>\n  );\n}\n\n/**\n * The analytics headline card: one tab per metric (label, value, change against the previous\n * period) and, below, the selected metric over time.\n */\nexport function MetricTabsCard({\n  metrics,\n  chartLabel,\n}: {\n  metrics: Metric[];\n  /** Describes the time axis, e.g. \"son 7 gün\". */\n  chartLabel: string;\n}) {\n  const [selected, setSelected] = useState(metrics[0]?.key ?? '');\n  const current = metrics.find((m) => m.key === selected) ?? metrics[0];\n\n  return (\n    <Card className=\"gap-0 overflow-hidden py-0\">\n      <Tabs value={current?.key} onValueChange={setSelected} className=\"gap-0\">\n        <TabsList\n          aria-label=\"Metrik\"\n          className={cn(\n            'grid w-full grid-cols-1 gap-0 rounded-none border-b border-border bg-card p-0',\n            metrics.length === 4\n              ? 'sm:grid-cols-2 lg:grid-cols-4'\n              : metrics.length === 1\n                ? 'sm:grid-cols-1'\n                : 'sm:grid-cols-3',\n          )}\n        >\n          {metrics.map((m) => (\n            <TabsTrigger\n              key={m.key}\n              value={m.key}\n              className={cn(\n                'relative flex h-auto flex-col items-start gap-1.5 rounded-none border-0 bg-card px-5 py-4 text-left hover:text-foreground',\n                'border-border not-last:border-b sm:not-last:border-r sm:not-last:border-b-0',\n                'data-[state=active]:border-border data-[state=active]:bg-card data-[state=active]:text-foreground data-[state=active]:shadow-none',\n                'data-[state=active]:after:absolute data-[state=active]:after:inset-x-0 data-[state=active]:after:bottom-0 data-[state=active]:after:h-0.5 data-[state=active]:after:bg-primary',\n              )}\n            >\n              <span className=\"text-xs font-normal text-muted-foreground\">\n                {m.label}\n              </span>\n              <span className=\"flex flex-wrap items-baseline gap-2.5\">\n                <span className=\"font-sans text-3xl leading-none font-bold text-foreground tabular-nums\">\n                  {m.value}\n                </span>\n                <Delta metric={m} />\n              </span>\n            </TabsTrigger>\n          ))}\n        </TabsList>\n        {metrics.map((m) => (\n          <TabsContent\n            key={m.key}\n            value={m.key}\n            className=\"mt-0 px-3 pt-5 pb-3 sm:px-5\"\n          >\n            <AreaChart\n              points={m.points}\n              kind={m.kind}\n              unit={m.unit}\n              label={`${m.label}, ${chartLabel}`}\n            />\n          </TabsContent>\n        ))}\n      </Tabs>\n    </Card>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "src/shared/ui/react/metric-tabs-card.tsx"
+    }
+  ],
+  "categories": [
+    "charts"
+  ],
+  "type": "registry:component"
+}

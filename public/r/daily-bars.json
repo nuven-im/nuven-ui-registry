@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "daily-bars",
+  "title": "Daily Bars",
+  "description": "Günlük sütun grafiği.",
+  "dependencies": [
+    "recharts@^2.15.4"
+  ],
+  "registryDependencies": [
+    "https://ui.nuven.im/r/card.json",
+    "https://ui.nuven.im/r/chart.json",
+    "https://ui.nuven.im/r/format.json",
+    "https://ui.nuven.im/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "src/shared/ui/react/daily-bars.tsx",
+      "content": "'use client';\n\nimport { Bar, BarChart, CartesianGrid, XAxis, YAxis } from 'recharts';\n\nimport { formatNumber, shortDay } from '@/shared/lib/format';\nimport { cn } from '@/shared/lib/utils';\nimport {\n  Card,\n  CardAction,\n  CardContent,\n  CardDescription,\n  CardHeader,\n  CardTitle,\n} from '@/shared/ui/primitives/card';\nimport {\n  type ChartConfig,\n  ChartContainer,\n  ChartTooltip,\n  ChartTooltipContent,\n} from '@/shared/ui/primitives/chart';\n\n/** Daily totals as a shadcn bar chart in a card. */\nexport function DailyBars({\n  title,\n  description,\n  unit,\n  points,\n  summary = 'sum',\n  className,\n}: {\n  className?: string;\n  title: string;\n  description?: string;\n  /**\n   * 'sum' for daily counts, 'last' for a running total (summing it would be meaningless),\n   * 'none' when neither adds up (e.g. daily unique visitors).\n   */\n  summary?: 'sum' | 'last' | 'none';\n  /** e.g. \"yeni hesap\" — the tooltip's series name. */\n  unit: string;\n  points: { day: string; value: number }[];\n}) {\n  const total =\n    summary === 'last'\n      ? (points.at(-1)?.value ?? 0)\n      : points.reduce((s, p) => s + p.value, 0);\n  const config = {\n    value: { label: unit, color: 'hsl(var(--chart-1))' },\n  } satisfies ChartConfig;\n\n  return (\n    <Card className={cn('gap-4 rounded-2xl', className)}>\n      <CardHeader>\n        <CardTitle>{title}</CardTitle>\n        {description && <CardDescription>{description}</CardDescription>}\n        {summary !== 'none' && (\n          <CardAction className=\"text-right\">\n            <span className=\"block text-xs text-muted-foreground\">\n              {summary === 'last' ? 'Şu an' : 'Toplam'}\n            </span>\n            <span className=\"text-2xl font-semibold tabular-nums\">\n              {formatNumber(total)}\n            </span>\n          </CardAction>\n        )}\n      </CardHeader>\n      <CardContent>\n        <ChartContainer config={config} className=\"aspect-auto h-48 w-full\">\n          <BarChart data={points} margin={{ left: -16, right: 4, top: 4 }}>\n            <CartesianGrid vertical={false} />\n            <XAxis\n              dataKey=\"day\"\n              tickLine={false}\n              axisLine={false}\n              tickMargin={8}\n              minTickGap={24}\n              tickFormatter={shortDay}\n            />\n            <YAxis\n              tickLine={false}\n              axisLine={false}\n              allowDecimals={false}\n              width={44}\n              tickFormatter={(v: number) => formatNumber(v)}\n            />\n            <ChartTooltip\n              cursor={{ fill: 'hsl(var(--muted))' }}\n              content={\n                <ChartTooltipContent\n                  labelFormatter={(_, p) =>\n                    shortDay(String(p?.[0]?.payload?.day ?? ''))\n                  }\n                />\n              }\n            />\n            <Bar\n              dataKey=\"value\"\n              fill=\"var(--color-value)\"\n              radius={[4, 4, 0, 0]}\n              maxBarSize={28}\n            />\n          </BarChart>\n        </ChartContainer>\n      </CardContent>\n    </Card>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "src/shared/ui/react/daily-bars.tsx"
+    }
+  ],
+  "categories": [
+    "charts"
+  ],
+  "type": "registry:component"
+}

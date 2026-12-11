@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "product-tile",
+  "title": "Product Tile",
+  "description": "Ana sayfa karosu: başlık, metin ve görsel; mavi veya beyaz ton.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ui.nuven.im/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "src/shared/ui/react/product-tile.tsx",
+      "content": "import type { ReactNode } from 'react';\n\nimport { cn } from '@/shared/lib/utils';\n\ntype Props = {\n  /** Small line above the title (Apple's \"New\" / product name). */\n  kicker?: ReactNode;\n  title: ReactNode;\n  /** One or two sentences under the title. */\n  body?: ReactNode;\n  /** Links or buttons under the copy. */\n  actions?: ReactNode;\n  /** The picture: an icon, a code, a mock-up. Sits under the copy. */\n  visual?: ReactNode;\n  /** Fills the whole tile behind the copy (e.g. an interactive picture). */\n  background?: ReactNode;\n  /** `blue` fills the tile with the brand blue and turns the type white. */\n  tone?: 'white' | 'blue' | 'soft';\n  /** Bigger type for the tile that opens the page. */\n  size?: 'hero' | 'default';\n  as?: 'div' | 'article' | 'li';\n  headingLevel?: 'h1' | 'h2' | 'h3';\n  className?: string;\n};\n\n/**\n * A product tile in Apple's style: a rounded panel, centred headline, a short\n * line and a picture. Still — nothing moves.\n */\nexport function ProductTile({\n  kicker,\n  title,\n  body,\n  actions,\n  visual,\n  background,\n  tone = 'white',\n  size = 'default',\n  as: Tag = 'div',\n  headingLevel: H = 'h2',\n  className,\n}: Props) {\n  const blue = tone === 'blue' || tone === 'soft';\n  return (\n    <Tag\n      className={cn(\n        'flex flex-col items-center overflow-hidden rounded-3xl px-6 text-center',\n        size === 'hero' ? 'pt-14 pb-12 sm:pt-20' : 'pt-12 pb-10 sm:px-10',\n        tone === 'white' && 'bg-card',\n        blue && 'bg-primary text-primary-foreground',\n        background &&\n          'relative isolate [&_a]:pointer-events-auto [&_button]:pointer-events-auto [&>:not([data-tile-bg])]:pointer-events-none',\n        className,\n      )}\n    >\n      {background && (\n        <div data-tile-bg className=\"absolute inset-0 -z-10\">\n          {background}\n        </div>\n      )}\n      {kicker && (\n        <p\n          className={cn(\n            'mb-2 text-lg font-semibold',\n            blue ? 'text-primary-foreground/85' : 'text-primary',\n          )}\n        >\n          {kicker}\n        </p>\n      )}\n      <H\n        className={cn(\n          'font-sans font-semibold text-balance',\n          size === 'hero'\n            ? 'max-w-2xl text-5xl tracking-tight md:text-7xl'\n            : 'max-w-xl text-3xl tracking-tight md:text-5xl',\n          !blue && 'text-foreground',\n        )}\n      >\n        {title}\n      </H>\n      {body && (\n        <p\n          className={cn(\n            size === 'hero' ? 'mt-4 max-w-2xl' : 'mt-3 max-w-md',\n            'text-lg text-pretty md:text-xl',\n            blue ? 'text-primary-foreground/85' : 'text-muted-foreground',\n          )}\n        >\n          {body}\n        </p>\n      )}\n      {actions && (\n        <div className=\"mt-6 flex flex-wrap items-center justify-center gap-3\">\n          {actions}\n        </div>\n      )}\n      {visual && <div className=\"mt-10 w-full\">{visual}</div>}\n    </Tag>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "src/shared/ui/react/product-tile.tsx"
+    }
+  ],
+  "categories": [
+    "marketing"
+  ],
+  "type": "registry:component"
+}

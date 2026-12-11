@@ -1,4 +1,4 @@
-import { ArrowRight, Blocks, Palette, Puzzle } from 'lucide-react';
+import { ArrowRight, Blocks, Megaphone, Palette, Puzzle } from 'lucide-react';
 import Link from 'next/link';
 
 import { CodeBlock } from '@/components/copy-button';
@@ -24,7 +24,8 @@ export default function Home() {
   const items = getItems();
   const count = (c: string) => items.filter((i) => i.categories.includes(c)).length;
   const cards = [
-    { icon: Puzzle, title: 'Nuven bileşenleri', n: count('nuven'), href: '/components/page-header' },
+    { icon: Puzzle, title: 'Panel bileşenleri', n: count('nuven') + count('charts'), href: '/components/page-header' },
+    { icon: Megaphone, title: 'Pazarlama sayfaları', n: count('marketing'), href: '/components/product-tile' },
     { icon: Blocks, title: 'Temel bileşenler', n: count('primitives'), href: '/components/button' },
     { icon: Palette, title: 'Tema', n: 1, href: '/components/theme' },
   ];
@@ -35,7 +36,7 @@ export default function Home() {
         description="Nuven sitelerinin ve panellerinin ortak bileşenleri. Bir bileşeni burada düzelt, her projede tek komutla güncelle."
       />
 
-      <div className="grid gap-4 md:grid-cols-3">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {cards.map((c) => (
           <Card
             key={c.title}

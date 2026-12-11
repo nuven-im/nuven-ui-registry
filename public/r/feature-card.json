@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "feature-card",
+  "title": "Feature Card",
+  "description": "İkon, başlık ve açıklamalı özellik kartı.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ui.nuven.im/r/card.json",
+    "https://ui.nuven.im/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "src/shared/ui/react/feature-card.tsx",
+      "content": "import type { ReactNode } from 'react';\n\nimport { cn } from '@/shared/lib/utils';\nimport { Card } from '@/shared/ui/primitives/card';\n\n/**\n * The panel's card for a product, service or section (plugin-card layout): a blue icon tile\n * top left, an optional badge top right, then title, text, any extra content and the action\n * at the bottom. Cards in a grid line up because the action is pushed to the bottom.\n */\nexport function FeatureCard({\n  icon,\n  badge,\n  title,\n  description,\n  action,\n  className,\n  children,\n}: {\n  icon: ReactNode;\n  badge?: ReactNode;\n  title: ReactNode;\n  description?: ReactNode;\n  action?: ReactNode;\n  className?: string;\n  children?: ReactNode;\n}) {\n  return (\n    <Card className={cn('gap-0 rounded-2xl p-6 sm:p-7', className)}>\n      <div className=\"flex items-start justify-between gap-3\">\n        <span className=\"flex size-14 shrink-0 items-center justify-center rounded-2xl bg-primary text-primary-foreground [&_svg]:size-7\">\n          {icon}\n        </span>\n        {badge}\n      </div>\n      <h2 className=\"mt-6 font-sans text-xl font-semibold tracking-tight\">\n        {title}\n      </h2>\n      {description && (\n        <p className=\"mt-2 text-sm leading-relaxed text-muted-foreground\">\n          {description}\n        </p>\n      )}\n      {children && <div className=\"mt-5\">{children}</div>}\n      {action && (\n        <div className=\"mt-auto flex flex-wrap gap-3 pt-6\">{action}</div>\n      )}\n    </Card>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "src/shared/ui/react/feature-card.tsx"
+    }
+  ],
+  "categories": [
+    "nuven"
+  ],
+  "type": "registry:component"
+}

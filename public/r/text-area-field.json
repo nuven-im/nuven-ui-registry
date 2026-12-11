@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "text-area-field",
+  "title": "Text Area Field",
+  "description": "Etiketli çok satırlı alan (Field + Textarea).",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ui.nuven.im/r/field.json",
+    "https://ui.nuven.im/r/textarea.json",
+    "https://ui.nuven.im/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "src/shared/ui/react/text-area-field.tsx",
+      "content": "import { cn } from '@/shared/lib/utils';\nimport { Textarea } from '@/shared/ui/primitives/textarea';\n\nimport { Field } from './field';\n\ntype Props = React.ComponentProps<'textarea'> & {\n  label: string;\n  hint?: string;\n  /** `bg-card` when the field sits on the gray page instead of a white card. */\n  inputClassName?: string;\n};\n\n/** A labelled multi-line text input in the iOS Settings style. */\nexport function TextAreaField({\n  label,\n  hint,\n  className,\n  inputClassName,\n  ...props\n}: Props) {\n  return (\n    <Field label={label} hint={hint} className={className}>\n      <Textarea\n        className={cn('min-h-40 resize-y', inputClassName)}\n        {...props}\n      />\n    </Field>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "src/shared/ui/react/text-area-field.tsx"
+    }
+  ],
+  "categories": [
+    "nuven"
+  ],
+  "type": "registry:component"
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "filter-select",
+  "title": "Filter Select",
+  "description": "Adres çubuğundaki filtreyi değiştiren seçim kutusu.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ui.nuven.im/r/select.json"
+  ],
+  "files": [
+    {
+      "path": "src/shared/ui/react/filter-select.tsx",
+      "content": "'use client';\n\nimport { useRouter } from 'next/navigation';\n\nimport {\n  Select,\n  SelectContent,\n  SelectItem,\n  SelectTrigger,\n  SelectValue,\n} from '@/shared/ui/primitives/select';\n\ntype Option = { value: string; label: string; href: string };\n\n/** A shadcn Select whose options are URLs: picking one navigates, so the filter lives in the URL. */\nexport function FilterSelect({\n  label,\n  value,\n  options,\n  className,\n}: {\n  label: string;\n  value: string;\n  options: Option[];\n  className?: string;\n}) {\n  const router = useRouter();\n  return (\n    <Select\n      value={value}\n      onValueChange={(v) => {\n        const o = options.find((x) => x.value === v);\n        if (o) router.push(o.href, { scroll: false });\n      }}\n    >\n      <SelectTrigger\n        aria-label={label}\n        className={className ?? 'h-10 w-44 bg-card'}\n      >\n        <SelectValue />\n      </SelectTrigger>\n      <SelectContent>\n        {options.map((o) => (\n          <SelectItem key={o.value} value={o.value}>\n            {o.label}\n          </SelectItem>\n        ))}\n      </SelectContent>\n    </Select>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "src/shared/ui/react/filter-select.tsx"
+    }
+  ],
+  "categories": [
+    "nuven"
+  ],
+  "type": "registry:component"
+}

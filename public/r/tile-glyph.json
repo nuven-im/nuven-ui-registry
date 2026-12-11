@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tile-glyph",
+  "title": "Tile Glyph",
+  "description": "Karo içindeki büyük yuvarlak ikon.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ui.nuven.im/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "src/shared/ui/react/tile-glyph.tsx",
+      "content": "import type { ReactNode } from 'react';\n\nimport { cn } from '@/shared/lib/utils';\n\n/** The picture on a product tile: one large icon on a soft blue disc. */\nexport function TileGlyph({\n  children,\n  inverted,\n  className,\n}: {\n  children: ReactNode;\n  /** On a blue tile: a white disc with a blue icon. */\n  inverted?: boolean;\n  className?: string;\n}) {\n  return (\n    <div\n      aria-hidden\n      className={cn(\n        'mx-auto grid size-28 place-items-center rounded-full sm:size-32 [&_svg]:size-12 sm:[&_svg]:size-14',\n        inverted\n          ? 'bg-primary-foreground text-primary'\n          : 'bg-primary text-primary-foreground',\n        className,\n      )}\n    >\n      {children}\n    </div>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "src/shared/ui/react/tile-glyph.tsx"
+    }
+  ],
+  "categories": [
+    "marketing"
+  ],
+  "type": "registry:component"
+}

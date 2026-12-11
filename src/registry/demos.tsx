@@ -2,6 +2,7 @@
 
 import {
   Bell,
+  Lock,
   ChartColumn,
   Inbox,
   MessageCircle,
@@ -154,6 +155,18 @@ import { Surface } from '@/shared/ui/react/surface';
 import { TableCard } from '@/shared/ui/react/table-card';
 import { TextField } from '@/shared/ui/react/text-field';
 import { Wordmark } from '@/shared/ui/react/wordmark';
+import { BreakdownBars } from '@/shared/ui/react/breakdown-bars';
+import { EmptyState } from '@/shared/ui/react/empty-state';
+import { FeatureCard } from '@/shared/ui/react/feature-card';
+import { LiveBadge } from '@/shared/ui/react/live-badge';
+import { Marquee } from '@/shared/ui/react/marquee';
+import { MiniCard } from '@/shared/ui/react/mini-card';
+import { NavLink } from '@/shared/ui/react/nav-link';
+import { PageHero } from '@/shared/ui/react/page-hero';
+import { Pill } from '@/shared/ui/react/pill';
+import { ProductTile } from '@/shared/ui/react/product-tile';
+import { RedactedText } from '@/shared/ui/react/redacted-text';
+import { TileGlyph } from '@/shared/ui/react/tile-glyph';
 
 /** A white card on the grey page: how panel content sits. */
 const OnCard = ({ children }: { children: ReactNode }) => (
@@ -677,6 +690,106 @@ export const DEMOS: Record<string, () => ReactNode> = {
     <div className="flex flex-col gap-3">
       <Wordmark uid="demo-1" />
       <Wordmark uid="demo-2" product="Business" />
+    </div>
+  ),
+  'product-tile': () => (
+    <div className="grid w-full gap-4 md:grid-cols-2">
+      <ProductTile
+        tone="blue"
+        kicker="Canlı Destek"
+        title="Yazışmayı biz de göremeyiz."
+        body="Mesaj ziyaretçinin tarayıcısında şifrelenir."
+        visual={
+          <TileGlyph inverted>
+            <Lock />
+          </TileGlyph>
+        }
+      />
+      <ProductTile
+        title="Çerez ve takip yok"
+        body={<RedactedText>Widget çerez bırakmaz.</RedactedText>}
+        visual={
+          <TileGlyph>
+            <Bell />
+          </TileGlyph>
+        }
+      />
+    </div>
+  ),
+  'tile-glyph': () => (
+    <div className="flex gap-4">
+      <TileGlyph>
+        <Lock />
+      </TileGlyph>
+      <span className="rounded-3xl bg-primary p-4">
+        <TileGlyph inverted>
+          <Lock />
+        </TileGlyph>
+      </span>
+    </div>
+  ),
+  'redacted-text': () => (
+    <p className="max-w-sm text-lg">
+      <RedactedText>Ziyaretçi hiçbir bilgi vermeden yazar.</RedactedText>
+    </p>
+  ),
+  'mini-card': () => (
+    <div className="w-full max-w-xs">
+      <MiniCard icon={<Inbox className="size-4" />} title="Şirket hesabını aç" body="E-postanla giriş yap." />
+    </div>
+  ),
+  marquee: () => (
+    <div className="w-full overflow-hidden">
+      <Marquee items={['Uçtan uca şifreli', 'Çerez yok', 'Tek satır kod', 'Ekip paneli']} />
+    </div>
+  ),
+  'nav-link': () => (
+    <nav className="flex rounded-2xl bg-card p-2">
+      <NavLink href="#" label="Özellikler" current />
+      <NavLink href="#" label="Fiyatlar" />
+      <NavLink href="#" label="SSS" />
+    </nav>
+  ),
+  'page-hero': () => (
+    <div className="w-full">
+      <PageHero kicker="Yardım" title="Destek" lead="Sık karşılaşılan durumların cevapları aşağıda." />
+    </div>
+  ),
+  pill: () => (
+    <Card className="flex-row flex-wrap gap-2 rounded-2xl p-5">
+      <Pill tone="neutral">Taslak</Pill>
+      <Pill tone="blue">Aktif</Pill>
+      <Pill tone="orange">Bekliyor</Pill>
+      <Pill tone="red">İptal</Pill>
+    </Card>
+  ),
+  'live-badge': () => <LiveBadge count={3} />,
+  'feature-card': () => (
+    <div className="w-full max-w-sm">
+      <FeatureCard
+        icon={<MessageCircle className="size-5" />}
+        title="Canlı destek"
+        description="Sitene şifreli sohbet ekle."
+        action={<Button size="sm">Aç</Button>}
+      />
+    </div>
+  ),
+  'empty-state': () => (
+    <div className="w-full max-w-md">
+      <EmptyState icon={<Inbox />} title="Henüz kayıt yok" description="Yeni kayıtlar burada görünür." />
+    </div>
+  ),
+  'breakdown-bars': () => (
+    <div className="w-full max-w-md">
+      <BreakdownBars
+        title="Diller"
+        unit="sohbet"
+        rows={[
+          { label: 'Türkçe', value: 182 },
+          { label: 'English', value: 74 },
+          { label: 'Deutsch', value: 21 },
+        ]}
+      />
     </div>
   ),
 };

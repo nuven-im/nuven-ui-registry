@@ -20,6 +20,7 @@ const groups = [
   { dir: 'src/shared/ui/primitives', type: 'registry:ui', category: 'primitives' },
   { dir: 'src/shared/ui/react', type: 'registry:component', category: 'nuven', target: true },
   { dir: 'src/shared/hooks', type: 'registry:hook', category: 'hooks' },
+  { dir: 'src/shared/lib', type: 'registry:lib', category: 'lib' },
 ];
 
 const items = [];
@@ -41,10 +42,17 @@ const pkg = JSON.parse(read('package.json'));
 const versions = { ...pkg.dependencies };
 const BUILTIN = new Set(['react', 'react-dom', 'next']);
 
+const GROUPS = {
+  marketing: ['dither-veil', 'glass-header', 'live-chat', 'marquee', 'mini-card', 'nav-link', 'page-hero', 'phones-hero', 'product-tile', 'redacted-text', 'tile-glyph', 'accent', 'kicker', 'lead', 'heading', 'section-header', 'cell-grid', 'language-menu', 'wordmark'],
+  charts: ['area-chart', 'breakdown-bars', 'daily-bars', 'metric-tabs-card', 'top-list-card', 'stat-tile'],
+};
+const groupOf = (name, fallback) =>
+  Object.entries(GROUPS).find(([, list]) => list.includes(name))?.[0] ?? fallback;
+
 const out = items.map((it) => {
   const src = read(it.file);
   const deps = new Set();
-  const reg = new Set(['utils']);
+  const reg = new Set(it.name === 'utils' ? [] : ['utils']);
   for (const [, spec] of src.matchAll(/from '([^']+)'/g)) {
     if (spec.startsWith('@/')) {
       const target = 'src/' + spec.slice(2);
@@ -66,7 +74,7 @@ const out = items.map((it) => {
     type: it.type,
     title: it.name.replace(/(^|-)(\w)/g, (_, s, c) => (s ? ' ' : '') + c.toUpperCase()),
     description: META[it.name] ?? describe(src),
-    categories: [it.category],
+    categories: [groupOf(it.name, it.category)],
     dependencies: [...deps].sort(),
     registryDependencies: [...reg].sort().map((n) => `${BASE}/r/${n}.json`),
     files: [f],
@@ -74,16 +82,6 @@ const out = items.map((it) => {
 });
 
 out.unshift(
-  {
-    name: 'utils',
-    type: 'registry:lib',
-    title: 'Utils',
-    description: META.utils,
-    categories: ['lib'],
-    dependencies: ['clsx', 'tailwind-merge'],
-    registryDependencies: [],
-    files: [{ path: 'src/shared/lib/utils.ts', type: 'registry:lib' }],
-  },
   {
     name: 'theme',
     type: 'registry:file',

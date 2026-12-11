@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "area-chart",
+  "title": "Area Chart",
+  "description": "Alan grafiği (recharts) — zaman içindeki değerler.",
+  "dependencies": [
+    "recharts@^2.15.4"
+  ],
+  "registryDependencies": [
+    "https://ui.nuven.im/r/chart.json",
+    "https://ui.nuven.im/r/format.json"
+  ],
+  "files": [
+    {
+      "path": "src/shared/ui/react/area-chart.tsx",
+      "content": "'use client';\n\nimport { CartesianGrid, Line, LineChart, XAxis, YAxis } from 'recharts';\n\nimport { formatNumber, formatPercent } from '@/shared/lib/format';\nimport {\n  type ChartConfig,\n  ChartContainer,\n  ChartTooltip,\n  ChartTooltipContent,\n} from '@/shared/ui/primitives/chart';\n\nexport type AreaPoint = {\n  /** Short axis label (\"12 Kas\", \"14:00\"). */\n  label: string;\n  /** Longer label for the tooltip (\"12 Kasım\", \"14:00–15:00\"). */\n  title?: string;\n  /** null = no data for this point (the line breaks). */\n  value: number | null;\n};\n\n/** One series over time (shadcn line chart) with a tooltip. */\nexport function AreaChart({\n  points,\n  kind = 'number',\n  unit,\n  label,\n}: {\n  points: AreaPoint[];\n  kind?: 'number' | 'percent';\n  /** e.g. \"ziyaretçi\" — the tooltip's series name. */\n  unit: string;\n  /** Accessible name of the chart. */\n  label: string;\n}) {\n  const format = (v: number) =>\n    kind === 'percent' ? formatPercent(v) : formatNumber(v);\n  const config = {\n    value: { label: unit, color: 'hsl(var(--chart-1))' },\n  } satisfies ChartConfig;\n\n  return (\n    <ChartContainer\n      config={config}\n      className=\"aspect-auto h-64 w-full\"\n      role=\"img\"\n      aria-label={label}\n    >\n      <LineChart data={points} margin={{ left: -8, right: 12, top: 8 }}>\n        <CartesianGrid vertical={false} />\n        <XAxis\n          dataKey=\"label\"\n          tickLine={false}\n          axisLine={false}\n          tickMargin={8}\n          minTickGap={32}\n        />\n        <YAxis\n          tickLine={false}\n          axisLine={false}\n          width={48}\n          allowDecimals={false}\n          domain={kind === 'percent' ? [0, 1] : [0, 'auto']}\n          tickFormatter={format}\n        />\n        <ChartTooltip\n          content={\n            <ChartTooltipContent\n              labelFormatter={(_, p) => {\n                const pt = p?.[0]?.payload as AreaPoint | undefined;\n                return pt?.title ?? pt?.label ?? '';\n              }}\n              formatter={(v) => (\n                <span className=\"flex w-full justify-between gap-4\">\n                  <span className=\"text-muted-foreground\">{unit}</span>\n                  <span className=\"font-semibold tabular-nums\">\n                    {format(Number(v))}\n                  </span>\n                </span>\n              )}\n            />\n          }\n        />\n        <Line\n          dataKey=\"value\"\n          type=\"monotone\"\n          stroke=\"var(--color-value)\"\n          strokeWidth={2.5}\n          dot={false}\n          activeDot={{ r: 5 }}\n          connectNulls={false}\n        />\n      </LineChart>\n    </ChartContainer>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "src/shared/ui/react/area-chart.tsx"
+    }
+  ],
+  "categories": [
+    "charts"
+  ],
+  "type": "registry:component"
+}

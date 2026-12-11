@@ -4,26 +4,6 @@
   "homepage": "https://ui.nuven.im",
   "items": [
     {
-      "name": "utils",
-      "type": "registry:lib",
-      "title": "Utils",
-      "description": "cn(): Tailwind sınıflarını birleştirir. Neredeyse her bileşen kullanır.",
-      "categories": [
-        "lib"
-      ],
-      "dependencies": [
-        "clsx",
-        "tailwind-merge"
-      ],
-      "registryDependencies": [],
-      "files": [
-        {
-          "path": "src/shared/lib/utils.ts",
-          "type": "registry:lib"
-        }
-      ]
-    },
-    {
       "name": "theme",
       "type": "registry:file",
       "title": "Theme",
@@ -955,7 +935,7 @@
       "title": "Accent",
       "description": "Başlıkta vurgulanan kelime (primary renk).",
       "categories": [
-        "nuven"
+        "marketing"
       ],
       "dependencies": [],
       "registryDependencies": [
@@ -992,12 +972,59 @@
       ]
     },
     {
+      "name": "area-chart",
+      "type": "registry:component",
+      "title": "Area Chart",
+      "description": "Alan grafiği (recharts) — zaman içindeki değerler.",
+      "categories": [
+        "charts"
+      ],
+      "dependencies": [
+        "recharts@^2.15.4"
+      ],
+      "registryDependencies": [
+        "https://ui.nuven.im/r/chart.json",
+        "https://ui.nuven.im/r/format.json"
+      ],
+      "files": [
+        {
+          "path": "src/shared/ui/react/area-chart.tsx",
+          "type": "registry:component",
+          "target": "src/shared/ui/react/area-chart.tsx"
+        }
+      ]
+    },
+    {
+      "name": "breakdown-bars",
+      "type": "registry:component",
+      "title": "Breakdown Bars",
+      "description": "Kırılım çubukları: bir toplamın parçaları ve yüzdeleri.",
+      "categories": [
+        "charts"
+      ],
+      "dependencies": [
+        "recharts@^2.15.4"
+      ],
+      "registryDependencies": [
+        "https://ui.nuven.im/r/card.json",
+        "https://ui.nuven.im/r/chart.json",
+        "https://ui.nuven.im/r/format.json"
+      ],
+      "files": [
+        {
+          "path": "src/shared/ui/react/breakdown-bars.tsx",
+          "type": "registry:component",
+          "target": "src/shared/ui/react/breakdown-bars.tsx"
+        }
+      ]
+    },
+    {
       "name": "cell-grid",
       "type": "registry:component",
       "title": "Cell Grid",
       "description": "Arka plan için hücre ızgarası deseni.",
       "categories": [
-        "nuven"
+        "marketing"
       ],
       "dependencies": [
         "@radix-ui/react-slot@^1.5.3"
@@ -1033,6 +1060,31 @@
           "path": "src/shared/ui/react/country-flag.tsx",
           "type": "registry:component",
           "target": "src/shared/ui/react/country-flag.tsx"
+        }
+      ]
+    },
+    {
+      "name": "daily-bars",
+      "type": "registry:component",
+      "title": "Daily Bars",
+      "description": "Günlük sütun grafiği.",
+      "categories": [
+        "charts"
+      ],
+      "dependencies": [
+        "recharts@^2.15.4"
+      ],
+      "registryDependencies": [
+        "https://ui.nuven.im/r/card.json",
+        "https://ui.nuven.im/r/chart.json",
+        "https://ui.nuven.im/r/format.json",
+        "https://ui.nuven.im/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/shared/ui/react/daily-bars.tsx",
+          "type": "registry:component",
+          "target": "src/shared/ui/react/daily-bars.tsx"
         }
       ]
     },
@@ -1083,6 +1135,26 @@
       ]
     },
     {
+      "name": "dither-veil",
+      "type": "registry:component",
+      "title": "Dither Veil",
+      "description": "Kahramanlar ve karolar için noktalı (dither) arka plan efekti (WebGL, ogl).",
+      "categories": [
+        "marketing"
+      ],
+      "dependencies": [
+        "ogl@^1.0.11"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/shared/ui/react/dither-veil.tsx",
+          "type": "registry:component",
+          "target": "src/shared/ui/react/dither-veil.tsx"
+        }
+      ]
+    },
+    {
       "name": "docs-link",
       "type": "registry:component",
       "title": "Docs Link",
@@ -1105,6 +1177,48 @@
       ]
     },
     {
+      "name": "empty-state",
+      "type": "registry:component",
+      "title": "Empty State",
+      "description": "Liste/tablo boşken gösterilen durum.",
+      "categories": [
+        "nuven"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://ui.nuven.im/r/empty.json",
+        "https://ui.nuven.im/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/shared/ui/react/empty-state.tsx",
+          "type": "registry:component",
+          "target": "src/shared/ui/react/empty-state.tsx"
+        }
+      ]
+    },
+    {
+      "name": "feature-card",
+      "type": "registry:component",
+      "title": "Feature Card",
+      "description": "İkon, başlık ve açıklamalı özellik kartı.",
+      "categories": [
+        "nuven"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://ui.nuven.im/r/card.json",
+        "https://ui.nuven.im/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/shared/ui/react/feature-card.tsx",
+          "type": "registry:component",
+          "target": "src/shared/ui/react/feature-card.tsx"
+        }
+      ]
+    },
+    {
       "name": "field",
       "type": "registry:component",
       "title": "Field",
@@ -1122,6 +1236,26 @@
           "path": "src/shared/ui/react/field.tsx",
           "type": "registry:component",
           "target": "src/shared/ui/react/field.tsx"
+        }
+      ]
+    },
+    {
+      "name": "filter-select",
+      "type": "registry:component",
+      "title": "Filter Select",
+      "description": "Adres çubuğundaki filtreyi değiştiren seçim kutusu.",
+      "categories": [
+        "nuven"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://ui.nuven.im/r/select.json"
+      ],
+      "files": [
+        {
+          "path": "src/shared/ui/react/filter-select.tsx",
+          "type": "registry:component",
+          "target": "src/shared/ui/react/filter-select.tsx"
         }
       ]
     },
@@ -1148,12 +1282,32 @@
       ]
     },
     {
+      "name": "glass-header",
+      "type": "registry:component",
+      "title": "Glass Header",
+      "description": "Pazarlama sitelerinin yarı saydam, kaydırınca beliren üst çubuğu.",
+      "categories": [
+        "marketing"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://ui.nuven.im/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/shared/ui/react/glass-header.tsx",
+          "type": "registry:component",
+          "target": "src/shared/ui/react/glass-header.tsx"
+        }
+      ]
+    },
+    {
       "name": "heading",
       "type": "registry:component",
       "title": "Heading",
       "description": "Sayfa ve bölüm başlıkları.",
       "categories": [
-        "nuven"
+        "marketing"
       ],
       "dependencies": [],
       "registryDependencies": [
@@ -1193,7 +1347,7 @@
       "title": "Kicker",
       "description": "Başlığın üstündeki küçük üst başlık.",
       "categories": [
-        "nuven"
+        "marketing"
       ],
       "dependencies": [],
       "registryDependencies": [
@@ -1213,7 +1367,7 @@
       "title": "Language Menu",
       "description": "Dil seçici: küre ikonu, diller kendi adlarıyla.",
       "categories": [
-        "nuven"
+        "marketing"
       ],
       "dependencies": [
         "lucide-react@^0.545.0"
@@ -1236,7 +1390,7 @@
       "title": "Lead",
       "description": "Başlık altındaki açıklama paragrafı.",
       "categories": [
-        "nuven"
+        "marketing"
       ],
       "dependencies": [],
       "registryDependencies": [
@@ -1247,6 +1401,45 @@
           "path": "src/shared/ui/react/lead.tsx",
           "type": "registry:component",
           "target": "src/shared/ui/react/lead.tsx"
+        }
+      ]
+    },
+    {
+      "name": "live-badge",
+      "type": "registry:component",
+      "title": "Live Badge",
+      "description": "“Canlı” rozeti, yanıp sönen nokta ile.",
+      "categories": [
+        "nuven"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://ui.nuven.im/r/format.json",
+        "https://ui.nuven.im/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/shared/ui/react/live-badge.tsx",
+          "type": "registry:component",
+          "target": "src/shared/ui/react/live-badge.tsx"
+        }
+      ]
+    },
+    {
+      "name": "live-chat",
+      "type": "registry:component",
+      "title": "Live Chat",
+      "description": "Nuven'in kendi canlı destek widget'ı; NEXT_PUBLIC_LIVECHAT_SITE ile açılır.",
+      "categories": [
+        "marketing"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/shared/ui/react/live-chat.tsx",
+          "type": "registry:component",
+          "target": "src/shared/ui/react/live-chat.tsx"
         }
       ]
     },
@@ -1267,6 +1460,89 @@
           "path": "src/shared/ui/react/mark.tsx",
           "type": "registry:component",
           "target": "src/shared/ui/react/mark.tsx"
+        }
+      ]
+    },
+    {
+      "name": "marquee",
+      "type": "registry:component",
+      "title": "Marquee",
+      "description": "Sonsuz kayan özellik şeridi.",
+      "categories": [
+        "marketing"
+      ],
+      "dependencies": [
+        "lucide-react@^0.545.0"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/shared/ui/react/marquee.tsx",
+          "type": "registry:component",
+          "target": "src/shared/ui/react/marquee.tsx"
+        }
+      ]
+    },
+    {
+      "name": "metric-tabs-card",
+      "type": "registry:component",
+      "title": "Metric Tabs Card",
+      "description": "Sekmeli metrik kartı: her sekme bir grafik.",
+      "categories": [
+        "charts"
+      ],
+      "dependencies": [
+        "lucide-react@^0.545.0"
+      ],
+      "registryDependencies": [
+        "https://ui.nuven.im/r/area-chart.json",
+        "https://ui.nuven.im/r/card.json",
+        "https://ui.nuven.im/r/tabs.json",
+        "https://ui.nuven.im/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/shared/ui/react/metric-tabs-card.tsx",
+          "type": "registry:component",
+          "target": "src/shared/ui/react/metric-tabs-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "mini-card",
+      "type": "registry:component",
+      "title": "Mini Card",
+      "description": "Küçük bilgi kartı: ikon, başlık, kısa metin.",
+      "categories": [
+        "marketing"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/shared/ui/react/mini-card.tsx",
+          "type": "registry:component",
+          "target": "src/shared/ui/react/mini-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "nav-link",
+      "type": "registry:component",
+      "title": "Nav Link",
+      "description": "Üst menü bağlantısı: gri yazı, hover ve aktif sayfada koyu.",
+      "categories": [
+        "marketing"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://ui.nuven.im/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/shared/ui/react/nav-link.tsx",
+          "type": "registry:component",
+          "target": "src/shared/ui/react/nav-link.tsx"
         }
       ]
     },
@@ -1338,12 +1614,115 @@
       ]
     },
     {
+      "name": "page-hero",
+      "type": "registry:component",
+      "title": "Page Hero",
+      "description": "Alt sayfaların açılış bölümü: kicker, büyük başlık, açıklama.",
+      "categories": [
+        "marketing"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://ui.nuven.im/r/design-system.json",
+        "https://ui.nuven.im/r/product-tile.json"
+      ],
+      "files": [
+        {
+          "path": "src/shared/ui/react/page-hero.tsx",
+          "type": "registry:component",
+          "target": "src/shared/ui/react/page-hero.tsx"
+        }
+      ]
+    },
+    {
+      "name": "phones-hero",
+      "type": "registry:component",
+      "title": "Phones Hero",
+      "description": "Ana sayfa açılışı: solda metin, sağda üç iPhone ve iki rozet. screens ile görseller seçilir.",
+      "categories": [
+        "marketing"
+      ],
+      "dependencies": [
+        "lucide-react@^0.545.0"
+      ],
+      "registryDependencies": [
+        "https://ui.nuven.im/r/design-system.json"
+      ],
+      "files": [
+        {
+          "path": "src/shared/ui/react/phones-hero.tsx",
+          "type": "registry:component",
+          "target": "src/shared/ui/react/phones-hero.tsx"
+        }
+      ]
+    },
+    {
+      "name": "pill",
+      "type": "registry:component",
+      "title": "Pill",
+      "description": "Küçük hap etiket.",
+      "categories": [
+        "nuven"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://ui.nuven.im/r/badge.json"
+      ],
+      "files": [
+        {
+          "path": "src/shared/ui/react/pill.tsx",
+          "type": "registry:component",
+          "target": "src/shared/ui/react/pill.tsx"
+        }
+      ]
+    },
+    {
+      "name": "product-tile",
+      "type": "registry:component",
+      "title": "Product Tile",
+      "description": "Ana sayfa karosu: başlık, metin ve görsel; mavi veya beyaz ton.",
+      "categories": [
+        "marketing"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://ui.nuven.im/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/shared/ui/react/product-tile.tsx",
+          "type": "registry:component",
+          "target": "src/shared/ui/react/product-tile.tsx"
+        }
+      ]
+    },
+    {
+      "name": "redacted-text",
+      "type": "registry:component",
+      "title": "Redacted Text",
+      "description": "Metni sansürlenmiş gibi siyah bantla gösterir (gizlilik vurgusu).",
+      "categories": [
+        "marketing"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://ui.nuven.im/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/shared/ui/react/redacted-text.tsx",
+          "type": "registry:component",
+          "target": "src/shared/ui/react/redacted-text.tsx"
+        }
+      ]
+    },
+    {
       "name": "section-header",
       "type": "registry:component",
       "title": "Section Header",
       "description": "Bölüm başlığı: kicker, başlık, açıklama.",
       "categories": [
-        "nuven"
+        "marketing"
       ],
       "dependencies": [],
       "registryDependencies": [
@@ -1354,6 +1733,26 @@
           "path": "src/shared/ui/react/section-header.tsx",
           "type": "registry:component",
           "target": "src/shared/ui/react/section-header.tsx"
+        }
+      ]
+    },
+    {
+      "name": "segmented-links",
+      "type": "registry:component",
+      "title": "Segmented Links",
+      "description": "Sayfa değiştiren segment bağlantılar (Bugün / Hafta / Ay).",
+      "categories": [
+        "nuven"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://ui.nuven.im/r/tabs.json"
+      ],
+      "files": [
+        {
+          "path": "src/shared/ui/react/segmented-links.tsx",
+          "type": "registry:component",
+          "target": "src/shared/ui/react/segmented-links.tsx"
         }
       ]
     },
@@ -1387,7 +1786,7 @@
       "title": "Stat Tile",
       "description": "İstatistik kutusu: etiket, sayı, alt bilgi.",
       "categories": [
-        "nuven"
+        "charts"
       ],
       "dependencies": [],
       "registryDependencies": [
@@ -1446,6 +1845,28 @@
       ]
     },
     {
+      "name": "text-area-field",
+      "type": "registry:component",
+      "title": "Text Area Field",
+      "description": "Etiketli çok satırlı alan (Field + Textarea).",
+      "categories": [
+        "nuven"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://ui.nuven.im/r/field.json",
+        "https://ui.nuven.im/r/textarea.json",
+        "https://ui.nuven.im/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/shared/ui/react/text-area-field.tsx",
+          "type": "registry:component",
+          "target": "src/shared/ui/react/text-area-field.tsx"
+        }
+      ]
+    },
+    {
       "name": "text-field",
       "type": "registry:component",
       "title": "Text Field",
@@ -1463,6 +1884,26 @@
           "path": "src/shared/ui/react/text-field.tsx",
           "type": "registry:component",
           "target": "src/shared/ui/react/text-field.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tile-glyph",
+      "type": "registry:component",
+      "title": "Tile Glyph",
+      "description": "Karo içindeki büyük yuvarlak ikon.",
+      "categories": [
+        "marketing"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://ui.nuven.im/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/shared/ui/react/tile-glyph.tsx",
+          "type": "registry:component",
+          "target": "src/shared/ui/react/tile-glyph.tsx"
         }
       ]
     },
@@ -1489,12 +1930,35 @@
       ]
     },
     {
+      "name": "top-list-card",
+      "type": "registry:component",
+      "title": "Top List Card",
+      "description": "En çok listesi kartı: sıra, ad, değer.",
+      "categories": [
+        "charts"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://ui.nuven.im/r/button.json",
+        "https://ui.nuven.im/r/card.json",
+        "https://ui.nuven.im/r/format.json",
+        "https://ui.nuven.im/r/tabs.json"
+      ],
+      "files": [
+        {
+          "path": "src/shared/ui/react/top-list-card.tsx",
+          "type": "registry:component",
+          "target": "src/shared/ui/react/top-list-card.tsx"
+        }
+      ]
+    },
+    {
       "name": "wordmark",
       "type": "registry:component",
       "title": "Wordmark",
       "description": "Logo + “Nuven” + isteğe bağlı ürün adı (Business, Docs).",
       "categories": [
-        "nuven"
+        "marketing"
       ],
       "dependencies": [],
       "registryDependencies": [
@@ -1540,6 +2004,43 @@
         {
           "path": "src/shared/hooks/use-mobile.ts",
           "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "format",
+      "type": "registry:lib",
+      "title": "Format",
+      "description": "Türkçe sayı, yüzde ve kısa tarih biçimleri; grafik eksenleri için yuvarlak üst sınır.",
+      "categories": [
+        "lib"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/shared/lib/format.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "utils",
+      "type": "registry:lib",
+      "title": "Utils",
+      "description": "cn(): Tailwind sınıflarını birleştirir. Neredeyse her bileşen kullanır.",
+      "categories": [
+        "lib"
+      ],
+      "dependencies": [
+        "clsx@^2.1.1",
+        "tailwind-merge@^3.3.1"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/shared/lib/utils.ts",
+          "type": "registry:lib"
         }
       ]
     }

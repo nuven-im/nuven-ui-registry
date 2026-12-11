@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "redacted-text",
+  "title": "Redacted Text",
+  "description": "Metni sansürlenmiş gibi siyah bantla gösterir (gizlilik vurgusu).",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ui.nuven.im/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "src/shared/ui/react/redacted-text.tsx",
+      "content": "'use client';\n\nimport type { ReactNode } from 'react';\nimport { useState } from 'react';\n\nimport { cn } from '@/shared/lib/utils';\n\n/**\n * Text blacked out like a redacted document; it shows while the surrounding `group` (a tile)\n * is hovered, or after a tap / Enter on the text itself. The words are always in the page, so\n * screen readers and search engines read them; only their look changes.\n */\nexport function RedactedText({\n  children,\n  onBlue,\n}: {\n  children: ReactNode;\n  /** On a blue tile: white bars. */\n  onBlue?: boolean;\n}) {\n  const [open, setOpen] = useState(false);\n  return (\n    <span\n      role=\"button\"\n      tabIndex={0}\n      aria-pressed={open}\n      data-open={open || undefined}\n      onClick={() => setOpen((o) => !o)}\n      onKeyDown={(e) => {\n        if (e.key === 'Enter' || e.key === ' ') {\n          e.preventDefault();\n          setOpen((o) => !o);\n        }\n      }}\n      className={cn(\n        'cursor-pointer rounded-md [box-decoration-break:clone] leading-[1.45] text-transparent transition-colors duration-300 outline-none [-webkit-box-decoration-break:clone] motion-reduce:transition-none',\n        onBlue ? 'bg-primary-foreground' : 'bg-foreground',\n        'group-hover:bg-transparent group-hover:text-inherit',\n        'focus-visible:bg-transparent focus-visible:text-inherit',\n        'data-open:bg-transparent data-open:text-inherit',\n      )}\n    >\n      {children}\n    </span>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "src/shared/ui/react/redacted-text.tsx"
+    }
+  ],
+  "categories": [
+    "marketing"
+  ],
+  "type": "registry:component"
+}

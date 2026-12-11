@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "live-badge",
+  "title": "Live Badge",
+  "description": "“Canlı” rozeti, yanıp sönen nokta ile.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ui.nuven.im/r/format.json",
+    "https://ui.nuven.im/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "src/shared/ui/react/live-badge.tsx",
+      "content": "import { formatNumber } from '@/shared/lib/format';\nimport { cn } from '@/shared/lib/utils';\n\n/** \"● 3 kişi şu an sitede\" — a pulsing neon dot with the live count. */\nexport function LiveBadge({\n  count,\n  className,\n}: {\n  count: number;\n  className?: string;\n}) {\n  return (\n    <p\n      className={cn(\n        'inline-flex items-center gap-2.5 rounded-lg bg-card px-3 py-1.5 text-sm ring-1 ring-border ring-inset',\n        className,\n      )}\n      aria-live=\"polite\"\n    >\n      <span className=\"relative flex size-2.5\" aria-hidden>\n        {count > 0 && (\n          <span className=\"absolute inset-0 animate-ping rounded-full bg-primary\" />\n        )}\n        <span\n          className={cn(\n            'relative size-2.5 rounded-full',\n            count > 0 ? 'bg-primary' : 'bg-muted-foreground',\n          )}\n        />\n      </span>\n      <span>\n        <strong className=\"font-sans font-bold tabular-nums\">\n          {formatNumber(count)}\n        </strong>{' '}\n        <span className=\"text-muted-foreground\">kişi şu an sitede</span>\n      </span>\n    </p>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "src/shared/ui/react/live-badge.tsx"
+    }
+  ],
+  "categories": [
+    "nuven"
+  ],
+  "type": "registry:component"
+}

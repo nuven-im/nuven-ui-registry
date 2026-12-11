@@ -19,7 +19,9 @@ export type RegistryItem = {
 export const CATEGORIES: { key: string; title: string }[] = [
   { key: 'theme', title: 'Başlangıç' },
   { key: 'lib', title: 'Başlangıç' },
-  { key: 'nuven', title: 'Nuven bileşenleri' },
+  { key: 'nuven', title: 'Panel bileşenleri' },
+  { key: 'charts', title: 'Grafikler ve istatistik' },
+  { key: 'marketing', title: 'Pazarlama sayfaları' },
   { key: 'primitives', title: 'Temel bileşenler' },
   { key: 'hooks', title: 'Hook’lar' },
 ];

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "glass-header",
+  "title": "Glass Header",
+  "description": "Pazarlama sitelerinin yarı saydam, kaydırınca beliren üst çubuğu.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ui.nuven.im/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "src/shared/ui/react/glass-header.tsx",
+      "content": "import { cn } from '@/shared/lib/utils';\n\n/**\n * Sticky top bar in Apple's frosted glass: the page shows through, softly\n * blurred, with a single hairline beneath. It stays put and asks nothing —\n * no scroll-triggered changes, no progress bar.\n */\nexport function GlassHeader({\n  className,\n  children,\n}: {\n  className?: string;\n  children: React.ReactNode;\n}) {\n  return (\n    <header\n      className={cn(\n        'sticky top-0 z-40 border-b border-border bg-card pt-[env(safe-area-inset-top)]',\n        className,\n      )}\n    >\n      {children}\n    </header>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "src/shared/ui/react/glass-header.tsx"
+    }
+  ],
+  "categories": [
+    "marketing"
+  ],
+  "type": "registry:component"
+}

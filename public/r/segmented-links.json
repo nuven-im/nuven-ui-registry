@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "segmented-links",
+  "title": "Segmented Links",
+  "description": "Sayfa değiştiren segment bağlantılar (Bugün / Hafta / Ay).",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ui.nuven.im/r/tabs.json"
+  ],
+  "files": [
+    {
+      "path": "src/shared/ui/react/segmented-links.tsx",
+      "content": "import Link from 'next/link';\n\nimport { Tabs, TabsList, TabsTrigger } from '@/shared/ui/primitives/tabs';\n\ntype Item = { href: string; label: string; active: boolean; count?: number };\n\n/**\n * A shadcn Tabs bar made of real links, so the choice lives in the URL and survives refresh\n * and sharing.\n */\nexport function SegmentedLinks({\n  items,\n  label,\n  className,\n}: {\n  items: Item[];\n  /** Accessible name for the group, e.g. \"Zaman aralığı\". */\n  label: string;\n  className?: string;\n}) {\n  const active = items.find((i) => i.active)?.href;\n  return (\n    <Tabs value={active} className={className}>\n      <TabsList aria-label={label} className=\"h-auto max-w-full flex-wrap\">\n        {items.map((item) => (\n          <TabsTrigger key={item.href} value={item.href} asChild>\n            <Link href={item.href} scroll={false}>\n              {item.label}\n              {item.count !== undefined && item.count > 0 && (\n                <span className=\"ml-1.5 rounded-full bg-muted px-1.5 text-xs text-muted-foreground tabular-nums\">\n                  {item.count}\n                </span>\n              )}\n            </Link>\n          </TabsTrigger>\n        ))}\n      </TabsList>\n    </Tabs>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "src/shared/ui/react/segmented-links.tsx"
+    }
+  ],
+  "categories": [
+    "nuven"
+  ],
+  "type": "registry:component"
+}

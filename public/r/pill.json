@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "pill",
+  "title": "Pill",
+  "description": "Küçük hap etiket.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ui.nuven.im/r/badge.json"
+  ],
+  "files": [
+    {
+      "path": "src/shared/ui/react/pill.tsx",
+      "content": "import { Badge } from '@/shared/ui/primitives/badge';\n\nconst VARIANT = {\n  neutral: 'secondary',\n  blue: 'default',\n  green: 'default',\n  orange: 'outline',\n  red: 'destructive',\n} as const;\n\n/** A small rounded label (status, category, severity) — a shadcn Badge by tone. */\nexport function Pill({\n  tone = 'neutral',\n  ...props\n}: React.ComponentProps<'span'> & { tone?: keyof typeof VARIANT }) {\n  return <Badge variant={VARIANT[tone]} {...props} />;\n}\n",
+      "type": "registry:component",
+      "target": "src/shared/ui/react/pill.tsx"
+    }
+  ],
+  "categories": [
+    "nuven"
+  ],
+  "type": "registry:component"
+}

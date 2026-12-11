@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "marquee",
+  "title": "Marquee",
+  "description": "Sonsuz kayan özellik şeridi.",
+  "dependencies": [
+    "lucide-react@^0.545.0"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "src/shared/ui/react/marquee.tsx",
+      "content": "import { Sparkle } from 'lucide-react';\n\ntype Props = { items: string[] };\n\n/** An endless strip of short phrases that scrolls sideways and pauses on hover. */\nexport function Marquee({ items }: Props) {\n  const row = (hidden?: boolean) => (\n    <ul\n      aria-hidden={hidden || undefined}\n      className=\"flex shrink-0 animate-marquee items-center gap-4 pr-4 group-hover:[animation-play-state:paused] motion-reduce:animate-none\"\n    >\n      {items.map((t) => (\n        <li\n          key={t}\n          className=\"flex items-center gap-4 text-lg font-semibold whitespace-nowrap text-foreground md:text-xl\"\n        >\n          <span className=\"rounded-full bg-card px-5 py-2.5\">{t}</span>\n          <Sparkle className=\"size-4 fill-primary text-primary\" />\n        </li>\n      ))}\n    </ul>\n  );\n  return (\n    <div\n      dir=\"ltr\"\n      className=\"group flex overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_8%,#000_92%,transparent)] py-2\"\n    >\n      {row()}\n      {row(true)}\n    </div>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "src/shared/ui/react/marquee.tsx"
+    }
+  ],
+  "categories": [
+    "marketing"
+  ],
+  "type": "registry:component"
+}

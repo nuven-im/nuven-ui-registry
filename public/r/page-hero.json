@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "page-hero",
+  "title": "Page Hero",
+  "description": "Alt sayfaların açılış bölümü: kicker, büyük başlık, açıklama.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ui.nuven.im/r/design-system.json",
+    "https://ui.nuven.im/r/product-tile.json"
+  ],
+  "files": [
+    {
+      "path": "src/shared/ui/react/page-hero.tsx",
+      "content": "import type { ReactNode } from 'react';\n\nimport { Container, Section } from '@/shared/ui/react/design-system';\nimport { ProductTile } from '@/shared/ui/react/product-tile';\n\n/**\n * The opening of every inner page, in the home page's language: a breadcrumb,\n * then one white product tile with the kicker, the headline and a short lead.\n */\nexport function PageHero({\n  breadcrumb,\n  kicker,\n  title,\n  lead,\n  actions,\n}: {\n  breadcrumb?: ReactNode;\n  kicker?: ReactNode;\n  title: ReactNode;\n  lead?: ReactNode;\n  actions?: ReactNode;\n}) {\n  return (\n    <Section className=\"pt-4 pb-2.5\">\n      <Container className=\"flex flex-col gap-4\">\n        {breadcrumb}\n        <ProductTile\n          size=\"hero\"\n          headingLevel=\"h1\"\n          kicker={kicker}\n          title={title}\n          body={lead}\n          actions={actions}\n        />\n      </Container>\n    </Section>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "src/shared/ui/react/page-hero.tsx"
+    }
+  ],
+  "categories": [
+    "marketing"
+  ],
+  "type": "registry:component"
+}

@@ -2,11 +2,7 @@ import tailwindcssAnimate from 'tailwindcss-animate';
 import radixPlugin from 'tailwindcss-radix';
 
 const config = {
-  content: [
-    './src/app/**/*.{js,ts,jsx,tsx}',
-    './src/features/**/*.{js,ts,jsx,tsx}',
-    './src/shared/**/*.{js,ts,jsx,tsx}',
-  ],
+  content: ['./src/**/*.{js,ts,jsx,tsx,mdx}'],
   theme: {
     container: {
       center: true,
@@ -89,6 +85,10 @@ const config = {
         ],
       },
       keyframes: {
+        marquee: {
+          from: { transform: 'translateX(0)' },
+          to: { transform: 'translateX(-100%)' },
+        },
         'accordion-slide-up': {
           '0%': {
             height: 'var(--radix-accordion-content-height)',
@@ -113,6 +113,7 @@ const config = {
         },
       },
       animation: {
+        marquee: 'marquee 40s linear infinite',
         'accordion-open':
           'accordion-slide-down 300ms cubic-bezier(0.87, 0, 0.13, 1) forwards',
         'accordion-close':

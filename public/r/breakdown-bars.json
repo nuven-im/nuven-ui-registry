@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "breakdown-bars",
+  "title": "Breakdown Bars",
+  "description": "Kırılım çubukları: bir toplamın parçaları ve yüzdeleri.",
+  "dependencies": [
+    "recharts@^2.15.4"
+  ],
+  "registryDependencies": [
+    "https://ui.nuven.im/r/card.json",
+    "https://ui.nuven.im/r/chart.json",
+    "https://ui.nuven.im/r/format.json"
+  ],
+  "files": [
+    {
+      "path": "src/shared/ui/react/breakdown-bars.tsx",
+      "content": "'use client';\n\nimport { Bar, BarChart, LabelList, XAxis, YAxis } from 'recharts';\n\nimport { formatNumber } from '@/shared/lib/format';\nimport {\n  Card,\n  CardContent,\n  CardHeader,\n  CardTitle,\n} from '@/shared/ui/primitives/card';\nimport {\n  type ChartConfig,\n  ChartContainer,\n  ChartTooltip,\n  ChartTooltipContent,\n} from '@/shared/ui/primitives/chart';\n\n/** Horizontal bars for a short categorical breakdown (shadcn bar chart). */\nexport function BreakdownBars({\n  title,\n  rows,\n  unit,\n}: {\n  title: string;\n  rows: { label: string; value: number }[];\n  unit: string;\n}) {\n  const config = {\n    value: { label: unit, color: 'hsl(var(--chart-1))' },\n  } satisfies ChartConfig;\n  return (\n    <Card className=\"gap-4 rounded-2xl\">\n      <CardHeader>\n        <CardTitle>{title}</CardTitle>\n      </CardHeader>\n      <CardContent>\n        {rows.length === 0 ? (\n          <p className=\"text-sm text-muted-foreground\">Henüz veri yok.</p>\n        ) : (\n          <ChartContainer\n            config={config}\n            className=\"aspect-auto w-full\"\n            style={{ height: rows.length * 40 + 8 }}\n          >\n            <BarChart\n              data={rows}\n              layout=\"vertical\"\n              margin={{ left: 0, right: 40 }}\n            >\n              <YAxis\n                dataKey=\"label\"\n                type=\"category\"\n                tickLine={false}\n                axisLine={false}\n                width={84}\n              />\n              <XAxis type=\"number\" hide />\n              <ChartTooltip\n                cursor={{ fill: 'hsl(var(--muted))' }}\n                content={<ChartTooltipContent hideLabel />}\n              />\n              <Bar\n                dataKey=\"value\"\n                fill=\"var(--color-value)\"\n                radius={6}\n                barSize={22}\n              >\n                <LabelList\n                  dataKey=\"value\"\n                  position=\"right\"\n                  className=\"fill-foreground text-sm tabular-nums\"\n                  formatter={(v: unknown) => formatNumber(Number(v))}\n                />\n              </Bar>\n            </BarChart>\n          </ChartContainer>\n        )}\n      </CardContent>\n    </Card>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "src/shared/ui/react/breakdown-bars.tsx"
+    }
+  ],
+  "categories": [
+    "charts"
+  ],
+  "type": "registry:component"
+}

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "mini-card",
+  "title": "Mini Card",
+  "description": "Küçük bilgi kartı: ikon, başlık, kısa metin.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "src/shared/ui/react/mini-card.tsx",
+      "content": "import type { ReactNode } from 'react';\n\n/** A small card inside a product tile: icon, title and one line. */\nexport function MiniCard({\n  icon,\n  title,\n  body,\n}: {\n  icon: ReactNode;\n  title: ReactNode;\n  body: ReactNode;\n}) {\n  return (\n    <li className=\"flex flex-col gap-2 rounded-2xl bg-background p-5 text-start\">\n      <span\n        aria-hidden\n        className=\"mb-1 grid size-10 place-items-center rounded-full bg-primary text-primary-foreground [&_svg]:size-5\"\n      >\n        {icon}\n      </span>\n      <p className=\"text-lg font-semibold text-foreground\">{title}</p>\n      <p className=\"text-sm leading-snug text-muted-foreground\">{body}</p>\n    </li>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "src/shared/ui/react/mini-card.tsx"
+    }
+  ],
+  "categories": [
+    "marketing"
+  ],
+  "type": "registry:component"
+}

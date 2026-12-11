@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "format",
+  "title": "Format",
+  "description": "Türkçe sayı, yüzde ve kısa tarih biçimleri; grafik eksenleri için yuvarlak üst sınır.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "src/shared/lib/format.ts",
+      "content": "/** Number and date formatting shared by the admin charts (Turkish locale). */\n\nconst MONTHS = [\n  'Oca',\n  'Şub',\n  'Mar',\n  'Nis',\n  'May',\n  'Haz',\n  'Tem',\n  'Ağu',\n  'Eyl',\n  'Eki',\n  'Kas',\n  'Ara',\n];\n\nexport const shortDay = (iso: string) => {\n  const [, m, d] = iso.split('-').map(Number);\n  return `${d} ${MONTHS[(m ?? 1) - 1]}`;\n};\n\nexport const formatNumber = (n: number) =>\n  new Intl.NumberFormat('tr-TR').format(n);\n\n/** A round upper bound for the y axis (1, 2, 5 × 10^n). */\nexport function niceMax(value: number) {\n  if (value <= 4) return 4;\n  const exp = 10 ** Math.floor(Math.log10(value));\n  const f = value / exp;\n  const nice = f <= 1 ? 1 : f <= 2 ? 2 : f <= 5 ? 5 : 10;\n  return nice * exp;\n}\n\n/** 0.4567 → \"%46\" (Turkish puts the sign first). */\nexport const formatPercent = (ratio: number) => `%${Math.round(ratio * 100)}`;\n",
+      "type": "registry:lib"
+    }
+  ],
+  "categories": [
+    "lib"
+  ],
+  "type": "registry:lib"
+}

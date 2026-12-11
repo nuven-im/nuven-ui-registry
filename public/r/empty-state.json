@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "empty-state",
+  "title": "Empty State",
+  "description": "Liste/tablo boşken gösterilen durum.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ui.nuven.im/r/empty.json",
+    "https://ui.nuven.im/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "src/shared/ui/react/empty-state.tsx",
+      "content": "import { cn } from '@/shared/lib/utils';\nimport {\n  Empty,\n  EmptyContent,\n  EmptyDescription,\n  EmptyHeader,\n  EmptyMedia,\n  EmptyTitle,\n} from '@/shared/ui/primitives/empty';\n\n/** shadcn Empty on a card: icon, title, one line, optional action. */\nexport function EmptyState({\n  icon,\n  title,\n  description,\n  action,\n  className,\n}: {\n  icon: React.ReactNode;\n  title: string;\n  description?: string;\n  action?: React.ReactNode;\n  className?: string;\n}) {\n  return (\n    <Empty className={cn('bg-card', className)}>\n      <EmptyHeader>\n        <EmptyMedia variant=\"icon\">{icon}</EmptyMedia>\n        <EmptyTitle>{title}</EmptyTitle>\n        {description && <EmptyDescription>{description}</EmptyDescription>}\n      </EmptyHeader>\n      {action && <EmptyContent>{action}</EmptyContent>}\n    </Empty>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "src/shared/ui/react/empty-state.tsx"
+    }
+  ],
+  "categories": [
+    "nuven"
+  ],
+  "type": "registry:component"
+}
