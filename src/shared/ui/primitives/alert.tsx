@@ -3,20 +3,30 @@ import * as React from 'react';
 
 import { cn } from '@/shared/lib/utils';
 
+/**
+ * A status block in the Nuven style: white card, the icon in a solid colored tile (like a
+ * Settings row), title and one quiet line. No tinted backgrounds.
+ */
 const alertVariants = cva(
-  'relative w-full rounded-2xl p-5 text-sm grid has-[>svg]:grid-cols-[calc(var(--spacing)*4)_1fr] grid-cols-[0_1fr] has-[>svg]:gap-x-3 gap-y-0.5 items-start [&>svg]:size-4 [&>svg]:translate-y-0.5 [&>svg]:text-primary',
+  'relative grid w-full grid-cols-[0_1fr] items-center gap-x-4 gap-y-0.5 rounded-2xl p-5 text-sm has-[>svg]:grid-cols-[calc(var(--spacing)*10)_1fr] [&>svg]:row-span-2 [&>svg]:size-10 [&>svg]:rounded-xl [&>svg]:p-2.5',
   {
     variants: {
       variant: {
-        default: 'bg-card text-card-foreground',
-        destructive:
-          'bg-destructive text-destructive-foreground [&>svg]:text-current *:data-[slot=alert-description]:text-destructive-foreground',
-        secondary:
-          'bg-background [&>svg]:text-current *:data-[slot=alert-description]:text-secondary-foreground',
-        pending:
-          'bg-orange-100 [&>svg]:text-current *:data-[slot=alert-description]:text-orange-700',
+        /** Neutral information. */
+        default:
+          'bg-card text-card-foreground [&>svg]:bg-primary [&>svg]:text-primary-foreground',
+        /** It worked / it is on. */
         success:
-          'bg-green-100 [&>svg]:text-current *:data-[slot=alert-description]:text-green-700',
+          'bg-card text-card-foreground [&>svg]:bg-primary [&>svg]:text-primary-foreground',
+        /** Waiting on something, or switched off. */
+        pending:
+          'bg-card text-card-foreground [&>svg]:bg-foreground [&>svg]:text-background',
+        /** Something failed. */
+        destructive:
+          'bg-card text-card-foreground [&>svg]:bg-destructive [&>svg]:text-destructive-foreground',
+        /** On a white card: gray block. */
+        secondary:
+          'bg-background text-foreground [&>svg]:bg-primary [&>svg]:text-primary-foreground',
       },
     },
     defaultVariants: {
@@ -45,7 +55,7 @@ function AlertTitle({ className, ...props }: React.ComponentProps<'div'>) {
     <div
       data-slot="alert-title"
       className={cn(
-        'col-start-2 line-clamp-1 min-h-4 font-medium tracking-tight',
+        'col-start-2 min-h-4 text-base font-semibold tracking-tight',
         className,
       )}
       {...props}
