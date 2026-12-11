@@ -6,6 +6,9 @@
 // 3. runs `shadcn add @nuven/<those> --overwrite`, so they match the registry exactly.
 // Files the project has that the registry doesn't are left alone, and so are the items a
 // project lists in its own nuven-ui.json as site-specific: { "keep": ["surface", …] }.
+// A second copy of the UI under another alias (Business keeps its panel in src/panel) is
+// listed as { "mirrors": [{ "dir": "src/panel", "alias": "@/panel" }] }: its files that are
+// registry items are rewritten from the registry with "@/shared/" imports pointed at it.
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -63,3 +66,30 @@ execFileSync(
   { cwd: project, stdio: 'inherit' },
 );
 for (const [f, buf] of keptFiles) fs.writeFileSync(f, buf);
+
+const mirrors = fs.existsSync(keepPath)
+  ? (JSON.parse(fs.readFileSync(keepPath, 'utf8')).mirrors ?? [])
+  : [];
+for (const m of mirrors) {
+  const map = [
+    ['ui/primitives', 'registry:ui'],
+    ['ui/react', 'registry:component'],
+    ['hooks', 'registry:hook'],
+  ];
+  let n = 0;
+  for (const [sub] of map) {
+    const dir = path.join(project, m.dir, sub);
+    if (!fs.existsSync(dir)) continue;
+    for (const f of fs.readdirSync(dir)) {
+      const name = f.replace(/\.(tsx|ts)$/, '');
+      if (!names.has(name)) continue;
+      const res = await fetch(`${BASE}/r/${name}.json`);
+      if (!res.ok) throw new Error(`${name}: ${res.status}`);
+      const item = await res.json();
+      const content = item.files[0].content.replaceAll("'@/shared/", `'${m.alias}/`);
+      fs.writeFileSync(path.join(dir, f), content);
+      n++;
+    }
+  }
+  console.log(`${m.dir}: ${n} files from the registry`);
+}
