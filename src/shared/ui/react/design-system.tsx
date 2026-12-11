@@ -100,3 +100,8 @@ export const Nav = ({
  * @param {boolean} [props.isArticle=false] - If true, renders as an article element.
  * @returns {JSX.Element} A div or article element containing styled rich text.
  */
+
+/** Main component to wrap the primary content of the page. */
+export const Main = ({ className, ...props }: React.ComponentProps<'main'>) => (
+  <main className={cn(className)} {...props} />
+);

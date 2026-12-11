@@ -4,7 +4,8 @@
 // 2. finds every file under src/shared/ui/{primitives,react}, src/shared/hooks and
 //    src/shared/lib/utils.ts that is also a registry item;
 // 3. runs `shadcn add @nuven/<those> --overwrite`, so they match the registry exactly.
-// Files the project has that the registry doesn't are left alone.
+// Files the project has that the registry doesn't are left alone, and so are the items a
+// project lists in its own nuven-ui.json as site-specific: { "keep": ["surface", …] }.
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -35,8 +36,18 @@ for (const dir of ['src/shared/ui/primitives', 'src/shared/ui/react', 'src/share
 }
 if (fs.existsSync(path.join(project, 'src/shared/lib/utils.ts'))) found.add('utils');
 
+const keepPath = path.join(project, 'nuven-ui.json');
+const keep = new Set(
+  fs.existsSync(keepPath) ? JSON.parse(fs.readFileSync(keepPath, 'utf8')).keep ?? [] : [],
+);
+for (const n of keep) found.delete(n);
+
 const list = [...found].sort();
-console.log(`${path.basename(project)}: ${list.length} items\n${list.join(' ')}`);
+console.log(
+  `${path.basename(project)}: ${list.length} items` +
+    (keep.size ? ` (kept: ${[...keep].join(', ')})` : '') +
+    `\n${list.join(' ')}`,
+);
 if (flag === '--dry' || !list.length) process.exit(0);
 execFileSync(
   'npx',
