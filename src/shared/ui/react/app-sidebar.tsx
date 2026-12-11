@@ -1,6 +1,6 @@
 'use client';
 
-import type { LucideIcon } from 'lucide-react';
+import { ExternalLink, type LucideIcon } from 'lucide-react';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 
@@ -27,6 +27,7 @@ export type AppSidebarItem = {
   icon?: LucideIcon;
   /** A link. External ones (another site) open in a new tab. */
   href?: string;
+  /** Leaves the panel: new tab for a link, and an arrow on the right either way. */
   external?: boolean;
   /** Instead of a link: run this (e.g. switch a view). */
   onSelect?: () => void;
@@ -118,6 +119,7 @@ function AppSidebarButton({
     <>
       {item.icon && <item.icon aria-hidden />}
       <span>{item.label}</span>
+      {item.external && <ExternalLink className="ms-auto" aria-hidden />}
     </>
   );
 
