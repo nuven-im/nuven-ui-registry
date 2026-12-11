@@ -92,7 +92,7 @@ out.unshift(
     registryDependencies: [],
     files: [
       { path: 'src/styles/themes.css', type: 'registry:file', target: 'src/styles/themes.css' },
-      { path: 'tailwind.config.ts', type: 'registry:file', target: 'tailwind.config.ts' },
+      { path: 'tailwind.config.ts', type: 'registry:file', target: '~/tailwind.config.ts' },
     ],
   },
 );
