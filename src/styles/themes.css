@@ -16,6 +16,9 @@
   --accent-foreground: 240 3% 12%;
   --destructive: 0 84% 52%;
   --destructive-foreground: 0 0% 100%;
+  /* Green: it worked / it is on. Dark enough for white text. */
+  --success: 135 59% 36%;
+  --success-foreground: 0 0% 100%;
   --border: 240 6% 85%;
   --input: 240 6% 85%;
   --ring: 211 100% 45%;
@@ -52,6 +55,8 @@
   --accent-foreground: 0 0% 98%;
   --destructive: 0 63% 45%;
   --destructive-foreground: 0 0% 98%;
+  --success: 135 50% 38%;
+  --success-foreground: 0 0% 100%;
   --border: 240 4% 20%;
   --input: 240 4% 20%;
   --ring: 211 100% 52%;

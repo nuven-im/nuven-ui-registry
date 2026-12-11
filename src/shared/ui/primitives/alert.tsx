@@ -17,13 +17,13 @@ const alertVariants = cva(
           'bg-card text-card-foreground [&>svg]:bg-primary [&>svg]:text-primary-foreground',
         /** It worked / it is on. */
         success:
-          'bg-card text-card-foreground [&>svg]:bg-primary [&>svg]:text-primary-foreground',
+          'bg-success text-success-foreground [&>svg]:bg-success-foreground [&>svg]:text-success *:data-[slot=alert-description]:text-success-foreground',
         /** Waiting on something, or switched off. */
         pending:
           'bg-card text-card-foreground [&>svg]:bg-foreground [&>svg]:text-background',
         /** Something failed. */
         destructive:
-          'bg-card text-card-foreground [&>svg]:bg-destructive [&>svg]:text-destructive-foreground',
+          'bg-destructive text-destructive-foreground [&>svg]:bg-destructive-foreground [&>svg]:text-destructive *:data-[slot=alert-description]:text-destructive-foreground',
         /** On a white card: gray block. */
         secondary:
           'bg-background text-foreground [&>svg]:bg-primary [&>svg]:text-primary-foreground',
