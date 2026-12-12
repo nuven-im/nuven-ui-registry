@@ -55,6 +55,7 @@ export function AppSidebar({
   groups,
   footer,
   side,
+  dense = false,
 }: {
   /** The line under "Nuven": "Business", "Canlı Destek", "Docs" … */
   product: string;
@@ -65,6 +66,8 @@ export function AppSidebar({
   /** E.g. a SidebarTip. */
   footer?: ReactNode;
   side?: 'left' | 'right';
+  /** Long lists (docs, the UI site): shorter rows, smaller text, tighter groups. */
+  dense?: boolean;
 }) {
   const { setOpenMobile } = useSidebar();
   const close = () => setOpenMobile(false);
@@ -72,10 +75,16 @@ export function AppSidebar({
   return (
     <Sidebar side={side}>
       <SidebarHeader className="px-5 pt-6 pb-2">
-        <Link href={homeHref} className="flex items-center gap-2.5" onClick={close}>
+        <Link
+          href={homeHref}
+          className="flex items-center gap-2.5"
+          onClick={close}
+        >
           <Mark className="size-8" />
           <span className="flex flex-col gap-1 leading-tight">
-            <span className="font-sans font-semibold tracking-tight">Nuven</span>
+            <span className="font-sans font-semibold tracking-tight">
+              Nuven
+            </span>
             <span className="text-xs text-muted-foreground">{product}</span>
           </span>
         </Link>
@@ -86,13 +95,20 @@ export function AppSidebar({
         {groups
           .filter((g) => g.items.length)
           .map((g, i) => (
-            <SidebarGroup key={g.label ?? i} className="py-1.5">
+            <SidebarGroup
+              key={g.label ?? i}
+              className={dense ? 'py-1' : 'py-1.5'}
+            >
               {g.label && <SidebarGroupLabel>{g.label}</SidebarGroupLabel>}
               <SidebarGroupContent>
-                <SidebarMenu>
+                <SidebarMenu className={dense ? 'gap-0.5' : undefined}>
                   {g.items.map((item) => (
                     <SidebarMenuItem key={item.key}>
-                      <AppSidebarButton item={item} onNavigate={close} />
+                      <AppSidebarButton
+                        item={item}
+                        dense={dense}
+                        onNavigate={close}
+                      />
                       {item.badge !== undefined && item.badge !== null && (
                         <SidebarMenuBadge>{item.badge}</SidebarMenuBadge>
                       )}
@@ -110,11 +126,14 @@ export function AppSidebar({
 
 function AppSidebarButton({
   item,
+  dense,
   onNavigate,
 }: {
   item: AppSidebarItem;
+  dense: boolean;
   onNavigate: () => void;
 }) {
+  const size = dense ? 'h-8 text-[13px]' : undefined;
   const inner = (
     <>
       {item.icon && <item.icon aria-hidden />}
@@ -125,9 +144,14 @@ function AppSidebarButton({
 
   if (item.href && !item.disabled) {
     return (
-      <SidebarMenuButton asChild isActive={item.active}>
+      <SidebarMenuButton asChild isActive={item.active} className={size}>
         {item.external ? (
-          <a href={item.href} target="_blank" rel="noopener" onClick={onNavigate}>
+          <a
+            href={item.href}
+            target="_blank"
+            rel="noopener"
+            onClick={onNavigate}
+          >
             {inner}
           </a>
         ) : (
@@ -146,6 +170,7 @@ function AppSidebarButton({
   return (
     <SidebarMenuButton
       isActive={item.active}
+      className={size}
       disabled={item.disabled}
       onClick={() => {
         item.onSelect?.();

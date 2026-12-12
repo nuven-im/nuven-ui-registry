@@ -286,7 +286,7 @@ function SidebarGroupLabel({
       data-slot="sidebar-group-label"
       data-sidebar="group-label"
       className={cn(
-        'flex h-8 shrink-0 items-center px-3 text-xs font-medium text-muted-foreground',
+        'flex h-8 shrink-0 items-center px-2 text-xs font-medium text-muted-foreground',
         className,
       )}
       {...props}
