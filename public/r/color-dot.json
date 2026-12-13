@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "color-dot",
+  "title": "Color Dot",
+  "description": "Renkli küçük nokta (durum, etiket).",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ui.nuven.im/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "src/shared/ui/react/color-dot.tsx",
+      "content": "import { cn } from '@/shared/lib/utils';\n\n/** A small round dot in a given color (a status, a label). */\nexport function ColorDot({\n  color,\n  className,\n}: {\n  color: string;\n  className?: string;\n}) {\n  return (\n    <span\n      aria-hidden\n      className={cn('size-2.5 shrink-0 rounded-full', className)}\n      style={{ backgroundColor: color }}\n    />\n  );\n}\n",
+      "type": "registry:component",
+      "target": "src/shared/ui/react/color-dot.tsx"
+    }
+  ],
+  "categories": [
+    "nuven"
+  ],
+  "type": "registry:component"
+}

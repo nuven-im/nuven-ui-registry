@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "letter-mark",
+  "title": "Letter Mark",
+  "description": "Adın ilk harfiyle renkli kare (alan, proje).",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ui.nuven.im/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "src/shared/ui/react/letter-mark.tsx",
+      "content": "import { cn } from '@/shared/lib/utils';\n\n/** A colored rounded square with a name's first letter (a space, a project). */\nexport function LetterMark({\n  name,\n  color,\n  className,\n}: {\n  name: string;\n  color: string;\n  className?: string;\n}) {\n  return (\n    <span\n      aria-hidden\n      className={cn(\n        'flex size-5 shrink-0 items-center justify-center rounded-md text-[11px] font-semibold text-white uppercase',\n        className,\n      )}\n      style={{ backgroundColor: color }}\n    >\n      {name.slice(0, 1)}\n    </span>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "src/shared/ui/react/letter-mark.tsx"
+    }
+  ],
+  "categories": [
+    "nuven"
+  ],
+  "type": "registry:component"
+}

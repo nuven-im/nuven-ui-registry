@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "color-badge",
+  "title": "Color Badge",
+  "description": "Düz renkli rozet: durum ya da kaldırılabilir etiket.",
+  "dependencies": [
+    "lucide-react@^0.545.0"
+  ],
+  "registryDependencies": [
+    "https://ui.nuven.im/r/button.json",
+    "https://ui.nuven.im/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "src/shared/ui/react/color-badge.tsx",
+      "content": "'use client';\n\nimport { X } from 'lucide-react';\n\nimport { cn } from '@/shared/lib/utils';\nimport { Button } from '@/shared/ui/primitives/button';\n\n/**\n * A solid-color pill with white text: a status (\"uppercase\") or a tag. With `onRemove` it\n * gets a small × (named by `removeLabel`).\n */\nexport function ColorBadge({\n  color,\n  children,\n  uppercase = false,\n  onRemove,\n  removeLabel = 'Kaldır',\n  className,\n}: {\n  color: string;\n  children: React.ReactNode;\n  uppercase?: boolean;\n  onRemove?: () => void;\n  removeLabel?: string;\n  className?: string;\n}) {\n  return (\n    <span\n      className={cn(\n        'inline-flex h-6 items-center gap-1 rounded-full px-2.5 text-xs text-white',\n        uppercase ? 'font-semibold uppercase' : 'font-medium',\n        className,\n      )}\n      style={{ backgroundColor: color }}\n    >\n      {children}\n      {onRemove && (\n        <Button\n          variant=\"ghost\"\n          type=\"button\"\n          aria-label={removeLabel}\n          onClick={(e) => {\n            e.stopPropagation();\n            onRemove();\n          }}\n          className=\"-me-1 size-4 rounded-full p-0 text-white hover:bg-transparent hover:text-white\"\n        >\n          <X className=\"size-3\" aria-hidden />\n        </Button>\n      )}\n    </span>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "src/shared/ui/react/color-badge.tsx"
+    }
+  ],
+  "categories": [
+    "nuven"
+  ],
+  "type": "registry:component"
+}

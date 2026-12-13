@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "progress-bar",
+  "title": "Progress Bar",
+  "description": "İnce ilerleme çubuğu.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ui.nuven.im/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "src/shared/ui/react/progress-bar.tsx",
+      "content": "import { cn } from '@/shared/lib/utils';\n\n/** A thin bar showing value out of max (subtasks done, checklist progress). */\nexport function ProgressBar({\n  value,\n  max,\n  className,\n}: {\n  value: number;\n  max: number;\n  className?: string;\n}) {\n  return (\n    <div\n      role=\"progressbar\"\n      aria-valuemin={0}\n      aria-valuemax={max}\n      aria-valuenow={value}\n      className={cn(\n        'h-1.5 w-full overflow-hidden rounded-full bg-card',\n        className,\n      )}\n    >\n      <div\n        className=\"h-full rounded-full bg-primary transition-[width]\"\n        style={{ width: `${max ? (value / max) * 100 : 0}%` }}\n      />\n    </div>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "src/shared/ui/react/progress-bar.tsx"
+    }
+  ],
+  "categories": [
+    "nuven"
+  ],
+  "type": "registry:component"
+}

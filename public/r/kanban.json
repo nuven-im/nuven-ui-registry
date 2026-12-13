@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "kanban",
+  "title": "Kanban",
+  "description": "Pano: sütunlar, sürükle-bırak alanı ve bırakma işareti.",
+  "dependencies": [
+    "lucide-react@^0.545.0"
+  ],
+  "registryDependencies": [
+    "https://ui.nuven.im/r/button.json",
+    "https://ui.nuven.im/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "src/shared/ui/react/kanban.tsx",
+      "content": "'use client';\n\nimport { Plus } from 'lucide-react';\n\nimport { cn } from '@/shared/lib/utils';\nimport { Button } from '@/shared/ui/primitives/button';\n\n/** A board's columns side by side, scrolling sideways. */\nexport function KanbanBoard({\n  className,\n  children,\n}: {\n  className?: string;\n  children: React.ReactNode;\n}) {\n  return (\n    <div\n      className={cn(\n        '-mx-1 flex min-h-[60vh] gap-4 overflow-x-auto px-1 pb-4',\n        className,\n      )}\n    >\n      {children}\n    </div>\n  );\n}\n\n/**\n * One column of a board: a header (a status pill, say) with a count and a + button, the\n * cards, and an \"add\" row. Cards mark themselves with `data-card`; dragging over the column\n * but not over a card calls `onDragOverEnd` (drop at the end), and `onDrop` on release.\n */\nexport function KanbanColumn({\n  label,\n  header,\n  count,\n  onAdd,\n  addLabel,\n  addText = 'Ekle',\n  showAddRow = true,\n  onDragOverEnd,\n  onDrop,\n  className,\n  children,\n}: {\n  label: string;\n  header: React.ReactNode;\n  count?: number;\n  onAdd?: () => void;\n  addLabel?: string;\n  addText?: string;\n  showAddRow?: boolean;\n  onDragOverEnd?: () => void;\n  onDrop?: () => void;\n  className?: string;\n  children: React.ReactNode;\n}) {\n  return (\n    <section\n      aria-label={label}\n      className={cn('flex w-72 shrink-0 flex-col gap-2', className)}\n      onDragOver={(e) => {\n        e.preventDefault();\n        if (!(e.target as HTMLElement).closest('[data-card]'))\n          onDragOverEnd?.();\n      }}\n      onDrop={(e) => {\n        e.preventDefault();\n        onDrop?.();\n      }}\n    >\n      <header className=\"flex items-center justify-between gap-2 px-1\">\n        <span className=\"flex items-center gap-2\">\n          {header}\n          {count !== undefined && (\n            <span className=\"text-sm text-muted-foreground tabular-nums\">\n              {count}\n            </span>\n          )}\n        </span>\n        {onAdd && (\n          <Button\n            variant=\"ghost\"\n            size=\"icon\"\n            className=\"size-7\"\n            aria-label={addLabel ?? addText}\n            onClick={onAdd}\n          >\n            <Plus aria-hidden />\n          </Button>\n        )}\n      </header>\n      <div className=\"flex min-h-24 flex-1 flex-col gap-2 rounded-2xl\">\n        {children}\n        {onAdd && showAddRow && (\n          <Button\n            variant=\"ghost\"\n            type=\"button\"\n            onClick={onAdd}\n            className=\"h-9 justify-start rounded-xl px-3 text-sm text-muted-foreground hover:bg-card hover:text-primary\"\n          >\n            <Plus className=\"size-4\" aria-hidden /> {addText}\n          </Button>\n        )}\n      </div>\n    </section>\n  );\n}\n\n/** Where a dragged card will land. */\nexport function KanbanDropMarker() {\n  return <div className=\"my-1 h-1 rounded-full bg-primary\" />;\n}\n",
+      "type": "registry:component",
+      "target": "src/shared/ui/react/kanban.tsx"
+    }
+  ],
+  "categories": [
+    "nuven"
+  ],
+  "type": "registry:component"
+}

@@ -2,9 +2,9 @@
 
 import {
   Bell,
-  Lock,
   ChartColumn,
   Inbox,
+  Lock,
   MessageCircle,
   MoreHorizontal,
   Plus,
@@ -20,6 +20,11 @@ import {
   AccordionTrigger,
 } from '@/shared/ui/primitives/accordion';
 import {
+  Alert,
+  AlertDescription,
+  AlertTitle,
+} from '@/shared/ui/primitives/alert';
+import {
   AlertDialog,
   AlertDialogAction,
   AlertDialogCancel,
@@ -30,7 +35,6 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from '@/shared/ui/primitives/alert-dialog';
-import { Alert, AlertDescription, AlertTitle } from '@/shared/ui/primitives/alert';
 import { Avatar, AvatarFallback } from '@/shared/ui/primitives/avatar';
 import { Badge } from '@/shared/ui/primitives/badge';
 import {
@@ -124,10 +128,18 @@ import {
   TableHeader,
   TableRow,
 } from '@/shared/ui/primitives/table';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/shared/ui/primitives/tabs';
+import {
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
+} from '@/shared/ui/primitives/tabs';
 import { Textarea } from '@/shared/ui/primitives/textarea';
 import { Toggle } from '@/shared/ui/primitives/toggle';
-import { ToggleGroup, ToggleGroupItem } from '@/shared/ui/primitives/toggle-group';
+import {
+  ToggleGroup,
+  ToggleGroupItem,
+} from '@/shared/ui/primitives/toggle-group';
 import {
   Tooltip,
   TooltipContent,
@@ -136,6 +148,9 @@ import {
 } from '@/shared/ui/primitives/tooltip';
 import { Accent } from '@/shared/ui/react/accent';
 import { AnnouncementBar } from '@/shared/ui/react/announcement-bar';
+import { AuthScreen } from '@/shared/ui/react/auth-screen';
+import { ColorBadge } from '@/shared/ui/react/color-badge';
+import { ColorDot } from '@/shared/ui/react/color-dot';
 import { CountryFlag } from '@/shared/ui/react/country-flag';
 import { DatePicker } from '@/shared/ui/react/date-picker';
 import { DocsLink } from '@/shared/ui/react/docs-link';
@@ -143,18 +158,26 @@ import { Field } from '@/shared/ui/react/field';
 import { FormNotice } from '@/shared/ui/react/form-notice';
 import { Heading } from '@/shared/ui/react/heading';
 import { IconTile } from '@/shared/ui/react/icon-tile';
+import {
+  KanbanBoard,
+  KanbanColumn,
+  KanbanDropMarker,
+} from '@/shared/ui/react/kanban';
 import { Kicker } from '@/shared/ui/react/kicker';
 import { LanguageMenu } from '@/shared/ui/react/language-menu';
 import { Lead } from '@/shared/ui/react/lead';
+import { LetterMark } from '@/shared/ui/react/letter-mark';
 import { Mark } from '@/shared/ui/react/mark';
+import { CalendarChip, MonthCalendar } from '@/shared/ui/react/month-calendar';
 import { NumberField } from '@/shared/ui/react/number-field';
 import { PageHeader } from '@/shared/ui/react/page-header';
+import { AvatarStack, PersonAvatar } from '@/shared/ui/react/person-avatar';
+import { ProgressBar } from '@/shared/ui/react/progress-bar';
+import { RichTextEditor } from '@/shared/ui/react/rich-text-editor';
 import { SectionHeader } from '@/shared/ui/react/section-header';
 import { StatTile } from '@/shared/ui/react/stat-tile';
-import { Surface } from '@/shared/ui/react/surface';
-import { TableCard } from '@/shared/ui/react/table-card';
-import { TextField } from '@/shared/ui/react/text-field';
-import { Wordmark } from '@/shared/ui/react/wordmark';
+import { LoadingScreen, StatusScreen } from '@/shared/ui/react/status-screen';
+
 import { BreakdownBars } from '@/shared/ui/react/breakdown-bars';
 import { EmptyState } from '@/shared/ui/react/empty-state';
 import { FeatureCard } from '@/shared/ui/react/feature-card';
@@ -166,7 +189,11 @@ import { PageHero } from '@/shared/ui/react/page-hero';
 import { Pill } from '@/shared/ui/react/pill';
 import { ProductTile } from '@/shared/ui/react/product-tile';
 import { RedactedText } from '@/shared/ui/react/redacted-text';
+import { Surface } from '@/shared/ui/react/surface';
+import { TableCard } from '@/shared/ui/react/table-card';
+import { TextField } from '@/shared/ui/react/text-field';
 import { TileGlyph } from '@/shared/ui/react/tile-glyph';
+import { Wordmark } from '@/shared/ui/react/wordmark';
 
 /** A white card on the grey page: how panel content sits. */
 const OnCard = ({ children }: { children: ReactNode }) => (
@@ -178,7 +205,14 @@ function NumberFieldDemo() {
   return (
     <OnCard>
       <Field label="Kaç ay geçerli?">
-        <NumberField name="months" value={v} onChange={setV} min={1} max={12} suffix="ay" />
+        <NumberField
+          name="months"
+          value={v}
+          onChange={setV}
+          min={1}
+          max={12}
+          suffix="ay"
+        />
       </Field>
     </OnCard>
   );
@@ -258,7 +292,9 @@ export const DEMOS: Record<string, () => ReactNode> = {
   card: () => (
     <Card className="w-full max-w-sm gap-2 rounded-2xl p-6">
       <p className="font-sans text-lg font-semibold">Canlı destek</p>
-      <p className="text-sm text-muted-foreground">10 temsilci koltuğu, sınırsız sohbet.</p>
+      <p className="text-sm text-muted-foreground">
+        10 temsilci koltuğu, sınırsız sohbet.
+      </p>
     </Card>
   ),
   input: () => (
@@ -335,7 +371,9 @@ export const DEMOS: Record<string, () => ReactNode> = {
       <Alert variant="destructive">
         <Bell />
         <AlertTitle>Ödeme alınamadı</AlertTitle>
-        <AlertDescription>Kartını güncellemezsen abonelik bugün biter.</AlertDescription>
+        <AlertDescription>
+          Kartını güncellemezsen abonelik bugün biter.
+        </AlertDescription>
       </Alert>
     </div>
   ),
@@ -420,7 +458,9 @@ export const DEMOS: Record<string, () => ReactNode> = {
     <Accordion type="single" collapsible className="w-full max-w-md">
       <AccordionItem value="a">
         <AccordionTrigger>Widget hangi dilde açılır?</AccordionTrigger>
-        <AccordionContent>Ziyaretçinin seçimi, data-lang, sayfa dili, tarayıcı dili.</AccordionContent>
+        <AccordionContent>
+          Ziyaretçinin seçimi, data-lang, sayfa dili, tarayıcı dili.
+        </AccordionContent>
       </AccordionItem>
       <AccordionItem value="b">
         <AccordionTrigger>Mesajlar ne kadar saklanır?</AccordionTrigger>
@@ -535,7 +575,9 @@ export const DEMOS: Record<string, () => ReactNode> = {
           <MessageCircle />
         </EmptyMedia>
         <EmptyTitle>Açık sohbet yok</EmptyTitle>
-        <EmptyDescription>Yeni bir ziyaretçi yazınca burada görünür.</EmptyDescription>
+        <EmptyDescription>
+          Yeni bir ziyaretçi yazınca burada görünür.
+        </EmptyDescription>
       </EmptyHeader>
       <EmptyContent>
         <Button variant="outline">Kodu al</Button>
@@ -658,6 +700,138 @@ export const DEMOS: Record<string, () => ReactNode> = {
       lead="10 temsilci koltuğu ve sınırsız sohbet."
     />
   ),
+  'auth-screen': () => (
+    <div className="w-full overflow-hidden rounded-2xl bg-background [&_main]:min-h-0">
+      <AuthScreen
+        title="Görev Yöneticisi"
+        description="E-postana 6 haneli bir kod göndereceğiz."
+      >
+        <Button size="lg">Kod gönder</Button>
+      </AuthScreen>
+    </div>
+  ),
+  'status-screen': () => (
+    <div className="grid w-full gap-4 sm:grid-cols-2 [&_main]:min-h-64 [&_main]:rounded-2xl [&_main]:bg-background">
+      <LoadingScreen label="Giriş yapılıyor…" />
+      <StatusScreen
+        title="Görevler yüklenemedi"
+        description="Geçici bir sorun olabilir."
+        actions={<Button>Yeniden dene</Button>}
+      />
+    </div>
+  ),
+  'color-dot': () => (
+    <div className="flex gap-3">
+      <ColorDot color="#0071e3" />
+      <ColorDot color="#16a34a" />
+      <ColorDot color="#f59e0b" />
+    </div>
+  ),
+  'color-badge': () => (
+    <div className="flex flex-wrap gap-2">
+      <ColorBadge color="#0071e3" uppercase>
+        Devam ediyor
+      </ColorBadge>
+      <ColorBadge color="#16a34a" uppercase>
+        Tamamlandı
+      </ColorBadge>
+      <ColorBadge
+        color="#db2777"
+        onRemove={() => undefined}
+        removeLabel="tasarım etiketini kaldır"
+      >
+        tasarım
+      </ColorBadge>
+    </div>
+  ),
+  'letter-mark': () => (
+    <div className="flex gap-3">
+      <LetterMark name="Ürün" color="#0071e3" />
+      <LetterMark name="Pazarlama" color="#7c3aed" className="size-8 text-sm" />
+    </div>
+  ),
+  'person-avatar': () => (
+    <div className="flex items-center gap-4">
+      <PersonAvatar person={{ name: 'Ayşe' }} />
+      <AvatarStack
+        people={[
+          { name: 'Ayşe' },
+          { name: 'Mert' },
+          { name: 'Deniz' },
+          { name: 'Ece' },
+          { name: 'Can' },
+        ]}
+      />
+    </div>
+  ),
+  'progress-bar': () => (
+    <div className="w-64">
+      <ProgressBar value={3} max={5} />
+    </div>
+  ),
+  kanban: () => (
+    <KanbanBoard className="min-h-0 w-full">
+      <KanbanColumn
+        label="Yapılacak"
+        header={
+          <ColorBadge color="#8e8e93" uppercase>
+            Yapılacak
+          </ColorBadge>
+        }
+        count={2}
+        onAdd={() => undefined}
+        addText="Görev ekle"
+      >
+        <Card className="p-3 text-sm">Fiyat sayfası</Card>
+        <KanbanDropMarker />
+        <Card className="p-3 text-sm">Lansman e-postası</Card>
+      </KanbanColumn>
+      <KanbanColumn
+        label="Devam ediyor"
+        header={
+          <ColorBadge color="#0071e3" uppercase>
+            Devam ediyor
+          </ColorBadge>
+        }
+        count={1}
+      >
+        <Card className="p-3 text-sm">Yeni logo</Card>
+      </KanbanColumn>
+    </KanbanBoard>
+  ),
+  'month-calendar': () => {
+    const MonthDemo = () => {
+      const [month, setMonth] = useState(() => new Date());
+      return (
+        <div className="w-full">
+          <MonthCalendar
+            month={month}
+            onMonthChange={setMonth}
+            onAddDay={() => undefined}
+            renderDay={(d) =>
+              d.getDate() === 12 ? (
+                <CalendarChip color="#0071e3">Lansman</CalendarChip>
+              ) : null
+            }
+          />
+        </div>
+      );
+    };
+    return <MonthDemo />;
+  },
+  'rich-text-editor': () => {
+    const EditorDemo = () => {
+      const [html, setHtml] = useState(
+        '<h2>Başlık</h2><p>Bir <strong>açıklama</strong> yaz.</p>',
+      );
+      return (
+        <div className="w-full">
+          <RichTextEditor value={html} onChange={setHtml} />
+        </div>
+      );
+    };
+    return <EditorDemo />;
+  },
   'stat-tile': () => (
     <div className="grid w-full max-w-lg grid-cols-2 gap-3">
       <StatTile label="Yeni sohbet" value="128" hint="bu hafta" emphasis />
@@ -683,7 +857,11 @@ export const DEMOS: Record<string, () => ReactNode> = {
   ),
   'text-field': () => (
     <OnCard>
-      <TextField label="Görünen ad" hint="Ziyaretçiler bu adı görür." defaultValue="Ayşe" />
+      <TextField
+        label="Görünen ad"
+        hint="Ziyaretçiler bu adı görür."
+        defaultValue="Ayşe"
+      />
     </OnCard>
   ),
   wordmark: () => (
@@ -735,12 +913,23 @@ export const DEMOS: Record<string, () => ReactNode> = {
   ),
   'mini-card': () => (
     <div className="w-full max-w-xs">
-      <MiniCard icon={<Inbox className="size-4" />} title="Şirket hesabını aç" body="E-postanla giriş yap." />
+      <MiniCard
+        icon={<Inbox className="size-4" />}
+        title="Şirket hesabını aç"
+        body="E-postanla giriş yap."
+      />
     </div>
   ),
   marquee: () => (
     <div className="w-full overflow-hidden">
-      <Marquee items={['Uçtan uca şifreli', 'Çerez yok', 'Tek satır kod', 'Ekip paneli']} />
+      <Marquee
+        items={[
+          'Uçtan uca şifreli',
+          'Çerez yok',
+          'Tek satır kod',
+          'Ekip paneli',
+        ]}
+      />
     </div>
   ),
   'nav-link': () => (
@@ -752,7 +941,11 @@ export const DEMOS: Record<string, () => ReactNode> = {
   ),
   'page-hero': () => (
     <div className="w-full">
-      <PageHero kicker="Yardım" title="Destek" lead="Sık karşılaşılan durumların cevapları aşağıda." />
+      <PageHero
+        kicker="Yardım"
+        title="Destek"
+        lead="Sık karşılaşılan durumların cevapları aşağıda."
+      />
     </div>
   ),
   pill: () => (
@@ -776,7 +969,11 @@ export const DEMOS: Record<string, () => ReactNode> = {
   ),
   'empty-state': () => (
     <div className="w-full max-w-md">
-      <EmptyState icon={<Inbox />} title="Henüz kayıt yok" description="Yeni kayıtlar burada görünür." />
+      <EmptyState
+        icon={<Inbox />}
+        title="Henüz kayıt yok"
+        description="Yeni kayıtlar burada görünür."
+      />
     </div>
   ),
   'breakdown-bars': () => (

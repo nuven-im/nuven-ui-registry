@@ -1019,6 +1019,28 @@
       ]
     },
     {
+      "name": "auth-screen",
+      "type": "registry:component",
+      "title": "Auth Screen",
+      "description": "Panel giriş sayfası: logo, başlık, açıklama ve form.",
+      "categories": [
+        "nuven"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://ui.nuven.im/r/design-system.json",
+        "https://ui.nuven.im/r/mark.json",
+        "https://ui.nuven.im/r/surface.json"
+      ],
+      "files": [
+        {
+          "path": "src/shared/ui/react/auth-screen.tsx",
+          "type": "registry:component",
+          "target": "src/shared/ui/react/auth-screen.tsx"
+        }
+      ]
+    },
+    {
       "name": "breakdown-bars",
       "type": "registry:component",
       "title": "Breakdown Bars",
@@ -1061,6 +1083,49 @@
           "path": "src/shared/ui/react/cell-grid.tsx",
           "type": "registry:component",
           "target": "src/shared/ui/react/cell-grid.tsx"
+        }
+      ]
+    },
+    {
+      "name": "color-badge",
+      "type": "registry:component",
+      "title": "Color Badge",
+      "description": "Düz renkli rozet: durum ya da kaldırılabilir etiket.",
+      "categories": [
+        "nuven"
+      ],
+      "dependencies": [
+        "lucide-react@^0.545.0"
+      ],
+      "registryDependencies": [
+        "https://ui.nuven.im/r/button.json",
+        "https://ui.nuven.im/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/shared/ui/react/color-badge.tsx",
+          "type": "registry:component",
+          "target": "src/shared/ui/react/color-badge.tsx"
+        }
+      ]
+    },
+    {
+      "name": "color-dot",
+      "type": "registry:component",
+      "title": "Color Dot",
+      "description": "Renkli küçük nokta (durum, etiket).",
+      "categories": [
+        "nuven"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://ui.nuven.im/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/shared/ui/react/color-dot.tsx",
+          "type": "registry:component",
+          "target": "src/shared/ui/react/color-dot.tsx"
         }
       ]
     },
@@ -1366,6 +1431,29 @@
       ]
     },
     {
+      "name": "kanban",
+      "type": "registry:component",
+      "title": "Kanban",
+      "description": "Pano: sütunlar, sürükle-bırak alanı ve bırakma işareti.",
+      "categories": [
+        "nuven"
+      ],
+      "dependencies": [
+        "lucide-react@^0.545.0"
+      ],
+      "registryDependencies": [
+        "https://ui.nuven.im/r/button.json",
+        "https://ui.nuven.im/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/shared/ui/react/kanban.tsx",
+          "type": "registry:component",
+          "target": "src/shared/ui/react/kanban.tsx"
+        }
+      ]
+    },
+    {
       "name": "kicker",
       "type": "registry:component",
       "title": "Kicker",
@@ -1425,6 +1513,26 @@
           "path": "src/shared/ui/react/lead.tsx",
           "type": "registry:component",
           "target": "src/shared/ui/react/lead.tsx"
+        }
+      ]
+    },
+    {
+      "name": "letter-mark",
+      "type": "registry:component",
+      "title": "Letter Mark",
+      "description": "Adın ilk harfiyle renkli kare (alan, proje).",
+      "categories": [
+        "nuven"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://ui.nuven.im/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/shared/ui/react/letter-mark.tsx",
+          "type": "registry:component",
+          "target": "src/shared/ui/react/letter-mark.tsx"
         }
       ]
     },
@@ -1551,6 +1659,30 @@
       ]
     },
     {
+      "name": "month-calendar",
+      "type": "registry:component",
+      "title": "Month Calendar",
+      "description": "Aylık takvim ızgarası ve sürüklenebilir gün öğesi.",
+      "categories": [
+        "nuven"
+      ],
+      "dependencies": [
+        "lucide-react@^0.545.0"
+      ],
+      "registryDependencies": [
+        "https://ui.nuven.im/r/button.json",
+        "https://ui.nuven.im/r/card.json",
+        "https://ui.nuven.im/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/shared/ui/react/month-calendar.tsx",
+          "type": "registry:component",
+          "target": "src/shared/ui/react/month-calendar.tsx"
+        }
+      ]
+    },
+    {
       "name": "nav-link",
       "type": "registry:component",
       "title": "Nav Link",
@@ -1659,6 +1791,27 @@
       ]
     },
     {
+      "name": "person-avatar",
+      "type": "registry:component",
+      "title": "Person Avatar",
+      "description": "Kişi fotoğrafı ya da baş harfi; üst üste avatar yığını.",
+      "categories": [
+        "nuven"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://ui.nuven.im/r/avatar.json",
+        "https://ui.nuven.im/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/shared/ui/react/person-avatar.tsx",
+          "type": "registry:component",
+          "target": "src/shared/ui/react/person-avatar.tsx"
+        }
+      ]
+    },
+    {
       "name": "phones-hero",
       "type": "registry:component",
       "title": "Phones Hero",
@@ -1721,6 +1874,26 @@
       ]
     },
     {
+      "name": "progress-bar",
+      "type": "registry:component",
+      "title": "Progress Bar",
+      "description": "İnce ilerleme çubuğu.",
+      "categories": [
+        "nuven"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://ui.nuven.im/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/shared/ui/react/progress-bar.tsx",
+          "type": "registry:component",
+          "target": "src/shared/ui/react/progress-bar.tsx"
+        }
+      ]
+    },
+    {
       "name": "redacted-text",
       "type": "registry:component",
       "title": "Redacted Text",
@@ -1737,6 +1910,33 @@
           "path": "src/shared/ui/react/redacted-text.tsx",
           "type": "registry:component",
           "target": "src/shared/ui/react/redacted-text.tsx"
+        }
+      ]
+    },
+    {
+      "name": "rich-text-editor",
+      "type": "registry:component",
+      "title": "Rich Text Editor",
+      "description": "Zengin metin düzenleyici (başlık, liste, alıntı, bağlantı, görsel).",
+      "categories": [
+        "nuven"
+      ],
+      "dependencies": [
+        "@tiptap/extension-image@^3.35.2",
+        "@tiptap/react@^3.35.2",
+        "@tiptap/starter-kit@^3.35.2",
+        "lucide-react@^0.545.0"
+      ],
+      "registryDependencies": [
+        "https://ui.nuven.im/r/card.json",
+        "https://ui.nuven.im/r/separator.json",
+        "https://ui.nuven.im/r/toggle.json"
+      ],
+      "files": [
+        {
+          "path": "src/shared/ui/react/rich-text-editor.tsx",
+          "type": "registry:component",
+          "target": "src/shared/ui/react/rich-text-editor.tsx"
         }
       ]
     },
@@ -1822,6 +2022,29 @@
           "path": "src/shared/ui/react/stat-tile.tsx",
           "type": "registry:component",
           "target": "src/shared/ui/react/stat-tile.tsx"
+        }
+      ]
+    },
+    {
+      "name": "status-screen",
+      "type": "registry:component",
+      "title": "Status Screen",
+      "description": "Tam sayfa durum mesajı ve yükleme ekranı (LoadingScreen).",
+      "categories": [
+        "nuven"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://ui.nuven.im/r/design-system.json",
+        "https://ui.nuven.im/r/mark.json",
+        "https://ui.nuven.im/r/spinner.json",
+        "https://ui.nuven.im/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/shared/ui/react/status-screen.tsx",
+          "type": "registry:component",
+          "target": "src/shared/ui/react/status-screen.tsx"
         }
       ]
     },

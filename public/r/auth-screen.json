@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "auth-screen",
+  "title": "Auth Screen",
+  "description": "Panel giriş sayfası: logo, başlık, açıklama ve form.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ui.nuven.im/r/design-system.json",
+    "https://ui.nuven.im/r/mark.json",
+    "https://ui.nuven.im/r/surface.json"
+  ],
+  "files": [
+    {
+      "path": "src/shared/ui/react/auth-screen.tsx",
+      "content": "import { Container, Section } from '@/shared/ui/react/design-system';\nimport { Mark } from '@/shared/ui/react/mark';\nimport { Surface } from '@/shared/ui/react/surface';\n\n/** The sign-in page of a Nuven panel: logo, title, a line, and the form under them. */\nexport function AuthScreen({\n  title,\n  description,\n  children,\n}: {\n  title: React.ReactNode;\n  description?: React.ReactNode;\n  children: React.ReactNode;\n}) {\n  return (\n    <main className=\"flex min-h-dvh flex-col justify-center\">\n      <Section className=\"py-12\">\n        <Container className=\"max-w-sm\">\n          <Surface className=\"flex flex-col p-7 sm:p-8\">\n            <Mark className=\"mb-6 size-12\" />\n            <h1 className=\"mb-2 font-sans text-3xl font-semibold tracking-tight\">\n              {title}\n            </h1>\n            {description && (\n              <p className=\"mb-8 text-sm text-muted-foreground\">\n                {description}\n              </p>\n            )}\n            {children}\n          </Surface>\n        </Container>\n      </Section>\n    </main>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "src/shared/ui/react/auth-screen.tsx"
+    }
+  ],
+  "categories": [
+    "nuven"
+  ],
+  "type": "registry:component"
+}

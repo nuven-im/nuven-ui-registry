@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "person-avatar",
+  "title": "Person Avatar",
+  "description": "Kişi fotoğrafı ya da baş harfi; üst üste avatar yığını.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ui.nuven.im/r/avatar.json",
+    "https://ui.nuven.im/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "src/shared/ui/react/person-avatar.tsx",
+      "content": "import { cn } from '@/shared/lib/utils';\nimport {\n  Avatar,\n  AvatarFallback,\n  AvatarImage,\n} from '@/shared/ui/primitives/avatar';\n\nexport type Person = {\n  id?: string;\n  name?: string;\n  email?: string;\n  avatar?: string;\n};\n\n/** A person's photo, or the first letter of their name on the primary color. */\nexport function PersonAvatar({\n  person,\n  className,\n}: {\n  person?: Person;\n  className?: string;\n}) {\n  const label = person?.name || person?.email || '?';\n  return (\n    <Avatar className={cn('size-7', className)}>\n      {person?.avatar ? <AvatarImage src={person.avatar} alt=\"\" /> : null}\n      <AvatarFallback className=\"bg-primary text-xs font-medium text-primary-foreground uppercase\">\n        {label.slice(0, 1)}\n      </AvatarFallback>\n    </Avatar>\n  );\n}\n\n/** Overlapping faces, up to `max`, then \"+n\". */\nexport function AvatarStack({\n  people,\n  max = 3,\n  className,\n}: {\n  people: Person[];\n  max?: number;\n  className?: string;\n}) {\n  return (\n    <span className={cn('flex items-center -space-x-2', className)}>\n      {people.slice(0, max).map((p, i) => (\n        <PersonAvatar\n          key={p.id ?? i}\n          person={p}\n          className=\"size-7 ring-2 ring-card\"\n        />\n      ))}\n      {people.length > max && (\n        <span className=\"z-10 flex size-7 items-center justify-center rounded-full bg-background text-xs font-medium ring-2 ring-card\">\n          +{people.length - max}\n        </span>\n      )}\n    </span>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "src/shared/ui/react/person-avatar.tsx"
+    }
+  ],
+  "categories": [
+    "nuven"
+  ],
+  "type": "registry:component"
+}

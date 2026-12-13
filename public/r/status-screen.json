@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "status-screen",
+  "title": "Status Screen",
+  "description": "Tam sayfa durum mesajı ve yükleme ekranı (LoadingScreen).",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ui.nuven.im/r/design-system.json",
+    "https://ui.nuven.im/r/mark.json",
+    "https://ui.nuven.im/r/spinner.json",
+    "https://ui.nuven.im/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "src/shared/ui/react/status-screen.tsx",
+      "content": "import { cn } from '@/shared/lib/utils';\nimport { Spinner } from '@/shared/ui/primitives/spinner';\nimport { Container, Section } from '@/shared/ui/react/design-system';\nimport { Mark } from '@/shared/ui/react/mark';\n\n/** A whole-page message in the middle of the screen: a title, a line and actions. */\nexport function StatusScreen({\n  title,\n  description,\n  actions,\n  className,\n}: {\n  title: React.ReactNode;\n  description?: React.ReactNode;\n  actions?: React.ReactNode;\n  className?: string;\n}) {\n  return (\n    <main className={cn('flex min-h-svh flex-col justify-center', className)}>\n      <Section className=\"py-12\">\n        <Container className=\"flex flex-col items-center gap-4 text-center\">\n          <h1 className=\"text-xl font-bold tracking-tight\">{title}</h1>\n          {description && (\n            <p className=\"max-w-md text-sm text-muted-foreground\">\n              {description}\n            </p>\n          )}\n          {actions && (\n            <div className=\"flex flex-wrap justify-center gap-3\">{actions}</div>\n          )}\n        </Container>\n      </Section>\n    </main>\n  );\n}\n\n/**\n * The page while it gets ready (signing in from another Nuven panel, opening a company):\n * the logo and a spinner, so no half-ready page shows first.\n */\nexport function LoadingScreen({ label = 'Yükleniyor…' }: { label?: string }) {\n  return (\n    <main\n      className=\"flex min-h-svh flex-col items-center justify-center gap-6\"\n      aria-busy=\"true\"\n    >\n      <Mark className=\"size-12\" />\n      <span className=\"flex items-center gap-2 text-sm text-muted-foreground\">\n        <Spinner className=\"size-4\" />\n        {label}\n      </span>\n    </main>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "src/shared/ui/react/status-screen.tsx"
+    }
+  ],
+  "categories": [
+    "nuven"
+  ],
+  "type": "registry:component"
+}
