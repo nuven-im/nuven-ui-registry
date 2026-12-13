@@ -984,7 +984,8 @@
       ],
       "registryDependencies": [
         "https://ui.nuven.im/r/mark.json",
-        "https://ui.nuven.im/r/sidebar.json"
+        "https://ui.nuven.im/r/sidebar.json",
+        "https://ui.nuven.im/r/utils.json"
       ],
       "files": [
         {
