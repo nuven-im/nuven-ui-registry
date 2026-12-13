@@ -151,6 +151,7 @@ import { AnnouncementBar } from '@/shared/ui/react/announcement-bar';
 import { AuthScreen } from '@/shared/ui/react/auth-screen';
 import { ColorBadge } from '@/shared/ui/react/color-badge';
 import { ColorDot } from '@/shared/ui/react/color-dot';
+import { ColorPicker } from '@/shared/ui/react/color-picker';
 import { CountryFlag } from '@/shared/ui/react/country-flag';
 import { DatePicker } from '@/shared/ui/react/date-picker';
 import { DocsLink } from '@/shared/ui/react/docs-link';
@@ -720,6 +721,13 @@ export const DEMOS: Record<string, () => ReactNode> = {
       />
     </div>
   ),
+  'color-picker': () => {
+    const PickerDemo = () => {
+      const [c, setC] = useState('#0071e3');
+      return <ColorPicker value={c} onChange={setC} label="Renk seç" />;
+    };
+    return <PickerDemo />;
+  },
   'color-dot': () => (
     <div className="flex gap-3">
       <ColorDot color="#0071e3" />

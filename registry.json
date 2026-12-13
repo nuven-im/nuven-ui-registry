@@ -1130,6 +1130,30 @@
       ]
     },
     {
+      "name": "color-picker",
+      "type": "registry:component",
+      "title": "Color Picker",
+      "description": "Renk seçici: yuvarlak düğme ve renk paleti.",
+      "categories": [
+        "nuven"
+      ],
+      "dependencies": [
+        "lucide-react@^0.545.0"
+      ],
+      "registryDependencies": [
+        "https://ui.nuven.im/r/button.json",
+        "https://ui.nuven.im/r/popover.json",
+        "https://ui.nuven.im/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/shared/ui/react/color-picker.tsx",
+          "type": "registry:component",
+          "target": "src/shared/ui/react/color-picker.tsx"
+        }
+      ]
+    },
+    {
       "name": "country-flag",
       "type": "registry:component",
       "title": "Country Flag",
