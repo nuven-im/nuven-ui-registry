@@ -406,7 +406,9 @@ function SidebarGroupAction({
 
 /**
  * Controls at the right of a menu row (e.g. a "…" menu), shown on hover or focus, and kept
- * while one of them has a menu open.
+ * while one of them has a menu open. Place it in the row's `group/menu-row` wrapper (not the
+ * item, which also holds nested rows), so it centers on the row and a child's hover doesn't
+ * show the parent's controls.
  */
 function SidebarMenuAction({
   className,
@@ -417,7 +419,7 @@ function SidebarMenuAction({
       data-slot="sidebar-menu-action"
       data-sidebar="menu-action"
       className={cn(
-        'absolute top-1/2 right-1 flex -translate-y-1/2 items-center gap-0.5 opacity-0 transition-opacity group-hover/menu-item:opacity-100 focus-within:opacity-100 has-[[data-state=open]]:opacity-100 [&_button]:flex [&_button]:size-6 [&_button]:items-center [&_button]:justify-center [&_button]:rounded-md [&_button]:text-muted-foreground [&_button:hover]:bg-background [&_button:hover]:text-foreground [&_svg]:size-4',
+        'absolute top-1/2 right-1 flex -translate-y-1/2 items-center gap-0.5 opacity-0 transition-opacity group-hover/menu-row:opacity-100 focus-within:opacity-100 has-[[data-state=open]]:opacity-100 [&_button]:flex [&_button]:size-6 [&_button]:items-center [&_button]:justify-center [&_button]:rounded-md [&_button]:text-muted-foreground [&_button:hover]:bg-background [&_button:hover]:text-foreground [&_svg]:size-4',
         className,
       )}
       {...props}

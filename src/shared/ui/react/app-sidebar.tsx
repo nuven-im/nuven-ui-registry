@@ -156,29 +156,32 @@ function AppSidebarRow({
   const Item = nested ? SidebarMenuSubItem : SidebarMenuItem;
   return (
     <Item>
-      <AppSidebarButton
-        item={item}
-        dense={dense || nested}
-        onNavigate={onNavigate}
-        toggle={
-          item.children
-            ? {
-                open: !collapsed,
-                onToggle: () => setCollapsed((c) => !c),
-              }
-            : undefined
-        }
-      />
-      {item.badge !== undefined && item.badge !== null && (
-        <SidebarMenuBadge
-          className={
-            item.actions ? 'group-hover/menu-item:opacity-0' : undefined
+      {/* The row itself: badge and hover actions sit on it, not on the nested rows below. */}
+      <div className="group/menu-row relative">
+        <AppSidebarButton
+          item={item}
+          dense={dense || nested}
+          onNavigate={onNavigate}
+          toggle={
+            item.children
+              ? {
+                  open: !collapsed,
+                  onToggle: () => setCollapsed((c) => !c),
+                }
+              : undefined
           }
-        >
-          {item.badge}
-        </SidebarMenuBadge>
-      )}
-      {item.actions && <SidebarMenuAction>{item.actions}</SidebarMenuAction>}
+        />
+        {item.badge !== undefined && item.badge !== null && (
+          <SidebarMenuBadge
+            className={
+              item.actions ? 'group-hover/menu-row:opacity-0' : undefined
+            }
+          >
+            {item.badge}
+          </SidebarMenuBadge>
+        )}
+        {item.actions && <SidebarMenuAction>{item.actions}</SidebarMenuAction>}
+      </div>
       {kids.length > 0 && !collapsed && (
         <SidebarMenuSub>
           {kids.map((k) => (
