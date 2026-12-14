@@ -1,8 +1,8 @@
 import { ArrowRight, Blocks, Megaphone, Palette, Puzzle } from 'lucide-react';
 import Link from 'next/link';
 
-import { CodeBlock } from '@/components/copy-button';
-import { BASE, getItems } from '@/lib/registry';
+import { CodeBlock } from '@/features/catalog/components/copy-button';
+import { BASE, getItems } from '@/features/catalog/services/registry.service';
 import { Card } from '@/shared/ui/primitives/card';
 import { IconTile } from '@/shared/ui/react/icon-tile';
 import { PageHeader } from '@/shared/ui/react/page-header';

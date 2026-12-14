@@ -1,8 +1,8 @@
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 
-import { Shell } from '@/components/shell';
-import { BASE, getSections } from '@/lib/registry';
+import { Shell } from '@/features/catalog/components/shell';
+import { BASE, getSections } from '@/features/catalog/services/registry.service';
 import '@/styles/globals.css';
 
 export const metadata: Metadata = {

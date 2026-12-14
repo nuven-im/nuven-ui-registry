@@ -2,9 +2,9 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
-import { CodeBlock } from '@/components/copy-button';
-import { Demo } from '@/components/demo';
-import { getItem, getItems, getSource, installCommand } from '@/lib/registry';
+import { CodeBlock } from '@/features/catalog/components/copy-button';
+import { Demo } from '@/features/catalog/components/demo';
+import { getItem, getItems, getSource, installCommand } from '@/features/catalog/services/registry.service';
 import { Badge } from '@/shared/ui/primitives/badge';
 import { PageHeader } from '@/shared/ui/react/page-header';
 
