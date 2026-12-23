@@ -1,0 +1,18 @@
+# Never send secrets, build output or local installs to the Docker build context.
+.env*
+node_modules
+.next
+out
+build
+coverage
+storybook-static
+playwright-report
+test-results
+*.log
+.git
+.github
+.vscode
+.changeset
+.DS_Store
+Dockerfile
+.dockerignore
