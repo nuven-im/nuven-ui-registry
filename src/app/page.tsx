@@ -22,11 +22,27 @@ npx shadcn@latest add @nuven/button --overwrite`;
 
 export default function Home() {
   const items = getItems();
-  const count = (c: string) => items.filter((i) => i.categories.includes(c)).length;
+  const count = (c: string) =>
+    items.filter((i) => i.categories.includes(c)).length;
   const cards = [
-    { icon: Puzzle, title: 'Panel bileşenleri', n: count('nuven') + count('charts'), href: '/components/page-header' },
-    { icon: Megaphone, title: 'Pazarlama sayfaları', n: count('marketing'), href: '/components/product-tile' },
-    { icon: Blocks, title: 'Temel bileşenler', n: count('primitives'), href: '/components/button' },
+    {
+      icon: Puzzle,
+      title: 'Panel bileşenleri',
+      n: count('nuven') + count('charts'),
+      href: '/components/page-header',
+    },
+    {
+      icon: Megaphone,
+      title: 'Pazarlama sayfaları',
+      n: count('marketing'),
+      href: '/components/product-tile',
+    },
+    {
+      icon: Blocks,
+      title: 'Temel bileşenler',
+      n: count('primitives'),
+      href: '/components/button',
+    },
     { icon: Palette, title: 'Tema', n: 1, href: '/components/theme' },
   ];
   return (
@@ -47,7 +63,9 @@ export default function Home() {
               <IconTile className="group-hover:bg-primary-foreground group-hover:text-primary">
                 <c.icon className="size-5" aria-hidden />
               </IconTile>
-              <span className="mt-1 font-sans text-lg font-semibold">{c.title}</span>
+              <span className="mt-1 font-sans text-lg font-semibold">
+                {c.title}
+              </span>
               <span className="flex items-center gap-1 text-sm font-medium">
                 {c.n} öğe <ArrowRight className="size-4" aria-hidden />
               </span>
@@ -57,31 +75,54 @@ export default function Home() {
       </div>
 
       <section className="flex flex-col gap-4">
-        <h2 className="font-sans text-2xl font-semibold tracking-tight">1. Registry’yi tanıt</h2>
+        <h2 className="font-sans text-2xl font-semibold tracking-tight">
+          1. Registry’yi tanıt
+        </h2>
         <p className="text-muted-foreground">
-          Projenin <code className="rounded-md bg-card px-1.5 py-0.5 text-sm">components.json</code>{' '}
+          Projenin{' '}
+          <code className="rounded-md bg-card px-1.5 py-0.5 text-sm">
+            components.json
+          </code>{' '}
           dosyasına ekle:
         </p>
         <CodeBlock code={CONFIG} title="components.json" />
       </section>
 
       <section className="flex flex-col gap-4">
-        <h2 className="font-sans text-2xl font-semibold tracking-tight">2. Bileşen ekle veya güncelle</h2>
+        <h2 className="font-sans text-2xl font-semibold tracking-tight">
+          2. Bileşen ekle veya güncelle
+        </h2>
         <p className="text-muted-foreground">
           Dosyalar her projede aynı yere gider:{' '}
-          <code className="rounded-md bg-card px-1.5 py-0.5 text-sm">src/shared/ui/primitives</code> ve{' '}
-          <code className="rounded-md bg-card px-1.5 py-0.5 text-sm">src/shared/ui/react</code>. Bağımlı
-          bileşenler ve npm paketleri kendiliğinden gelir.
+          <code className="rounded-md bg-card px-1.5 py-0.5 text-sm">
+            src/shared/ui/primitives
+          </code>{' '}
+          ve{' '}
+          <code className="rounded-md bg-card px-1.5 py-0.5 text-sm">
+            src/shared/ui/react
+          </code>
+          . Bağımlı bileşenler ve npm paketleri kendiliğinden gelir.
         </p>
         <CodeBlock code={STEPS} title="terminal" />
       </section>
 
       <section className="flex flex-col gap-3">
-        <h2 className="font-sans text-2xl font-semibold tracking-tight">Kurallar</h2>
+        <h2 className="font-sans text-2xl font-semibold tracking-tight">
+          Kurallar
+        </h2>
         <ul className="list-disc space-y-1.5 ps-5 text-muted-foreground">
-          <li>Bileşenler yalnızca bu repoda değişir; projelerde elle düzenleme yapılmaz.</li>
-          <li>Native kontrol yok: tarih için DatePicker, sayı için NumberField, seçim için Select.</li>
-          <li>Sidebar her zaman beyaz; gri sayfada beyaz, beyaz kartta gri alanlar.</li>
+          <li>
+            Bileşenler yalnızca bu repoda değişir; projelerde elle düzenleme
+            yapılmaz.
+          </li>
+          <li>
+            Native kontrol yok: tarih için DatePicker, sayı için NumberField,
+            seçim için Select.
+          </li>
+          <li>
+            Sidebar her zaman beyaz; gri sayfada beyaz, beyaz kartta gri
+            alanlar.
+          </li>
           <li>Primary zemin üstünde yazı her zaman primary-foreground.</li>
         </ul>
       </section>
