@@ -1154,6 +1154,31 @@
       ]
     },
     {
+      "name": "command-palette",
+      "type": "registry:component",
+      "title": "Command Palette",
+      "description": "⌘K arama penceresi: sayfalar, kayıtlar (sunucudan) ve anlık satırlar; ok tuşları ve Enter ile. Üst çubuğa “Ara” düğmesini kendisi koyar.",
+      "categories": [
+        "panel"
+      ],
+      "dependencies": [
+        "lucide-react@^0.545.0"
+      ],
+      "registryDependencies": [
+        "https://ui.nuven.im/r/button.json",
+        "https://ui.nuven.im/r/dialog.json",
+        "https://ui.nuven.im/r/input.json",
+        "https://ui.nuven.im/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/shared/ui/react/command-palette.tsx",
+          "type": "registry:component",
+          "target": "src/shared/ui/react/command-palette.tsx"
+        }
+      ]
+    },
+    {
       "name": "country-flag",
       "type": "registry:component",
       "title": "Country Flag",
@@ -1202,6 +1227,30 @@
       ]
     },
     {
+      "name": "data-state",
+      "type": "registry:component",
+      "title": "Data State",
+      "description": "Yükleniyor ve hata durumları: tablo satırı iskeletleri, tam sayfa iskeleti ve hata kutusu.",
+      "categories": [
+        "panel"
+      ],
+      "dependencies": [
+        "lucide-react@^0.545.0"
+      ],
+      "registryDependencies": [
+        "https://ui.nuven.im/r/empty-state.json",
+        "https://ui.nuven.im/r/skeleton.json",
+        "https://ui.nuven.im/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/shared/ui/react/data-state.tsx",
+          "type": "registry:component",
+          "target": "src/shared/ui/react/data-state.tsx"
+        }
+      ]
+    },
+    {
       "name": "date-picker",
       "type": "registry:component",
       "title": "Date Picker",
@@ -1244,6 +1293,29 @@
           "path": "src/shared/ui/react/design-system.tsx",
           "type": "registry:component",
           "target": "src/shared/ui/react/design-system.tsx"
+        }
+      ]
+    },
+    {
+      "name": "detail-page",
+      "type": "registry:component",
+      "title": "Detail Page",
+      "description": "Detay sayfası kalıbı: geri bağlantısı, başlık ve durum, sağ üstte işlemler, ana rakamlar, sekmeler ve içerik.",
+      "categories": [
+        "panel"
+      ],
+      "dependencies": [
+        "lucide-react@^0.545.0"
+      ],
+      "registryDependencies": [
+        "https://ui.nuven.im/r/segmented-links.json",
+        "https://ui.nuven.im/r/stat-tile.json"
+      ],
+      "files": [
+        {
+          "path": "src/shared/ui/react/detail-page.tsx",
+          "type": "registry:component",
+          "target": "src/shared/ui/react/detail-page.tsx"
         }
       ]
     },
@@ -1455,6 +1527,30 @@
       ]
     },
     {
+      "name": "inbox-list",
+      "type": "registry:component",
+      "title": "Inbox List",
+      "description": "“Bekleyen işler” listesi: her iş türü sayısıyla, ilgili sayfaya gider; hiçbir şey yoksa sakin bir boş durum.",
+      "categories": [
+        "panel"
+      ],
+      "dependencies": [
+        "lucide-react@^0.545.0"
+      ],
+      "registryDependencies": [
+        "https://ui.nuven.im/r/empty-state.json",
+        "https://ui.nuven.im/r/icon-tile.json",
+        "https://ui.nuven.im/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/shared/ui/react/inbox-list.tsx",
+          "type": "registry:component",
+          "target": "src/shared/ui/react/inbox-list.tsx"
+        }
+      ]
+    },
+    {
       "name": "kanban",
       "type": "registry:component",
       "title": "Kanban",
@@ -1557,6 +1653,33 @@
           "path": "src/shared/ui/react/letter-mark.tsx",
           "type": "registry:component",
           "target": "src/shared/ui/react/letter-mark.tsx"
+        }
+      ]
+    },
+    {
+      "name": "list-page",
+      "type": "registry:component",
+      "title": "List Page",
+      "description": "Liste sayfası kalıbı: başlık, arama kutusu, filtre çipleri, tablo kartı, boş durum ve sayfalama. Şirketler, kullanıcılar, kodlar gibi her liste aynı görünür.",
+      "categories": [
+        "panel"
+      ],
+      "dependencies": [
+        "lucide-react@^0.545.0"
+      ],
+      "registryDependencies": [
+        "https://ui.nuven.im/r/button.json",
+        "https://ui.nuven.im/r/empty-state.json",
+        "https://ui.nuven.im/r/input.json",
+        "https://ui.nuven.im/r/page-header.json",
+        "https://ui.nuven.im/r/segmented-links.json",
+        "https://ui.nuven.im/r/table-card.json"
+      ],
+      "files": [
+        {
+          "path": "src/shared/ui/react/list-page.tsx",
+          "type": "registry:component",
+          "target": "src/shared/ui/react/list-page.tsx"
         }
       ]
     },
@@ -2046,6 +2169,26 @@
           "path": "src/shared/ui/react/stat-tile.tsx",
           "type": "registry:component",
           "target": "src/shared/ui/react/stat-tile.tsx"
+        }
+      ]
+    },
+    {
+      "name": "status-pill",
+      "type": "registry:component",
+      "title": "Status Pill",
+      "description": "Durum etiketi sözlüğü: bir durumun adı ve rengi bir kez tanımlanır, her tabloda aynı görünür.",
+      "categories": [
+        "panel"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://ui.nuven.im/r/pill.json"
+      ],
+      "files": [
+        {
+          "path": "src/shared/ui/react/status-pill.tsx",
+          "type": "registry:component",
+          "target": "src/shared/ui/react/status-pill.tsx"
         }
       ]
     },

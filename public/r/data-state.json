@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "data-state",
+  "title": "Data State",
+  "description": "Yükleniyor ve hata durumları: tablo satırı iskeletleri, tam sayfa iskeleti ve hata kutusu.",
+  "dependencies": [
+    "lucide-react@^0.545.0"
+  ],
+  "registryDependencies": [
+    "https://ui.nuven.im/r/empty-state.json",
+    "https://ui.nuven.im/r/skeleton.json",
+    "https://ui.nuven.im/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "src/shared/ui/react/data-state.tsx",
+      "content": "import { CircleAlert } from 'lucide-react';\n\nimport { cn } from '@/shared/lib/utils';\nimport { Skeleton } from '@/shared/ui/primitives/skeleton';\nimport { EmptyState } from '@/shared/ui/react/empty-state';\n\n/** Placeholder rows while a table or list loads (use in a route's loading.tsx). */\nexport function LoadingRows({\n  rows = 5,\n  className,\n}: {\n  rows?: number;\n  className?: string;\n}) {\n  return (\n    <div className={cn('flex flex-col gap-3 p-5 sm:p-6', className)} aria-busy>\n      <span className=\"sr-only\">Yükleniyor…</span>\n      {Array.from({ length: rows }, (_, i) => (\n        <div key={i} className=\"flex items-center gap-3\">\n          <Skeleton className=\"size-10 shrink-0 rounded-xl\" />\n          <div className=\"flex flex-1 flex-col gap-2\">\n            <Skeleton className=\"h-3.5 w-1/3\" />\n            <Skeleton className=\"h-3 w-1/5\" />\n          </div>\n          <Skeleton className=\"h-6 w-20 rounded-full\" />\n        </div>\n      ))}\n    </div>\n  );\n}\n\n/** A whole page while it loads: header lines, a row of tiles and a list. */\nexport function LoadingPage({ tiles = 4 }: { tiles?: number }) {\n  return (\n    <div className=\"flex flex-col gap-5\" aria-busy>\n      <span className=\"sr-only\">Yükleniyor…</span>\n      <div className=\"flex flex-col gap-3\">\n        <Skeleton className=\"h-9 w-64\" />\n        <Skeleton className=\"h-4 w-96 max-w-full\" />\n      </div>\n      {tiles > 0 && (\n        <div className=\"grid grid-cols-2 gap-5 lg:grid-cols-4\">\n          {Array.from({ length: tiles }, (_, i) => (\n            <Skeleton key={i} className=\"h-28 rounded-2xl\" />\n          ))}\n        </div>\n      )}\n      <div className=\"rounded-2xl bg-card\">\n        <LoadingRows />\n      </div>\n    </div>\n  );\n}\n\n/** Something failed to load: says so plainly, with an optional retry. */\nexport function ErrorState({\n  title = 'Yüklenemedi',\n  description = 'Bir sorun oldu. Biraz sonra yeniden dene.',\n  action,\n  className,\n}: {\n  title?: string;\n  description?: string;\n  action?: React.ReactNode;\n  className?: string;\n}) {\n  return (\n    <EmptyState\n      icon={<CircleAlert />}\n      title={title}\n      description={description}\n      action={action}\n      className={className}\n    />\n  );\n}\n",
+      "type": "registry:component",
+      "target": "src/shared/ui/react/data-state.tsx"
+    }
+  ],
+  "categories": [
+    "panel"
+  ],
+  "type": "registry:component"
+}

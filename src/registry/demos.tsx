@@ -152,13 +152,17 @@ import { AuthScreen } from '@/shared/ui/react/auth-screen';
 import { ColorBadge } from '@/shared/ui/react/color-badge';
 import { ColorDot } from '@/shared/ui/react/color-dot';
 import { ColorPicker } from '@/shared/ui/react/color-picker';
+import { CommandPalette } from '@/shared/ui/react/command-palette';
 import { CountryFlag } from '@/shared/ui/react/country-flag';
+import { ErrorState, LoadingRows } from '@/shared/ui/react/data-state';
 import { DatePicker } from '@/shared/ui/react/date-picker';
+import { DetailPage } from '@/shared/ui/react/detail-page';
 import { DocsLink } from '@/shared/ui/react/docs-link';
 import { Field } from '@/shared/ui/react/field';
 import { FormNotice } from '@/shared/ui/react/form-notice';
 import { Heading } from '@/shared/ui/react/heading';
 import { IconTile } from '@/shared/ui/react/icon-tile';
+import { InboxList } from '@/shared/ui/react/inbox-list';
 import {
   KanbanBoard,
   KanbanColumn,
@@ -168,6 +172,7 @@ import { Kicker } from '@/shared/ui/react/kicker';
 import { LanguageMenu } from '@/shared/ui/react/language-menu';
 import { Lead } from '@/shared/ui/react/lead';
 import { LetterMark } from '@/shared/ui/react/letter-mark';
+import { ListPage } from '@/shared/ui/react/list-page';
 import { Mark } from '@/shared/ui/react/mark';
 import { CalendarChip, MonthCalendar } from '@/shared/ui/react/month-calendar';
 import { NumberField } from '@/shared/ui/react/number-field';
@@ -177,6 +182,7 @@ import { ProgressBar } from '@/shared/ui/react/progress-bar';
 import { RichTextEditor } from '@/shared/ui/react/rich-text-editor';
 import { SectionHeader } from '@/shared/ui/react/section-header';
 import { StatTile } from '@/shared/ui/react/stat-tile';
+import { defineStatuses, StatusPill } from '@/shared/ui/react/status-pill';
 import { LoadingScreen, StatusScreen } from '@/shared/ui/react/status-screen';
 
 import { BreakdownBars } from '@/shared/ui/react/breakdown-bars';
@@ -266,7 +272,109 @@ const DemoTable = () => (
 );
 
 /** Live examples, keyed by registry item name. Items without one show only their code. */
+const TICKET = defineStatuses({
+  open: { label: 'Yanıt bekliyor', tone: 'orange' },
+  answered: { label: 'Yanıtlandı', tone: 'green' },
+  closed: { label: 'Kapandı', tone: 'neutral' },
+});
+
 export const DEMOS: Record<string, () => ReactNode> = {
+  'status-pill': () => (
+    <div className="flex flex-wrap gap-2">
+      <StatusPill map={TICKET} status="open" />
+      <StatusPill map={TICKET} status="answered" />
+      <StatusPill map={TICKET} status="closed" />
+    </div>
+  ),
+  'inbox-list': () => (
+    <InboxList
+      className="w-full max-w-lg"
+      items={[
+        {
+          href: '#',
+          label: 'Onay bekleyen başvuru',
+          count: 3,
+          hint: 'Business',
+          icon: Inbox,
+        },
+        {
+          href: '#',
+          label: 'Güvenlik bildirimi',
+          count: 1,
+          icon: Bell,
+          urgent: true,
+        },
+        { href: '#', label: 'Okunmamış e-posta', count: 0, icon: Inbox },
+      ]}
+    />
+  ),
+  'data-state': () => (
+    <div className="grid w-full max-w-lg gap-4">
+      <div className="rounded-2xl bg-card">
+        <LoadingRows rows={3} />
+      </div>
+      <ErrorState />
+    </div>
+  ),
+  'list-page': () => (
+    <div className="w-full max-w-2xl">
+      <ListPage
+        title="Şirketler"
+        description="Ada ya da e-postaya göre ara."
+        search={{ placeholder: 'Şirket adı ya da e-posta' }}
+        filters={{
+          label: 'Durum',
+          items: [
+            { href: '#', label: 'Tümü', active: true },
+            { href: '#', label: 'Aktif', active: false },
+          ],
+        }}
+        meta="3 şirket"
+        pagination={{ page: 1, pages: 4, href: () => '#' }}
+      >
+        <DemoTable />
+      </ListPage>
+    </div>
+  ),
+  'detail-page': () => (
+    <div className="w-full max-w-2xl">
+      <DetailPage
+        back={{ href: '#', label: 'Şirketler' }}
+        title="Meşhur Kahve"
+        status={<StatusPill map={TICKET} status="answered" />}
+        description="Kayıt: 12 Aralık 2026"
+        actions={<Button variant="outline">Düzenle</Button>}
+        stats={[
+          { label: 'Üye', value: '8', emphasis: true },
+          { label: 'Açık sohbet', value: '3' },
+        ]}
+        tabs={[
+          { href: '#', label: 'Özet', active: true },
+          { href: '#', label: 'Ödemeler', active: false },
+        ]}
+      />
+    </div>
+  ),
+  'command-palette': () => (
+    <CommandPalette
+      pages={[
+        {
+          key: 'a',
+          group: 'Sayfalar',
+          label: 'Şirketler',
+          href: '#',
+          icon: Inbox,
+        },
+        {
+          key: 'b',
+          group: 'Sayfalar',
+          label: 'Başvurular',
+          href: '#',
+          icon: Bell,
+        },
+      ]}
+    />
+  ),
   button: () => (
     <div className="flex flex-wrap items-center gap-3">
       <Button>Kaydet</Button>

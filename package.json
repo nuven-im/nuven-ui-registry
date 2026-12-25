@@ -11,7 +11,7 @@
     "lint:fix": "eslint ./src --fix",
     "format": "prettier --write .",
     "test": "jest",
-    "registry": "node scripts/build-registry.mjs && shadcn build"
+    "registry": "node scripts/build-registry.mjs && shadcn build && cp scripts/check.mjs public/check.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",

@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "inbox-list",
+  "title": "Inbox List",
+  "description": "“Bekleyen işler” listesi: her iş türü sayısıyla, ilgili sayfaya gider; hiçbir şey yoksa sakin bir boş durum.",
+  "dependencies": [
+    "lucide-react@^0.545.0"
+  ],
+  "registryDependencies": [
+    "https://ui.nuven.im/r/empty-state.json",
+    "https://ui.nuven.im/r/icon-tile.json",
+    "https://ui.nuven.im/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "src/shared/ui/react/inbox-list.tsx",
+      "content": "import { ChevronRight, CircleCheck, type LucideIcon } from 'lucide-react';\nimport Link from 'next/link';\n\nimport { cn } from '@/shared/lib/utils';\nimport { EmptyState } from '@/shared/ui/react/empty-state';\nimport { IconTile } from '@/shared/ui/react/icon-tile';\n\nexport type InboxItem = {\n  href: string;\n  label: string;\n  count: number;\n  hint?: string;\n  icon: LucideIcon;\n  /** Red for what can't wait (security); the rest are blue. */\n  urgent?: boolean;\n};\n\n/**\n * \"What needs me today\": one row per kind of waiting work, with its count, linking to where\n * it is handled. Rows with nothing waiting are hidden; with nothing at all, a calm empty state.\n */\nexport function InboxList({\n  items,\n  emptyTitle = 'Bekleyen iş yok',\n  emptyDescription = 'Her şey yolunda; yeni bir şey gelince burada görünür.',\n  className,\n}: {\n  items: InboxItem[];\n  emptyTitle?: string;\n  emptyDescription?: string;\n  className?: string;\n}) {\n  const waiting = items.filter((i) => i.count > 0);\n  if (waiting.length === 0)\n    return (\n      <div className={cn('rounded-2xl bg-card p-5 sm:p-6', className)}>\n        <EmptyState\n          icon={<CircleCheck />}\n          title={emptyTitle}\n          description={emptyDescription}\n        />\n      </div>\n    );\n  return (\n    <ul\n      className={cn(\n        'flex flex-col overflow-hidden rounded-2xl bg-card',\n        className,\n      )}\n    >\n      {waiting.map((item) => (\n        <li key={item.href} className=\"border-b border-border last:border-0\">\n          <Link\n            href={item.href}\n            className=\"flex items-center gap-4 px-5 py-4 transition-colors hover:bg-muted sm:px-6\"\n          >\n            <IconTile\n              className={cn(\n                'size-10 shrink-0 [&_svg]:size-5',\n                item.urgent && 'bg-destructive text-destructive-foreground',\n              )}\n            >\n              <item.icon aria-hidden />\n            </IconTile>\n            <span className=\"flex min-w-0 flex-1 flex-col\">\n              <span className=\"truncate font-medium\">{item.label}</span>\n              {item.hint && (\n                <span className=\"truncate text-sm text-muted-foreground\">\n                  {item.hint}\n                </span>\n              )}\n            </span>\n            <span className=\"text-2xl font-semibold tabular-nums\">\n              {item.count}\n            </span>\n            <ChevronRight\n              className=\"size-5 shrink-0 text-muted-foreground\"\n              aria-hidden\n            />\n          </Link>\n        </li>\n      ))}\n    </ul>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "src/shared/ui/react/inbox-list.tsx"
+    }
+  ],
+  "categories": [
+    "panel"
+  ],
+  "type": "registry:component"
+}

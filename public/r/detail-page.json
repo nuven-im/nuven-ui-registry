@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "detail-page",
+  "title": "Detail Page",
+  "description": "Detay sayfası kalıbı: geri bağlantısı, başlık ve durum, sağ üstte işlemler, ana rakamlar, sekmeler ve içerik.",
+  "dependencies": [
+    "lucide-react@^0.545.0"
+  ],
+  "registryDependencies": [
+    "https://ui.nuven.im/r/segmented-links.json",
+    "https://ui.nuven.im/r/stat-tile.json"
+  ],
+  "files": [
+    {
+      "path": "src/shared/ui/react/detail-page.tsx",
+      "content": "import { ArrowLeft } from 'lucide-react';\nimport Link from 'next/link';\nimport type { ReactNode } from 'react';\n\nimport { SegmentedLinks } from '@/shared/ui/react/segmented-links';\nimport { StatTile } from '@/shared/ui/react/stat-tile';\n\n/**\n * One record's page, the same everywhere: a way back, the title with its status, the actions\n * at the right, a row of key numbers, tabs (links, so the tab is in the URL) and the content.\n */\nexport function DetailPage({\n  back,\n  title,\n  status,\n  description,\n  actions,\n  stats,\n  tabs,\n  children,\n}: {\n  back?: { href: string; label: string };\n  title: string;\n  /** Next to the title, e.g. a StatusPill. */\n  status?: ReactNode;\n  description?: ReactNode;\n  /** Buttons at the top right. */\n  actions?: ReactNode;\n  stats?: { label: string; value: string; hint?: string; emphasis?: boolean }[];\n  tabs?: { href: string; label: string; active: boolean; count?: number }[];\n  children?: ReactNode;\n}) {\n  return (\n    <div className=\"flex flex-col gap-5\">\n      {back && (\n        <Link\n          href={back.href}\n          className=\"flex items-center gap-1.5 self-start text-sm text-primary hover:underline\"\n        >\n          <ArrowLeft className=\"size-4\" aria-hidden /> {back.label}\n        </Link>\n      )}\n      <header className=\"flex flex-wrap items-start justify-between gap-4\">\n        <div className=\"flex min-w-0 flex-col gap-2\">\n          <div className=\"flex flex-wrap items-center gap-3\">\n            <h1 className=\"font-sans text-3xl font-semibold tracking-tight sm:text-4xl\">\n              {title}\n            </h1>\n            {status}\n          </div>\n          {description && (\n            <p className=\"text-muted-foreground\">{description}</p>\n          )}\n        </div>\n        {actions && (\n          <div className=\"flex flex-wrap items-center gap-2\">{actions}</div>\n        )}\n      </header>\n      {stats && stats.length > 0 && (\n        <div className=\"grid grid-cols-2 gap-5 lg:grid-cols-4\">\n          {stats.map((s) => (\n            <StatTile key={s.label} {...s} />\n          ))}\n        </div>\n      )}\n      {tabs && tabs.length > 0 && (\n        <SegmentedLinks label=\"Bölümler\" items={tabs} className=\"self-start\" />\n      )}\n      {children}\n    </div>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "src/shared/ui/react/detail-page.tsx"
+    }
+  ],
+  "categories": [
+    "panel"
+  ],
+  "type": "registry:component"
+}

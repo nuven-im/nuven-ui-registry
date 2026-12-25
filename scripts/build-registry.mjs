@@ -5,7 +5,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
-const BASE = (process.env.NEXT_PUBLIC_URL || 'https://ui.nuven.im').replace(/\/$/, '');
+const BASE = (process.env.NEXT_PUBLIC_URL || 'https://ui.nuven.im').replace(
+  /\/$/,
+  '',
+);
 const rel = (p) => path.relative(ROOT, p).split(path.sep).join('/');
 const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
 const META = JSON.parse(read('src/registry/meta.json'));
@@ -13,12 +16,26 @@ const META = JSON.parse(read('src/registry/meta.json'));
 /** Short descriptions shown on the site; the first comment in a file is used otherwise. */
 const describe = (src) => {
   const m = src.match(/\/\*\*\s*([\s\S]*?)\*\//);
-  return m ? m[1].replace(/^\s*\*\s?/gm, '').replace(/\s+/g, ' ').trim() : '';
+  return m
+    ? m[1]
+        .replace(/^\s*\*\s?/gm, '')
+        .replace(/\s+/g, ' ')
+        .trim()
+    : '';
 };
 
 const groups = [
-  { dir: 'src/shared/ui/primitives', type: 'registry:ui', category: 'primitives' },
-  { dir: 'src/shared/ui/react', type: 'registry:component', category: 'nuven', target: true },
+  {
+    dir: 'src/shared/ui/primitives',
+    type: 'registry:ui',
+    category: 'primitives',
+  },
+  {
+    dir: 'src/shared/ui/react',
+    type: 'registry:component',
+    category: 'nuven',
+    target: true,
+  },
   { dir: 'src/shared/hooks', type: 'registry:hook', category: 'hooks' },
   { dir: 'src/shared/lib', type: 'registry:lib', category: 'lib' },
 ];
@@ -37,17 +54,55 @@ for (const g of groups) {
 }
 
 const PKG_ROOT = (spec) =>
-  spec.startsWith('@') ? spec.split('/').slice(0, 2).join('/') : spec.split('/')[0];
+  spec.startsWith('@')
+    ? spec.split('/').slice(0, 2).join('/')
+    : spec.split('/')[0];
 const pkg = JSON.parse(read('package.json'));
 const versions = { ...pkg.dependencies };
 const BUILTIN = new Set(['react', 'react-dom', 'next']);
 
 const GROUPS = {
-  marketing: ['dither-veil', 'glass-header', 'live-chat', 'marquee', 'mini-card', 'nav-link', 'page-hero', 'phones-hero', 'product-tile', 'redacted-text', 'tile-glyph', 'accent', 'kicker', 'lead', 'heading', 'section-header', 'cell-grid', 'language-menu', 'wordmark'],
-  charts: ['area-chart', 'breakdown-bars', 'daily-bars', 'metric-tabs-card', 'top-list-card', 'stat-tile'],
+  marketing: [
+    'dither-veil',
+    'glass-header',
+    'live-chat',
+    'marquee',
+    'mini-card',
+    'nav-link',
+    'page-hero',
+    'phones-hero',
+    'product-tile',
+    'redacted-text',
+    'tile-glyph',
+    'accent',
+    'kicker',
+    'lead',
+    'heading',
+    'section-header',
+    'cell-grid',
+    'language-menu',
+    'wordmark',
+  ],
+  panel: [
+    'command-palette',
+    'list-page',
+    'detail-page',
+    'inbox-list',
+    'status-pill',
+    'data-state',
+  ],
+  charts: [
+    'area-chart',
+    'breakdown-bars',
+    'daily-bars',
+    'metric-tabs-card',
+    'top-list-card',
+    'stat-tile',
+  ],
 };
 const groupOf = (name, fallback) =>
-  Object.entries(GROUPS).find(([, list]) => list.includes(name))?.[0] ?? fallback;
+  Object.entries(GROUPS).find(([, list]) => list.includes(name))?.[0] ??
+  fallback;
 
 const out = items.map((it) => {
   const src = read(it.file);
@@ -59,12 +114,15 @@ const out = items.map((it) => {
       const name = byFile.get(target);
       if (name && name !== it.name) reg.add(name);
     } else if (spec.startsWith('.')) {
-      const target = rel(path.resolve(path.dirname(path.join(ROOT, it.file)), spec));
+      const target = rel(
+        path.resolve(path.dirname(path.join(ROOT, it.file)), spec),
+      );
       const name = byFile.get(target);
       if (name && name !== it.name) reg.add(name);
     } else {
       const root = PKG_ROOT(spec);
-      if (!BUILTIN.has(root)) deps.add(versions[root] ? `${root}@${versions[root]}` : root);
+      if (!BUILTIN.has(root))
+        deps.add(versions[root] ? `${root}@${versions[root]}` : root);
     }
   }
   const f = { path: it.file, type: it.type };
@@ -72,7 +130,10 @@ const out = items.map((it) => {
   return {
     name: it.name,
     type: it.type,
-    title: it.name.replace(/(^|-)(\w)/g, (_, s, c) => (s ? ' ' : '') + c.toUpperCase()),
+    title: it.name.replace(
+      /(^|-)(\w)/g,
+      (_, s, c) => (s ? ' ' : '') + c.toUpperCase(),
+    ),
     description: META[it.name] ?? describe(src),
     categories: [groupOf(it.name, it.category)],
     dependencies: [...deps].sort(),
@@ -81,25 +142,33 @@ const out = items.map((it) => {
   };
 });
 
-out.unshift(
-  {
-    name: 'theme',
-    type: 'registry:file',
-    title: 'Theme',
-    description: META.theme,
-    categories: ['theme'],
-    dependencies: ['tailwindcss-animate', 'tailwindcss-radix'],
-    registryDependencies: [],
-    files: [
-      { path: 'src/styles/themes.css', type: 'registry:file', target: 'src/styles/themes.css' },
-      { path: 'tailwind.config.ts', type: 'registry:file', target: '~/tailwind.config.ts' },
-    ],
-  },
-);
+out.unshift({
+  name: 'theme',
+  type: 'registry:file',
+  title: 'Theme',
+  description: META.theme,
+  categories: ['theme'],
+  dependencies: ['tailwindcss-animate', 'tailwindcss-radix'],
+  registryDependencies: [],
+  files: [
+    {
+      path: 'src/styles/themes.css',
+      type: 'registry:file',
+      target: 'src/styles/themes.css',
+    },
+    {
+      path: 'tailwind.config.ts',
+      type: 'registry:file',
+      target: '~/tailwind.config.ts',
+    },
+  ],
+});
 // Primitives don't depend on utils by name when they never import it.
 for (const o of out) {
   if (!read(o.files[0].path).includes('@/shared/lib/utils'))
-    o.registryDependencies = o.registryDependencies.filter((u) => !u.endsWith('/utils.json'));
+    o.registryDependencies = o.registryDependencies.filter(
+      (u) => !u.endsWith('/utils.json'),
+    );
 }
 
 fs.writeFileSync(

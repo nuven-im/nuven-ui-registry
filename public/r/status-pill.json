@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "status-pill",
+  "title": "Status Pill",
+  "description": "Durum etiketi sözlüğü: bir durumun adı ve rengi bir kez tanımlanır, her tabloda aynı görünür.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ui.nuven.im/r/pill.json"
+  ],
+  "files": [
+    {
+      "path": "src/shared/ui/react/status-pill.tsx",
+      "content": "import { Pill } from '@/shared/ui/react/pill';\n\ntype Tone = 'neutral' | 'blue' | 'green' | 'orange' | 'red';\n\n/** One status: its label and color. */\nexport type StatusDef = { label: string; tone: Tone };\n\n/**\n * A status vocabulary, written once and used by every table, card and detail page that\n * shows it, so \"Açık\" is always orange and always spelled the same:\n *\n *   const TICKET = defineStatuses({ open: { label: 'Yanıt bekliyor', tone: 'orange' }, … });\n *   <StatusPill map={TICKET} status={t.status} />\n */\nexport const defineStatuses = <K extends string>(map: Record<K, StatusDef>) =>\n  map;\n\n/** The status's Pill; an unknown status shows as a grey pill with its raw key. */\nexport function StatusPill<K extends string>({\n  map,\n  status,\n  className,\n}: {\n  map: Record<K, StatusDef>;\n  status: K | (string & {});\n  className?: string;\n}) {\n  const def = (map as Record<string, StatusDef | undefined>)[status];\n  return (\n    <Pill tone={def?.tone ?? 'neutral'} className={className}>\n      {def?.label ?? status}\n    </Pill>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "src/shared/ui/react/status-pill.tsx"
+    }
+  ],
+  "categories": [
+    "panel"
+  ],
+  "type": "registry:component"
+}
