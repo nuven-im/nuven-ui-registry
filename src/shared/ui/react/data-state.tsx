@@ -1,6 +1,7 @@
 import { CircleAlert } from 'lucide-react';
 
 import { cn } from '@/shared/lib/utils';
+import { Card } from '@/shared/ui/primitives/card';
 import { Skeleton } from '@/shared/ui/primitives/skeleton';
 import { EmptyState } from '@/shared/ui/react/empty-state';
 
@@ -45,9 +46,9 @@ export function LoadingPage({ tiles = 4 }: { tiles?: number }) {
           ))}
         </div>
       )}
-      <div className="rounded-2xl bg-card">
+      <Card className="gap-0 rounded-2xl py-0">
         <LoadingRows />
-      </div>
+      </Card>
     </div>
   );
 }

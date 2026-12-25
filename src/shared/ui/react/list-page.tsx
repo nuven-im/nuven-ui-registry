@@ -125,7 +125,7 @@ export function ListPage({
               href={pagination.href(Math.max(1, pagination.page - 1))}
               className={
                 pagination.page <= 1
-                  ? 'pointer-events-none opacity-60'
+                  ? 'pointer-events-none border-border text-muted-foreground'
                   : undefined
               }
             >
@@ -147,7 +147,7 @@ export function ListPage({
               )}
               className={
                 pagination.page >= pagination.pages
-                  ? 'pointer-events-none opacity-60'
+                  ? 'pointer-events-none border-border text-muted-foreground'
                   : undefined
               }
             >

@@ -1238,6 +1238,7 @@
         "lucide-react@^0.545.0"
       ],
       "registryDependencies": [
+        "https://ui.nuven.im/r/card.json",
         "https://ui.nuven.im/r/empty-state.json",
         "https://ui.nuven.im/r/skeleton.json",
         "https://ui.nuven.im/r/utils.json"
@@ -1538,6 +1539,7 @@
         "lucide-react@^0.545.0"
       ],
       "registryDependencies": [
+        "https://ui.nuven.im/r/card.json",
         "https://ui.nuven.im/r/empty-state.json",
         "https://ui.nuven.im/r/icon-tile.json",
         "https://ui.nuven.im/r/utils.json"
