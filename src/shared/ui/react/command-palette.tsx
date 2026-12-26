@@ -136,11 +136,13 @@ export function CommandPalette({
         variant="soft"
         shape="rounded"
         onClick={() => setOpen(true)}
-        className="h-10 gap-2 text-muted-foreground max-sm:w-10 max-sm:px-0"
+        className="h-11 justify-start gap-2.5 rounded-full bg-card px-4 text-muted-foreground shadow-sm ring-1 ring-border hover:bg-card hover:text-foreground max-sm:w-11 max-sm:px-0 sm:w-64 xl:w-80"
       >
-        <Search className="size-4" aria-hidden />
-        <span className="max-sm:sr-only">Ara</span>
-        <kbd className="rounded-md bg-card px-1.5 py-0.5 font-sans text-xs text-muted-foreground max-sm:hidden">
+        <Search className="size-4 shrink-0" aria-hidden />
+        <span className="flex-1 text-start max-sm:sr-only">
+          {placeholder}
+        </span>
+        <kbd className="rounded-md bg-muted px-1.5 py-0.5 font-sans text-xs text-muted-foreground max-sm:hidden">
           ⌘K
         </kbd>
       </Button>
