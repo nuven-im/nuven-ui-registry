@@ -34,7 +34,7 @@ export function StepLine({
   const px = ((peak + 0.5) / n) * 100;
   return (
     <div className={cn('flex flex-col gap-3', className)}>
-      <div className="relative h-64 pt-10">
+      <div className="relative min-h-64 flex-1 pt-10">
         {peak >= 0 && points.length > 0 && (
           <span
             className="absolute top-0 -translate-x-1/2 rounded-full bg-card px-3 py-1 text-sm font-semibold tabular-nums shadow-sm ring-1 ring-border"
