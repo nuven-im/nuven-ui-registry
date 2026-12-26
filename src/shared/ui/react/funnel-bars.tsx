@@ -37,8 +37,11 @@ export function FunnelBars({
   const top = (v: number) => 100 - (v / max) * 100;
   const cur = steps[active];
   const prev = steps[active - 1];
-  const conv = prev && prev.value > 0 ? (cur.value / prev.value) * 100 : null;
-  const first = steps[0]?.value ?? 0;
+  // A step can outgrow the one before (people skip it); a rate over 100% is left out.
+  const rate = (a: number, b?: number) =>
+    b && b > 0 && a <= b ? (a / b) * 100 : null;
+  const conv = rate(cur?.value ?? 0, prev?.value);
+  const fromStart = active > 0 ? rate(cur?.value ?? 0, steps[0]?.value) : null;
 
   return (
     <div
@@ -67,6 +70,11 @@ export function FunnelBars({
           </div>
         ))}
       </div>
+      <style>
+        {
+          '@keyframes nv-funnel-rise{from{transform:scaleY(0)}to{transform:scaleY(1)}}@keyframes nv-funnel-pop{from{transform:translateY(6px) scale(.92)}to{transform:none}}'
+        }
+      </style>
       <div className="relative h-56">
         <div className="absolute inset-0 flex">
           {steps.map((s, i) => {
@@ -78,9 +86,10 @@ export function FunnelBars({
                 onMouseEnter={() => setActive(i)}
               >
                 <div
-                  className="absolute start-0 bottom-0 w-[85%] rounded-t-md"
+                  className="absolute start-0 bottom-0 w-[85%] origin-bottom rounded-t-md transition-[filter] duration-200"
                   style={{
                     top: `${top(s.value)}%`,
+                    animation: `nv-funnel-rise 700ms cubic-bezier(.2,.8,.2,1) ${i * 90}ms both`,
                     background:
                       i === active
                         ? `linear-gradient(180deg, ${t.solid}, ${t.deep})`
@@ -107,9 +116,10 @@ export function FunnelBars({
         </div>
         {cur && hover !== null && (
           <div
-            className="pointer-events-none absolute top-2 z-10 rounded-full bg-card px-4 py-2 text-sm whitespace-nowrap shadow-md ring-1 ring-border"
+            className="pointer-events-none absolute top-2 z-10 rounded-full bg-card px-4 py-2 text-sm whitespace-nowrap shadow-md ring-1 ring-border transition-[left] duration-300 ease-out"
             style={{
               left: `${Math.min(70, ((active + 0.4) / steps.length) * 100)}%`,
+              animation: 'nv-funnel-pop 220ms cubic-bezier(.2,.9,.3,1.2)',
             }}
           >
             <b className="tabular-nums">{cur.value.toLocaleString('tr-TR')}</b>
@@ -119,12 +129,10 @@ export function FunnelBars({
                 <b className="tabular-nums">%{conv.toFixed(0)}</b>
               </>
             )}
-            {first > 0 && active > 0 && (
+            {fromStart !== null && (
               <>
                 <span className="text-muted-foreground"> · Baştan: </span>
-                <b className="tabular-nums">
-                  %{((cur.value / first) * 100).toFixed(1)}
-                </b>
+                <b className="tabular-nums">%{fromStart.toFixed(1)}</b>
               </>
             )}
           </div>

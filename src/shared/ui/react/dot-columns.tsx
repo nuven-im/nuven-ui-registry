@@ -30,8 +30,13 @@ export function DotColumns({
           {peak >= 0 ? items[peak].label : '—'}
         </b>
       </span>
+      <style>
+        {
+          '@keyframes nv-dot-pop{from{transform:scale(0)}to{transform:scale(1)}}'
+        }
+      </style>
       <div
-        className="flex items-end gap-2"
+        className="flex items-end gap-3"
         role="img"
         aria-label={items.map((i) => `${i.label} ${i.value}`).join(', ')}
       >
@@ -42,14 +47,20 @@ export function DotColumns({
           return (
             <div
               key={item.label}
-              className="grid grid-cols-2 gap-1"
+              className="grid shrink-0 grid-cols-2 gap-1"
               title={`${item.label}: ${item.value}`}
             >
               {Array.from({ length: h * 2 }, (_, k) => (
                 <span
                   key={k}
-                  className="size-3 rounded-full"
-                  style={{ background: color }}
+                  className="size-2.5 rounded-full transition-transform duration-200 hover:scale-125 sm:size-3"
+                  style={{
+                    background: color,
+                    // Rows pop in from the bottom up, column by column.
+                    animation: `nv-dot-pop 360ms cubic-bezier(.2,.9,.3,1.3) ${
+                      i * 60 + (h - 1 - Math.floor(k / 2)) * 70
+                    }ms both`,
+                  }}
                 />
               ))}
             </div>
