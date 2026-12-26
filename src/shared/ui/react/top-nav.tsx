@@ -1,6 +1,6 @@
 'use client';
 
-import { ChevronDown, Menu } from 'lucide-react';
+import { type LucideIcon, Menu } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState } from 'react';
@@ -8,11 +8,13 @@ import { useState } from 'react';
 import { cn } from '@/shared/lib/utils';
 import { Button } from '@/shared/ui/primitives/button';
 import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from '@/shared/ui/primitives/dropdown-menu';
+  NavigationMenu,
+  NavigationMenuContent,
+  NavigationMenuItem,
+  NavigationMenuLink,
+  NavigationMenuList,
+  NavigationMenuTrigger,
+} from '@/shared/ui/primitives/navigation-menu';
 import {
   Sheet,
   SheetContent,
@@ -21,7 +23,14 @@ import {
   SheetTrigger,
 } from '@/shared/ui/primitives/sheet';
 
-export type TopNavLink = { href: string; label: string; badge?: number };
+export type TopNavLink = {
+  href: string;
+  label: string;
+  badge?: number;
+  /** Shown in a group's menu: an icon tile and a line under the label. */
+  icon?: LucideIcon;
+  description?: string;
+};
 /** A link, or a labelled group that opens as a menu. */
 export type TopNavItem = TopNavLink | { label: string; items: TopNavLink[] };
 
@@ -81,71 +90,87 @@ export function TopNav({
   return (
     <header className={cn('flex h-20 items-center gap-4', className)}>
       <div className="flex min-w-0 shrink-0 items-center">{brand}</div>
-      <nav
+      <NavigationMenu
         aria-label="Ana menü"
         className="hidden flex-1 justify-center lg:flex"
       >
-        <ul className="flex items-center gap-1">
+        <NavigationMenuList>
           {items.map((item) =>
             isGroup(item) ? (
-              <li key={item.label}>
-                <DropdownMenu>
-                  <DropdownMenuTrigger asChild>
-                    <Button
-                      variant="ghost"
-                      className={pill(
-                        item.items.some((l) => l.href === current),
-                      )}
-                    >
-                      {item.label}
-                      <Badge
-                        n={item.items.reduce((n, l) => n + (l.badge ?? 0), 0)}
-                      />
-                      <ChevronDown className="size-4" aria-hidden />
-                    </Button>
-                  </DropdownMenuTrigger>
-                  <DropdownMenuContent
-                    align="center"
-                    className="min-w-52 rounded-2xl p-1.5"
+              <NavigationMenuItem key={item.label}>
+                <NavigationMenuTrigger
+                  className={cn(
+                    pill(item.items.some((l) => l.href === current)),
+                    'w-auto gap-1.5 data-[state=open]:bg-card data-[state=open]:text-foreground data-[state=open]:hover:text-foreground',
+                  )}
+                >
+                  {item.label}
+                  <Badge
+                    n={item.items.reduce((n, l) => n + (l.badge ?? 0), 0)}
+                  />
+                </NavigationMenuTrigger>
+                <NavigationMenuContent>
+                  <ul
+                    className={cn(
+                      'grid gap-1 p-2',
+                      item.items.length > 3
+                        ? 'w-[36rem] grid-cols-2'
+                        : 'w-[22rem]',
+                    )}
                   >
                     {item.items.map((l) => (
-                      <DropdownMenuItem
-                        key={l.href}
-                        asChild
-                        className="rounded-xl"
-                      >
-                        <Link
-                          href={l.href}
-                          className={cn(l.href === current && 'font-semibold')}
-                        >
-                          {l.label}
-                          <Badge n={l.badge} />
-                        </Link>
-                      </DropdownMenuItem>
+                      <li key={l.href}>
+                        <NavigationMenuLink asChild active={l.href === current}>
+                          <Link
+                            href={l.href}
+                            className={cn(
+                              'flex items-start gap-3 rounded-xl p-3 transition-colors hover:bg-secondary',
+                              l.href === current && 'bg-secondary',
+                            )}
+                          >
+                            {l.icon && (
+                              <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground">
+                                <l.icon className="size-5" aria-hidden />
+                              </span>
+                            )}
+                            <span className="flex min-w-0 flex-col gap-0.5">
+                              <span className="flex items-center font-semibold">
+                                {l.label}
+                                <Badge n={l.badge} />
+                              </span>
+                              {l.description && (
+                                <span className="text-sm leading-snug text-muted-foreground">
+                                  {l.description}
+                                </span>
+                              )}
+                            </span>
+                          </Link>
+                        </NavigationMenuLink>
+                      </li>
                     ))}
-                  </DropdownMenuContent>
-                </DropdownMenu>
-              </li>
+                  </ul>
+                </NavigationMenuContent>
+              </NavigationMenuItem>
             ) : (
-              <li key={item.href}>
-                <Button
-                  asChild
-                  variant="ghost"
-                  className={pill(item.href === current)}
-                >
+              <NavigationMenuItem key={item.href}>
+                <NavigationMenuLink asChild active={item.href === current}>
                   <Link
                     href={item.href}
                     aria-current={item.href === current ? 'page' : undefined}
+                    className={cn(
+                      'inline-flex items-center justify-center transition-colors',
+                      pill(item.href === current),
+                    )}
                   >
                     {item.label}
                     <Badge n={item.badge} />
                   </Link>
-                </Button>
-              </li>
+                </NavigationMenuLink>
+              </NavigationMenuItem>
             ),
           )}
-        </ul>
-      </nav>
+        </NavigationMenuList>
+      </NavigationMenu>
       <div className="ms-auto flex shrink-0 items-center gap-2 lg:ms-0">
         {actions}
         <Sheet open={open} onOpenChange={setOpen}>

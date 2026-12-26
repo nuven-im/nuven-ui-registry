@@ -2587,7 +2587,7 @@
       ],
       "registryDependencies": [
         "https://ui.nuven.im/r/button.json",
-        "https://ui.nuven.im/r/dropdown-menu.json",
+        "https://ui.nuven.im/r/navigation-menu.json",
         "https://ui.nuven.im/r/sheet.json",
         "https://ui.nuven.im/r/utils.json"
       ],
