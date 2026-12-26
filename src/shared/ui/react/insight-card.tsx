@@ -1,7 +1,7 @@
 'use client';
 
 import { Lightbulb } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 
 import { cn } from '@/shared/lib/utils';
 import { Button } from '@/shared/ui/primitives/button';
@@ -10,7 +10,8 @@ export type Insight = { value: string; title: string; body?: string };
 
 /**
  * A bright card of findings that turn over by themselves (and by the bars at the bottom):
- * one big figure, a line about it and a short explanation.
+ * one big figure, a line about it and a short explanation. The bars at the bottom fill up
+ * as each slide's time runs (paused while the pointer is over the card).
  */
 export function InsightCard({
   items,
@@ -24,14 +25,13 @@ export function InsightCard({
   className?: string;
 }) {
   const [i, setI] = useState(0);
-  useEffect(() => {
-    if (items.length < 2) return;
-    const id = setInterval(() => setI((n) => (n + 1) % items.length), interval);
-    return () => clearInterval(id);
-  }, [items.length, interval]);
+  const [paused, setPaused] = useState(false);
+  const next = () => setI((n) => (n + 1) % items.length);
   const it = items[i % Math.max(1, items.length)];
   return (
     <div
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
       className={cn(
         'relative flex min-h-[22rem] flex-col justify-between gap-6 overflow-hidden rounded-[2rem] p-6 text-white shadow-sm',
         className,
@@ -61,18 +61,34 @@ export function InsightCard({
       )}
       {items.length > 1 && (
         <div className="relative flex gap-1.5">
+          <style>
+            {'@keyframes nv-insight-fill{from{width:0}to{width:100%}}'}
+          </style>
           {items.map((x, k) => (
             <Button
               key={x.title}
               type="button"
               variant="ghost"
               aria-label={`${k + 1}. öngörü`}
+              aria-current={k === i ? 'true' : undefined}
               onClick={() => setI(k)}
-              className={cn(
-                'h-1 flex-1 rounded-full p-0 hover:bg-white',
-                k === i ? 'bg-white' : 'bg-[hsl(214_40%_70%)]',
-              )}
-            />
+              className="relative h-1 flex-1 overflow-hidden rounded-full bg-[hsl(214_40%_70%)] p-0 hover:bg-[hsl(214_40%_70%)]"
+            >
+              {/* Past slides full, the current one fills over `interval`, later ones empty. */}
+              <span
+                key={k === i ? `on-${i}` : 'off'}
+                className="absolute inset-y-0 start-0 rounded-full bg-white"
+                onAnimationEnd={k === i ? next : undefined}
+                style={
+                  k === i
+                    ? {
+                        animation: `nv-insight-fill ${interval}ms linear forwards`,
+                        animationPlayState: paused ? 'paused' : 'running',
+                      }
+                    : { width: k < i ? '100%' : 0 }
+                }
+              />
+            </Button>
           ))}
         </div>
       )}

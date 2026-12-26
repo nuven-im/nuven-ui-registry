@@ -14,8 +14,8 @@ const fmt = (v: number) =>
 
 /**
  * A funnel as stepped bars: one column per step with its label and count, hatched bars
- * joined by sloped shoulders; the hovered (or `active`) step is solid and shows its
- * conversion from the step before.
+ * joined by sloped shoulders; the `active` step is solid, and the hovered one is solid and
+ * shows its conversion in a tooltip that closes when the pointer leaves.
  */
 export function FunnelBars({
   steps,
@@ -29,7 +29,9 @@ export function FunnelBars({
   tone?: Tone;
   className?: string;
 }) {
-  const [active, setActive] = useState(initial ?? steps.length - 1);
+  // The hovered step; the tooltip only shows while the pointer is over a step.
+  const [hover, setActive] = useState<number | null>(null);
+  const active = hover ?? initial ?? steps.length - 1;
   const max = Math.max(1, ...steps.map((s) => s.value));
   const t = TONES[tone];
   const top = (v: number) => 100 - (v / max) * 100;
@@ -39,7 +41,10 @@ export function FunnelBars({
   const first = steps[0]?.value ?? 0;
 
   return (
-    <div className={cn('flex flex-col gap-4', className)}>
+    <div
+      className={cn('flex flex-col gap-4', className)}
+      onMouseLeave={() => setActive(null)}
+    >
       <div
         className="grid"
         style={{
@@ -100,7 +105,7 @@ export function FunnelBars({
             );
           })}
         </div>
-        {cur && (
+        {cur && hover !== null && (
           <div
             className="pointer-events-none absolute top-2 z-10 rounded-full bg-card px-4 py-2 text-sm whitespace-nowrap shadow-md ring-1 ring-border"
             style={{
