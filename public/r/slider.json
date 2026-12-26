@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "slider",
+  "title": "Slider",
+  "description": "Kaydırıcı (shadcn).",
+  "dependencies": [
+    "radix-ui@^1.4.3"
+  ],
+  "registryDependencies": [
+    "https://ui.nuven.im/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "src/shared/ui/primitives/slider.tsx",
+      "content": "'use client';\n\nimport { Slider as SliderPrimitive } from 'radix-ui';\nimport * as React from 'react';\n\nimport { cn } from '@/shared/lib/utils';\n\nfunction Slider({\n  className,\n  ...props\n}: React.ComponentProps<typeof SliderPrimitive.Root>) {\n  return (\n    <SliderPrimitive.Root\n      data-slot=\"slider\"\n      className={cn(\n        'relative flex w-full touch-none items-center select-none data-[disabled]:opacity-50',\n        className,\n      )}\n      {...props}\n    >\n      <SliderPrimitive.Track\n        data-slot=\"slider-track\"\n        className=\"relative h-1.5 w-full grow overflow-hidden rounded-full bg-muted\"\n      >\n        <SliderPrimitive.Range\n          data-slot=\"slider-range\"\n          className=\"absolute h-full bg-primary\"\n        />\n      </SliderPrimitive.Track>\n      <SliderPrimitive.Thumb\n        data-slot=\"slider-thumb\"\n        className=\"block size-5 rounded-full border-2 border-primary bg-card outline-none focus-visible:ring-2 focus-visible:ring-primary\"\n      />\n    </SliderPrimitive.Root>\n  );\n}\n\nexport { Slider };\n",
+      "type": "registry:ui"
+    }
+  ],
+  "categories": [
+    "primitives"
+  ],
+  "type": "registry:ui"
+}

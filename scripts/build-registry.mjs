@@ -85,6 +85,7 @@ const GROUPS = {
   ],
   panel: [
     'command-palette',
+    'photo-picker',
     'list-page',
     'detail-page',
     'inbox-list',

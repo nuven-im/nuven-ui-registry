@@ -178,6 +178,7 @@ import { CalendarChip, MonthCalendar } from '@/shared/ui/react/month-calendar';
 import { NumberField } from '@/shared/ui/react/number-field';
 import { PageHeader } from '@/shared/ui/react/page-header';
 import { AvatarStack, PersonAvatar } from '@/shared/ui/react/person-avatar';
+import { PhotoPicker } from '@/shared/ui/react/photo-picker';
 import { ProgressBar } from '@/shared/ui/react/progress-bar';
 import { RichTextEditor } from '@/shared/ui/react/rich-text-editor';
 import { SectionHeader } from '@/shared/ui/react/section-header';
@@ -355,6 +356,7 @@ export const DEMOS: Record<string, () => ReactNode> = {
       />
     </div>
   ),
+  'photo-picker': () => <PhotoPicker name="Mehmet" onSave={() => undefined} />,
   'command-palette': () => (
     <CommandPalette
       pages={[

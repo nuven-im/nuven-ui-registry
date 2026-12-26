@@ -744,6 +744,27 @@
       ]
     },
     {
+      "name": "slider",
+      "type": "registry:ui",
+      "title": "Slider",
+      "description": "Kaydırıcı (shadcn).",
+      "categories": [
+        "primitives"
+      ],
+      "dependencies": [
+        "radix-ui@^1.4.3"
+      ],
+      "registryDependencies": [
+        "https://ui.nuven.im/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/shared/ui/primitives/slider.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "spinner",
       "type": "registry:ui",
       "title": "Spinner",
@@ -1979,6 +2000,34 @@
           "path": "src/shared/ui/react/phones-hero.tsx",
           "type": "registry:component",
           "target": "src/shared/ui/react/phones-hero.tsx"
+        }
+      ]
+    },
+    {
+      "name": "photo-picker",
+      "type": "registry:component",
+      "title": "Photo Picker",
+      "description": "Profil fotoğrafı seçici: tıkla, yuvarlak kırp, yakınlaştır, kare JPEG olarak kaydet.",
+      "categories": [
+        "panel"
+      ],
+      "dependencies": [
+        "lucide-react@^0.545.0",
+        "react-easy-crop@^6.3.0"
+      ],
+      "registryDependencies": [
+        "https://ui.nuven.im/r/avatar.json",
+        "https://ui.nuven.im/r/button.json",
+        "https://ui.nuven.im/r/dialog.json",
+        "https://ui.nuven.im/r/notify.json",
+        "https://ui.nuven.im/r/slider.json",
+        "https://ui.nuven.im/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/shared/ui/react/photo-picker.tsx",
+          "type": "registry:component",
+          "target": "src/shared/ui/react/photo-picker.tsx"
         }
       ]
     },
