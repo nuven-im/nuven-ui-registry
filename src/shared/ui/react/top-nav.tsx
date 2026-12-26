@@ -102,19 +102,15 @@ export function TopNav({
       >
         <div className="flex min-w-0 shrink-0 items-center">{brand}</div>
         <div className="hidden flex-1 justify-center lg:flex">
-          {/* The shared viewport is centred under the menu (shadcn puts it at the start). */}
-          <NavigationMenu
-            aria-label="Ana menü"
-            className="[&>div:last-child]:left-1/2 [&>div:last-child]:-translate-x-1/2 [&>div:last-child>div]:rounded-3xl [&>div:last-child>div]:shadow-lg"
-          >
-            <NavigationMenuList>
+          <NavigationMenu aria-label="Ana menü">
+            <NavigationMenuList className="gap-1">
               {items.map((item) =>
                 isGroup(item) ? (
                   <NavigationMenuItem key={item.label}>
                     <NavigationMenuTrigger
                       className={cn(
                         pill(item.items.some((l) => l.href === current)),
-                        'w-auto gap-1.5 data-[state=open]:bg-card data-[state=open]:text-foreground data-[state=open]:hover:text-foreground',
+                        'w-auto data-popup-open:bg-card data-popup-open:text-foreground data-popup-open:hover:bg-card',
                       )}
                     >
                       {item.label}
@@ -123,95 +119,61 @@ export function TopNav({
                       />
                     </NavigationMenuTrigger>
                     <NavigationMenuContent>
-                      <div className="grid w-[40rem] grid-cols-[14rem_1fr] gap-2 xl:w-[46rem]">
-                        {/* Featured tile: the group's first page, with the group's own text. */}
-                        <NavigationMenuLink asChild>
-                          <Link
-                            href={item.items[0].href}
-                            className="relative flex min-h-56 flex-col justify-end gap-2 overflow-hidden rounded-2xl p-5 text-white hover:bg-transparent hover:text-white focus:bg-transparent focus:text-white"
-                            style={{
-                              background:
-                                'linear-gradient(160deg, hsl(22 92% 62%) 0%, hsl(214 60% 52%) 55%, hsl(226 71% 24%) 100%)',
-                            }}
-                          >
-                            <span
-                              aria-hidden
-                              className="absolute -end-12 -top-12 size-36 rotate-[30deg] rounded-[2.5rem] border-[0.9rem] border-[hsl(30_100%_90%)]"
-                            />
-                            {item.icon && (
-                              <span className="relative mb-auto flex size-11 items-center justify-center rounded-xl bg-white text-primary">
-                                <item.icon className="size-5" aria-hidden />
+                      <ul
+                        className={cn(
+                          'grid gap-1',
+                          item.items.length > 2
+                            ? 'w-[38rem] grid-cols-2'
+                            : 'w-[22rem]',
+                        )}
+                      >
+                        {item.items.map((l) => (
+                          <li key={l.href}>
+                            <NavigationMenuLink
+                              active={l.href === current}
+                              render={<Link href={l.href} />}
+                              className="flex-col items-start gap-1 p-3"
+                            >
+                              <span className="flex items-center gap-2 text-sm leading-none font-medium">
+                                {l.icon && (
+                                  <l.icon
+                                    className="size-4 text-primary"
+                                    aria-hidden
+                                  />
+                                )}
+                                {l.label}
+                                <Badge n={l.badge} />
                               </span>
-                            )}
-                            <span className="relative text-xl font-semibold tracking-tight">
-                              {item.label}
-                            </span>
-                            {item.description && (
-                              <span className="relative text-sm leading-snug text-white">
-                                {item.description}
-                              </span>
-                            )}
-                          </Link>
-                        </NavigationMenuLink>
-                        <ul
-                          className={cn(
-                            'grid content-start gap-1',
-                            item.items.length > 2 && 'grid-cols-2',
-                          )}
-                        >
-                          {item.items.map((l) => (
-                            <li key={l.href}>
-                              <NavigationMenuLink
-                                asChild
-                                active={l.href === current}
-                              >
-                                <Link
-                                  href={l.href}
-                                  className={cn(
-                                    'flex h-full flex-row items-start gap-3 rounded-xl p-3 transition-colors hover:bg-secondary',
-                                    l.href === current && 'bg-secondary',
-                                  )}
-                                >
-                                  {l.icon && (
-                                    <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground">
-                                      <l.icon className="size-5" aria-hidden />
-                                    </span>
-                                  )}
-                                  <span className="flex min-w-0 flex-col gap-0.5">
-                                    <span className="flex items-center font-semibold">
-                                      {l.label}
-                                      <Badge n={l.badge} />
-                                    </span>
-                                    {l.description && (
-                                      <span className="text-sm leading-snug text-muted-foreground">
-                                        {l.description}
-                                      </span>
-                                    )}
-                                  </span>
-                                </Link>
-                              </NavigationMenuLink>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
+                              {l.description && (
+                                <span className="line-clamp-2 text-sm leading-snug text-muted-foreground">
+                                  {l.description}
+                                </span>
+                              )}
+                            </NavigationMenuLink>
+                          </li>
+                        ))}
+                      </ul>
                     </NavigationMenuContent>
                   </NavigationMenuItem>
                 ) : (
                   <NavigationMenuItem key={item.href}>
-                    <NavigationMenuLink asChild active={item.href === current}>
-                      <Link
-                        href={item.href}
-                        aria-current={
-                          item.href === current ? 'page' : undefined
-                        }
-                        className={cn(
-                          'inline-flex flex-row items-center justify-center gap-0 transition-colors',
-                          pill(item.href === current),
-                        )}
-                      >
-                        {item.label}
-                        <Badge n={item.badge} />
-                      </Link>
+                    <NavigationMenuLink
+                      active={item.href === current}
+                      render={
+                        <Link
+                          href={item.href}
+                          aria-current={
+                            item.href === current ? 'page' : undefined
+                          }
+                        />
+                      }
+                      className={cn(
+                        'inline-flex justify-center gap-0 p-0 hover:bg-card data-active:bg-foreground data-active:hover:bg-foreground',
+                        pill(item.href === current),
+                      )}
+                    >
+                      {item.label}
+                      <Badge n={item.badge} />
                     </NavigationMenuLink>
                   </NavigationMenuItem>
                 ),

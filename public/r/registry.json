@@ -539,7 +539,7 @@
         "primitives"
       ],
       "dependencies": [
-        "@radix-ui/react-navigation-menu@^1.4.4",
+        "@base-ui/react@^1.10.0",
         "class-variance-authority@^0.7.1",
         "lucide-react@^0.545.0"
       ],
