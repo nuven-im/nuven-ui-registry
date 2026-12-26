@@ -1,10 +1,11 @@
 'use client';
 
-import { type LucideIcon, Menu } from 'lucide-react';
+import { ArrowRight, type LucideIcon, Menu } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState } from 'react';
 
+import { TONES, type Tone } from '@/shared/lib/tones';
 import { cn } from '@/shared/lib/utils';
 import { Button } from '@/shared/ui/primitives/button';
 import {
@@ -66,6 +67,9 @@ function Badge({ n }: { n?: number }) {
   );
 }
 
+/** Icon tile colours, in order, for the items of a group's menu. */
+const TILE_TONES: Tone[] = ['blue', 'green', 'pink', 'orange'];
+
 const pill = (on: boolean) =>
   cn(
     'h-11 rounded-full px-4 text-[15px] font-medium',
@@ -119,40 +123,88 @@ export function TopNav({
                       />
                     </NavigationMenuTrigger>
                     <NavigationMenuContent>
-                      <ul
-                        className={cn(
-                          'grid gap-1',
-                          item.items.length > 2
-                            ? 'w-[38rem] grid-cols-2'
-                            : 'w-[22rem]',
-                        )}
-                      >
-                        {item.items.map((l) => (
-                          <li key={l.href}>
-                            <NavigationMenuLink
-                              active={l.href === current}
-                              render={<Link href={l.href} />}
-                              className="flex-col items-start gap-1 p-3"
-                            >
-                              <span className="flex items-center gap-2 text-sm leading-none font-medium">
-                                {l.icon && (
-                                  <l.icon
-                                    className="size-4 text-primary"
-                                    aria-hidden
-                                  />
-                                )}
-                                {l.label}
-                                <Badge n={l.badge} />
-                              </span>
-                              {l.description && (
-                                <span className="line-clamp-2 text-sm leading-snug text-muted-foreground">
-                                  {l.description}
-                                </span>
+                      <div className="flex flex-col gap-1">
+                        <ul
+                          className={cn(
+                            'grid gap-1',
+                            item.items.length > 2
+                              ? 'w-[40rem] grid-cols-2'
+                              : 'w-[24rem]',
+                          )}
+                        >
+                          {item.items.map((l, k) => {
+                            const tone = TILE_TONES[k % TILE_TONES.length];
+                            return (
+                              <li
+                                key={l.href}
+                                style={{
+                                  animation: `nv-nav-item 420ms cubic-bezier(.22,1,.36,1) ${k * 45}ms both`,
+                                }}
+                              >
+                                <NavigationMenuLink
+                                  active={l.href === current}
+                                  render={<Link href={l.href} />}
+                                  className="group/item items-start gap-3 rounded-xl p-3 hover:bg-secondary data-active:bg-secondary"
+                                >
+                                  <span
+                                    className="flex size-10 shrink-0 items-center justify-center rounded-xl text-white shadow-sm transition-transform duration-300 ease-[cubic-bezier(.22,1,.36,1)] group-hover/item:scale-110 group-hover/item:-rotate-6"
+                                    style={{ background: TONES[tone].solid }}
+                                  >
+                                    {l.icon ? (
+                                      <l.icon
+                                        className="size-5 text-white"
+                                        aria-hidden
+                                      />
+                                    ) : (
+                                      <span className="text-sm font-semibold">
+                                        {l.label.slice(0, 1)}
+                                      </span>
+                                    )}
+                                  </span>
+                                  <span className="flex min-w-0 flex-1 flex-col gap-1">
+                                    <span className="flex items-center gap-1 font-semibold transition-colors group-hover/item:text-primary">
+                                      {l.label}
+                                      <Badge n={l.badge} />
+                                      <ArrowRight
+                                        className="ms-auto size-4 -translate-x-2 text-primary opacity-0 transition-all duration-300 group-hover/item:translate-x-0 group-hover/item:opacity-100"
+                                        aria-hidden
+                                      />
+                                    </span>
+                                    {l.description && (
+                                      <span className="line-clamp-2 text-sm leading-snug text-muted-foreground">
+                                        {l.description}
+                                      </span>
+                                    )}
+                                  </span>
+                                </NavigationMenuLink>
+                              </li>
+                            );
+                          })}
+                        </ul>
+                        {item.description && (
+                          <div className="flex items-center justify-between gap-3 rounded-xl bg-muted px-4 py-3 text-sm">
+                            <span className="flex min-w-0 items-center gap-2 text-muted-foreground">
+                              {item.icon && (
+                                <item.icon
+                                  className="size-4 shrink-0 text-primary"
+                                  aria-hidden
+                                />
                               )}
-                            </NavigationMenuLink>
-                          </li>
-                        ))}
-                      </ul>
+                              <span className="truncate">
+                                {item.description}
+                              </span>
+                            </span>
+                            <span className="shrink-0 font-medium tabular-nums">
+                              {item.items.length} sayfa
+                            </span>
+                          </div>
+                        )}
+                      </div>
+                      <style>
+                        {
+                          '@keyframes nv-nav-item{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}'
+                        }
+                      </style>
                     </NavigationMenuContent>
                   </NavigationMenuItem>
                 ) : (

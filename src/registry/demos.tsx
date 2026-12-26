@@ -382,9 +382,23 @@ export const DEMOS: Record<string, () => ReactNode> = {
         { href: '/', label: 'Genel bakış' },
         {
           label: 'Analitik',
+          description: 'Site ve dokümantasyon ziyaretleri tek yerde.',
           items: [
-            { href: '/a', label: 'Site' },
-            { href: '/b', label: 'Docs' },
+            {
+              href: '/a',
+              label: 'Tanıtım sitesi',
+              description: 'Ziyaretçiler, kaynaklar, sayfalar',
+            },
+            {
+              href: '/b',
+              label: 'UI registry',
+              description: 'ui.nuven.im ziyaretleri',
+            },
+            {
+              href: '/c',
+              label: 'Dokümantasyon',
+              description: 'docs.nuven.im ziyaretleri',
+            },
           ],
         },
         { href: '/posta', label: 'Posta', badge: 3 },
