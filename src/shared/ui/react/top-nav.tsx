@@ -123,13 +123,45 @@ export function TopNav({
                       />
                     </NavigationMenuTrigger>
                     <NavigationMenuContent>
-                      <div className="flex flex-col gap-1">
+                      <div className="grid w-[46rem] grid-cols-[15rem_1fr] gap-2">
+                        {/* The big tile: the group's first page, with the group's own text. */}
+                        <NavigationMenuLink
+                          render={<Link href={item.items[0].href} />}
+                          className="group/hero relative flex min-h-64 flex-col items-start justify-end gap-2 overflow-hidden rounded-2xl p-5 text-white hover:bg-transparent focus:bg-transparent"
+                          style={{
+                            background:
+                              'linear-gradient(160deg, hsl(22 92% 62%) 0%, hsl(14 80% 70%) 25%, hsl(214 60% 52%) 60%, hsl(226 71% 24%) 100%)',
+                            animation:
+                              'nv-nav-item 480ms cubic-bezier(.22,1,.36,1) both',
+                          }}
+                        >
+                          <span
+                            aria-hidden
+                            className="absolute -end-14 -top-14 size-40 rotate-[30deg] rounded-[2.75rem] border-[1rem] border-[hsl(30_100%_90%)] transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)] group-hover/hero:scale-110 group-hover/hero:rotate-[50deg]"
+                          />
+                          {item.icon && (
+                            <span className="relative mb-auto flex size-11 items-center justify-center rounded-xl bg-white text-primary shadow-sm">
+                              <item.icon className="size-5" aria-hidden />
+                            </span>
+                          )}
+                          <span className="relative text-xl font-semibold tracking-tight">
+                            {item.label}
+                          </span>
+                          {item.description && (
+                            <span className="relative text-sm leading-snug text-white">
+                              {item.description}
+                            </span>
+                          )}
+                          <span className="relative mt-1 inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-primary transition-transform duration-300 group-hover/hero:translate-x-1">
+                            {item.items.length} sayfa
+                            <ArrowRight className="size-3.5" aria-hidden />
+                          </span>
+                        </NavigationMenuLink>
                         <ul
                           className={cn(
                             'grid gap-1',
-                            item.items.length > 2
-                              ? 'w-[40rem] grid-cols-2'
-                              : 'w-[24rem]',
+                            'content-start',
+                            item.items.length > 3 && 'grid-cols-2',
                           )}
                         >
                           {item.items.map((l, k) => {
@@ -181,24 +213,6 @@ export function TopNav({
                             );
                           })}
                         </ul>
-                        {item.description && (
-                          <div className="flex items-center justify-between gap-3 rounded-xl bg-muted px-4 py-3 text-sm">
-                            <span className="flex min-w-0 items-center gap-2 text-muted-foreground">
-                              {item.icon && (
-                                <item.icon
-                                  className="size-4 shrink-0 text-primary"
-                                  aria-hidden
-                                />
-                              )}
-                              <span className="truncate">
-                                {item.description}
-                              </span>
-                            </span>
-                            <span className="shrink-0 font-medium tabular-nums">
-                              {item.items.length} sayfa
-                            </span>
-                          </div>
-                        )}
                       </div>
                       <style>
                         {
