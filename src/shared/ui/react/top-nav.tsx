@@ -32,10 +32,16 @@ export type TopNavLink = {
   description?: string;
 };
 /** A link, or a labelled group that opens as a menu. */
-export type TopNavItem = TopNavLink | { label: string; items: TopNavLink[] };
+/** A labelled group of links; its menu leads with a featured tile (`description`, `icon`). */
+export type TopNavGroup = {
+  label: string;
+  items: TopNavLink[];
+  description?: string;
+  icon?: LucideIcon;
+};
+export type TopNavItem = TopNavLink | TopNavGroup;
 
-const isGroup = (i: TopNavItem): i is { label: string; items: TopNavLink[] } =>
-  'items' in i;
+const isGroup = (i: TopNavItem): i is TopNavGroup => 'items' in i;
 
 /** The longest href matching the path ('/' only matches itself). */
 function activeHref(items: TopNavItem[], pathname: string) {
@@ -110,45 +116,77 @@ export function TopNav({
                   />
                 </NavigationMenuTrigger>
                 <NavigationMenuContent>
-                  <ul
-                    className={cn(
-                      'grid gap-1 p-2',
-                      item.items.length > 3
-                        ? 'w-[36rem] grid-cols-2'
-                        : 'w-[22rem]',
-                    )}
-                  >
-                    {item.items.map((l) => (
-                      <li key={l.href}>
-                        <NavigationMenuLink asChild active={l.href === current}>
-                          <Link
-                            href={l.href}
-                            className={cn(
-                              'flex items-start gap-3 rounded-xl p-3 transition-colors hover:bg-secondary',
-                              l.href === current && 'bg-secondary',
-                            )}
+                  <div className="grid w-[44rem] grid-cols-[15rem_1fr] gap-2 p-2 xl:w-[50rem]">
+                    {/* Featured tile: the group's first page, with the group's own text. */}
+                    <NavigationMenuLink asChild>
+                      <Link
+                        href={item.items[0].href}
+                        className="relative flex min-h-56 flex-col justify-end gap-2 overflow-hidden rounded-2xl p-5 text-white"
+                        style={{
+                          background:
+                            'linear-gradient(160deg, hsl(22 92% 62%) 0%, hsl(214 60% 52%) 55%, hsl(226 71% 24%) 100%)',
+                        }}
+                      >
+                        <span
+                          aria-hidden
+                          className="absolute -end-12 -top-12 size-36 rotate-[30deg] rounded-[2.5rem] border-[0.9rem] border-[hsl(30_100%_90%)]"
+                        />
+                        {item.icon && (
+                          <span className="relative mb-auto flex size-11 items-center justify-center rounded-xl bg-white text-primary">
+                            <item.icon className="size-5" aria-hidden />
+                          </span>
+                        )}
+                        <span className="relative text-xl font-semibold tracking-tight">
+                          {item.label}
+                        </span>
+                        {item.description && (
+                          <span className="relative text-sm leading-snug text-white">
+                            {item.description}
+                          </span>
+                        )}
+                      </Link>
+                    </NavigationMenuLink>
+                    <ul
+                      className={cn(
+                        'grid content-start gap-1',
+                        item.items.length > 2 && 'grid-cols-2',
+                      )}
+                    >
+                      {item.items.map((l) => (
+                        <li key={l.href}>
+                          <NavigationMenuLink
+                            asChild
+                            active={l.href === current}
                           >
-                            {l.icon && (
-                              <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground">
-                                <l.icon className="size-5" aria-hidden />
-                              </span>
-                            )}
-                            <span className="flex min-w-0 flex-col gap-0.5">
-                              <span className="flex items-center font-semibold">
-                                {l.label}
-                                <Badge n={l.badge} />
-                              </span>
-                              {l.description && (
-                                <span className="text-sm leading-snug text-muted-foreground">
-                                  {l.description}
+                            <Link
+                              href={l.href}
+                              className={cn(
+                                'flex h-full items-start gap-3 rounded-xl p-3 transition-colors hover:bg-secondary',
+                                l.href === current && 'bg-secondary',
+                              )}
+                            >
+                              {l.icon && (
+                                <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground">
+                                  <l.icon className="size-5" aria-hidden />
                                 </span>
                               )}
-                            </span>
-                          </Link>
-                        </NavigationMenuLink>
-                      </li>
-                    ))}
-                  </ul>
+                              <span className="flex min-w-0 flex-col gap-0.5">
+                                <span className="flex items-center font-semibold">
+                                  {l.label}
+                                  <Badge n={l.badge} />
+                                </span>
+                                {l.description && (
+                                  <span className="text-sm leading-snug text-muted-foreground">
+                                    {l.description}
+                                  </span>
+                                )}
+                              </span>
+                            </Link>
+                          </NavigationMenuLink>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 </NavigationMenuContent>
               </NavigationMenuItem>
             ) : (
