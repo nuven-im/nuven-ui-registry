@@ -23,13 +23,7 @@ export function DotColumns({
   const peak = items.findIndex((i) => i.value === max && max > 0);
   const t = TONES[tone];
   return (
-    <div className={cn('flex flex-col items-center gap-3', className)}>
-      <span className="rounded-full bg-card px-3 py-1 text-sm text-muted-foreground shadow-sm ring-1 ring-border">
-        {peakLabel}:{' '}
-        <b className="font-semibold text-foreground">
-          {peak >= 0 ? items[peak].label : '—'}
-        </b>
-      </span>
+    <div className={cn('flex justify-center pt-12', className)}>
       <style>
         {
           '@keyframes nv-dot-pop{from{transform:scale(0)}to{transform:scale(1)}}'
@@ -47,9 +41,16 @@ export function DotColumns({
           return (
             <div
               key={item.label}
-              className="grid shrink-0 grid-cols-2 gap-1"
+              className="relative grid shrink-0 grid-cols-2 gap-1"
               title={`${item.label}: ${item.value}`}
             >
+              {i === peak && (
+                // The pill sits right above the peak column.
+                <span className="absolute bottom-full left-1/2 mb-3 -translate-x-1/2 rounded-full bg-card px-3 py-1 text-sm whitespace-nowrap text-muted-foreground shadow-sm ring-1 ring-border">
+                  {peakLabel}:{' '}
+                  <b className="font-semibold text-foreground">{item.label}</b>
+                </span>
+              )}
               {Array.from({ length: h * 2 }, (_, k) => (
                 <span
                   key={k}
