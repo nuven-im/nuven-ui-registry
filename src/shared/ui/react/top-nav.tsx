@@ -127,7 +127,7 @@ export function TopNav({
                         {/* The big tile: the group's first page, with the group's own text. */}
                         <NavigationMenuLink
                           render={<Link href={item.items[0].href} />}
-                          className="group/hero relative flex min-h-64 flex-col items-start justify-end gap-2 overflow-hidden rounded-2xl p-5 text-white hover:bg-transparent focus:bg-transparent"
+                          className="group/hero relative flex min-h-64 flex-col items-start justify-end gap-2 overflow-hidden rounded-[1.25rem] p-5 text-white hover:bg-transparent focus:bg-transparent"
                           style={{
                             background:
                               'linear-gradient(160deg, hsl(22 92% 62%) 0%, hsl(14 80% 70%) 25%, hsl(214 60% 52%) 60%, hsl(226 71% 24%) 100%)',
@@ -176,10 +176,10 @@ export function TopNav({
                                 <NavigationMenuLink
                                   active={l.href === current}
                                   render={<Link href={l.href} />}
-                                  className="group/item items-start gap-3 rounded-xl p-3 hover:bg-secondary data-active:bg-secondary"
+                                  className="group/item items-start gap-3 rounded-2xl p-3 hover:bg-secondary data-active:bg-secondary"
                                 >
                                   <span
-                                    className="flex size-10 shrink-0 items-center justify-center rounded-xl text-white shadow-sm transition-transform duration-300 ease-[cubic-bezier(.22,1,.36,1)] group-hover/item:scale-110 group-hover/item:-rotate-6"
+                                    className="flex size-10 shrink-0 items-center justify-center rounded-xl text-white shadow-sm"
                                     style={{ background: TONES[tone].solid }}
                                   >
                                     {l.icon ? (

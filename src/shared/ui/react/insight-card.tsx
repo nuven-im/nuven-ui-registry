@@ -49,13 +49,44 @@ export function InsightCard({
         <Lightbulb className="size-4" aria-hidden /> {label}
       </span>
       {it && (
-        <div className="relative flex flex-col gap-3" aria-live="polite">
-          <p className="text-6xl font-light tracking-tight tabular-nums sm:text-7xl">
+        // A new slide's lines rise in one after another.
+        <div
+          key={i}
+          className="relative flex flex-col gap-3"
+          aria-live="polite"
+        >
+          <style>
+            {
+              '@keyframes nv-insight-in{from{opacity:0;transform:translateY(14px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}'
+            }
+          </style>
+          <p
+            className="text-6xl font-light tracking-tight tabular-nums sm:text-7xl"
+            style={{
+              animation: 'nv-insight-in 560ms cubic-bezier(.22,1,.36,1) both',
+            }}
+          >
             {it.value}
           </p>
-          <p className="text-xl leading-snug font-semibold">{it.title}</p>
+          <p
+            className="text-xl leading-snug font-semibold"
+            style={{
+              animation:
+                'nv-insight-in 560ms cubic-bezier(.22,1,.36,1) 90ms both',
+            }}
+          >
+            {it.title}
+          </p>
           {it.body && (
-            <p className="text-sm leading-relaxed text-white">{it.body}</p>
+            <p
+              className="text-sm leading-relaxed text-white"
+              style={{
+                animation:
+                  'nv-insight-in 560ms cubic-bezier(.22,1,.36,1) 180ms both',
+              }}
+            >
+              {it.body}
+            </p>
           )}
         </div>
       )}
