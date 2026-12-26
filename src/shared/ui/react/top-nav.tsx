@@ -55,7 +55,7 @@ const pill = (on: boolean) =>
     'h-11 rounded-full px-4 text-[15px] font-medium',
     on
       ? 'bg-foreground text-background shadow-md hover:bg-foreground hover:text-background'
-      : 'text-foreground hover:bg-card',
+      : 'text-foreground hover:bg-card hover:text-foreground',
   );
 
 /**
