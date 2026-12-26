@@ -2,7 +2,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const ROOT = process.cwd();
-export const BASE = (process.env.NEXT_PUBLIC_URL || 'https://ui.nuven.im').replace(/\/$/, '');
+export const BASE = (
+  process.env.NEXT_PUBLIC_URL || 'https://ui.nuven.im'
+).replace(/\/$/, '');
 
 export type RegistryItem = {
   name: string;
@@ -20,6 +22,7 @@ export const CATEGORIES: { key: string; title: string }[] = [
   { key: 'theme', title: 'Başlangıç' },
   { key: 'lib', title: 'Başlangıç' },
   { key: 'nuven', title: 'Panel bileşenleri' },
+  { key: 'dashboard', title: 'Pano (dashboard)' },
   { key: 'charts', title: 'Grafikler ve istatistik' },
   { key: 'marketing', title: 'Pazarlama sayfaları' },
   { key: 'primitives', title: 'Temel bileşenler' },
@@ -34,7 +37,8 @@ export function getItems(): RegistryItem[] {
   ).items;
 }
 
-export const getItem = (name: string) => getItems().find((i) => i.name === name);
+export const getItem = (name: string) =>
+  getItems().find((i) => i.name === name);
 
 export function getSource(item: RegistryItem) {
   return item.files.map((f) => ({
@@ -51,10 +55,13 @@ export function getSections() {
     title,
     items: items
       .filter((i) =>
-        CATEGORIES.some((c) => c.title === title && i.categories.includes(c.key)),
+        CATEGORIES.some(
+          (c) => c.title === title && i.categories.includes(c.key),
+        ),
       )
       .map((i) => ({ name: i.name, title: i.title })),
   }));
 }
 
-export const installCommand = (name: string) => `npx shadcn@latest add @nuven/${name}`;
+export const installCommand = (name: string) =>
+  `npx shadcn@latest add @nuven/${name}`;

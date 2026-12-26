@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "delta-pill",
+  "title": "Delta Pill",
+  "description": "Değişim etiketi: ▲ yeşil artış, ▼ kırmızı düşüş.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ui.nuven.im/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "src/shared/ui/react/delta-pill.tsx",
+      "content": "import { cn } from '@/shared/lib/utils';\n\n/** A change figure in a small pill: ▲ green when up, ▼ red when down, — when flat. */\nexport function DeltaPill({\n  value,\n  suffix = '%',\n  className,\n}: {\n  /** The change, e.g. 15 for +15%. */\n  value: number;\n  suffix?: string;\n  className?: string;\n}) {\n  const up = value > 0;\n  const flat = value === 0;\n  return (\n    <span\n      className={cn(\n        'inline-flex items-center gap-1 rounded-full bg-card px-2.5 py-1 text-sm font-semibold tabular-nums shadow-sm ring-1 ring-border',\n        className,\n      )}\n    >\n      <span\n        aria-hidden\n        className={cn(\n          'text-xs',\n          flat\n            ? 'text-muted-foreground'\n            : up\n              ? 'text-success'\n              : 'text-destructive',\n        )}\n      >\n        {flat ? '—' : up ? '▲' : '▼'}\n      </span>\n      {Math.abs(value).toLocaleString('tr-TR', { maximumFractionDigits: 1 })}\n      {suffix}\n    </span>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "src/shared/ui/react/delta-pill.tsx"
+    }
+  ],
+  "categories": [
+    "dashboard"
+  ],
+  "type": "registry:component"
+}

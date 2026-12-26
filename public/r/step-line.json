@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "step-line",
+  "title": "Step Line",
+  "description": "Basamaklı çizgi grafik: çizgili dolgu, en yüksek nokta etiketli.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ui.nuven.im/r/tones.json",
+    "https://ui.nuven.im/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "src/shared/ui/react/step-line.tsx",
+      "content": "import { TONES, type Tone } from '@/shared/lib/tones';\nimport { cn } from '@/shared/lib/utils';\n\n/**\n * A stepped line over a striped fill, with the highest point marked and labelled; for a\n * value that moves period by period (retention, active users).\n */\nexport function StepLine({\n  points,\n  labels,\n  tone = 'pink',\n  format = (v) => String(v),\n  className,\n}: {\n  points: number[];\n  /** Axis labels spread evenly under the chart. */\n  labels?: string[];\n  tone?: Tone;\n  format?: (v: number) => string;\n  className?: string;\n}) {\n  const t = TONES[tone];\n  const n = Math.max(1, points.length);\n  const max = Math.max(1, ...points);\n  const W = 100;\n  const H = 100;\n  const y = (v: number) => H - (v / max) * H * 0.8;\n  const step = W / n;\n  let d = '';\n  points.forEach((v, i) => {\n    d += `${i === 0 ? 'M' : 'L'}${i * step},${y(v)} L${(i + 1) * step},${y(v)} `;\n  });\n  const peak = points.indexOf(max);\n  const px = ((peak + 0.5) / n) * 100;\n  return (\n    <div className={cn('flex flex-col gap-3', className)}>\n      <div className=\"relative h-64 pt-10\">\n        {peak >= 0 && points.length > 0 && (\n          <span\n            className=\"absolute top-0 -translate-x-1/2 rounded-full bg-card px-3 py-1 text-sm font-semibold tabular-nums shadow-sm ring-1 ring-border\"\n            style={{ left: `${px}%` }}\n          >\n            {format(max)}\n          </span>\n        )}\n        <div className=\"relative size-full\">\n          <svg\n            viewBox={`0 0 ${W} ${H}`}\n            preserveAspectRatio=\"none\"\n            className=\"size-full overflow-visible\"\n            aria-hidden\n          >\n            <defs>\n              <pattern\n                id={`sl-${tone}`}\n                width=\"1.6\"\n                height=\"4\"\n                patternUnits=\"userSpaceOnUse\"\n              >\n                <rect\n                  width=\"1.6\"\n                  height=\"4\"\n                  style={{ fill: 'hsl(var(--card))' }}\n                />\n                <rect width=\"0.6\" height=\"4\" fill={t.light} />\n              </pattern>\n            </defs>\n            <path d={`${d} L${W},${H} L0,${H} Z`} fill={`url(#sl-${tone})`} />\n            <path\n              d={d}\n              fill=\"none\"\n              stroke={t.solid}\n              strokeWidth=\"2.5\"\n              vectorEffect=\"non-scaling-stroke\"\n              strokeLinejoin=\"round\"\n            />\n          </svg>\n          {peak >= 0 && points.length > 0 && (\n            <span\n              aria-hidden\n              className=\"absolute size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full ring-2 ring-card\"\n              style={{ left: `${px}%`, top: `${y(max)}%`, background: t.solid }}\n            />\n          )}\n        </div>\n      </div>\n      {labels && (\n        <div className=\"flex justify-between text-sm text-muted-foreground\">\n          {labels.map((l) => (\n            <span key={l}>{l}</span>\n          ))}\n        </div>\n      )}\n    </div>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "src/shared/ui/react/step-line.tsx"
+    }
+  ],
+  "categories": [
+    "dashboard"
+  ],
+  "type": "registry:component"
+}

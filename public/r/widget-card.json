@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "widget-card",
+  "title": "Widget Card",
+  "description": "Pano widget kartı: büyük yuvarlak kart, başlık ve “…” eylem menüsü.",
+  "dependencies": [
+    "lucide-react@^0.545.0"
+  ],
+  "registryDependencies": [
+    "https://ui.nuven.im/r/button.json",
+    "https://ui.nuven.im/r/card.json",
+    "https://ui.nuven.im/r/dropdown-menu.json",
+    "https://ui.nuven.im/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "src/shared/ui/react/widget-card.tsx",
+      "content": "'use client';\n\nimport { Ellipsis } from 'lucide-react';\nimport Link from 'next/link';\n\nimport { cn } from '@/shared/lib/utils';\nimport { Button } from '@/shared/ui/primitives/button';\nimport { Card } from '@/shared/ui/primitives/card';\nimport {\n  DropdownMenu,\n  DropdownMenuContent,\n  DropdownMenuItem,\n  DropdownMenuTrigger,\n} from '@/shared/ui/primitives/dropdown-menu';\n\nexport type WidgetAction = {\n  label: string;\n  href?: string;\n  onSelect?: () => void;\n};\n\n/** A dashboard widget: a big rounded card with its title and a round “…” menu of actions. */\nexport function WidgetCard({\n  title,\n  actions,\n  aside,\n  children,\n  className,\n}: {\n  title: React.ReactNode;\n  /** Items of the “…” menu (links or callbacks); none hides the button. */\n  actions?: WidgetAction[];\n  /** Anything beside the title, before the menu (a pill, a filter). */\n  aside?: React.ReactNode;\n  children: React.ReactNode;\n  className?: string;\n}) {\n  return (\n    <Card className={cn('gap-5 rounded-[2rem] p-6 shadow-sm', className)}>\n      <div className=\"flex items-center justify-between gap-3\">\n        <h2 className=\"text-xl font-semibold tracking-tight\">{title}</h2>\n        <div className=\"flex items-center gap-2\">\n          {aside}\n          {actions?.length ? (\n            <DropdownMenu>\n              <DropdownMenuTrigger asChild>\n                <Button\n                  variant=\"outline\"\n                  size=\"icon\"\n                  className=\"size-11 rounded-full\"\n                  aria-label=\"Seçenekler\"\n                >\n                  <Ellipsis aria-hidden />\n                </Button>\n              </DropdownMenuTrigger>\n              <DropdownMenuContent align=\"end\" className=\"rounded-2xl p-1.5\">\n                {actions.map((a) =>\n                  a.href ? (\n                    <DropdownMenuItem\n                      key={a.label}\n                      asChild\n                      className=\"rounded-xl\"\n                    >\n                      <Link href={a.href}>{a.label}</Link>\n                    </DropdownMenuItem>\n                  ) : (\n                    <DropdownMenuItem\n                      key={a.label}\n                      onSelect={a.onSelect}\n                      className=\"rounded-xl\"\n                    >\n                      {a.label}\n                    </DropdownMenuItem>\n                  ),\n                )}\n              </DropdownMenuContent>\n            </DropdownMenu>\n          ) : null}\n        </div>\n      </div>\n      {children}\n    </Card>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "src/shared/ui/react/widget-card.tsx"
+    }
+  ],
+  "categories": [
+    "dashboard"
+  ],
+  "type": "registry:component"
+}

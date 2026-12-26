@@ -1,5 +1,5 @@
-import { DocsLink } from './docs-link';
 import { cn } from '@/shared/lib/utils';
+import { DocsLink } from './docs-link';
 
 /** A page's large title, one quiet line under it, and an optional item on the right. */
 export function PageHeader({

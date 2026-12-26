@@ -83,6 +83,17 @@ const GROUPS = {
     'language-menu',
     'wordmark',
   ],
+  dashboard: [
+    'top-nav',
+    'product-switcher',
+    'widget-card',
+    'funnel-bars',
+    'meter-list',
+    'dot-columns',
+    'step-line',
+    'insight-card',
+    'delta-pill',
+  ],
   panel: [
     'command-palette',
     'photo-picker',

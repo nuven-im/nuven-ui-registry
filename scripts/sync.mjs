@@ -14,22 +14,31 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const [, , target, flag] = process.argv;
-if (!target) throw new Error('usage: node scripts/sync.mjs <project dir> [--dry]');
+if (!target)
+  throw new Error('usage: node scripts/sync.mjs <project dir> [--dry]');
 const project = path.resolve(target);
 const BASE = process.env.NUVEN_UI_URL || 'https://ui.nuven.im';
 
 const registry = JSON.parse(
-  fs.readFileSync(path.join(import.meta.dirname, '..', 'registry.json'), 'utf8'),
+  fs.readFileSync(
+    path.join(import.meta.dirname, '..', 'registry.json'),
+    'utf8',
+  ),
 );
 const names = new Set(registry.items.map((i) => i.name));
 
 const cfgPath = path.join(project, 'components.json');
 const cfg = JSON.parse(fs.readFileSync(cfgPath, 'utf8'));
 cfg.registries = { ...cfg.registries, '@nuven': `${BASE}/r/{name}.json` };
-if (flag !== '--dry') fs.writeFileSync(cfgPath, JSON.stringify(cfg, null, 2) + '\n');
+if (flag !== '--dry')
+  fs.writeFileSync(cfgPath, JSON.stringify(cfg, null, 2) + '\n');
 
 const found = new Set();
-for (const dir of ['src/shared/ui/primitives', 'src/shared/ui/react', 'src/shared/hooks']) {
+for (const dir of [
+  'src/shared/ui/primitives',
+  'src/shared/ui/react',
+  'src/shared/hooks',
+]) {
   const abs = path.join(project, dir);
   if (!fs.existsSync(abs)) continue;
   for (const f of fs.readdirSync(abs)) {
@@ -45,11 +54,14 @@ if (fs.existsSync(libDir))
   }
 
 // The theme (themes.css + tailwind.config.ts) comes along when the project has one.
-if (fs.existsSync(path.join(project, 'src/styles/themes.css'))) found.add('theme');
+if (fs.existsSync(path.join(project, 'src/styles/themes.css')))
+  found.add('theme');
 
 const keepPath = path.join(project, 'nuven-ui.json');
 const keep = new Set(
-  fs.existsSync(keepPath) ? JSON.parse(fs.readFileSync(keepPath, 'utf8')).keep ?? [] : [],
+  fs.existsSync(keepPath)
+    ? (JSON.parse(fs.readFileSync(keepPath, 'utf8')).keep ?? [])
+    : [],
 );
 for (const n of keep) found.delete(n);
 
@@ -63,14 +75,24 @@ if (flag === '--dry' || !list.length) process.exit(0);
 // Kept items can still arrive as another item's dependency; put them back afterwards.
 const keptFiles = new Map();
 for (const n of keep)
-  for (const dir of ['src/shared/ui/primitives', 'src/shared/ui/react', 'src/shared/hooks'])
+  for (const dir of [
+    'src/shared/ui/primitives',
+    'src/shared/ui/react',
+    'src/shared/hooks',
+  ])
     for (const ext of ['.tsx', '.ts']) {
       const f = path.join(project, dir, n + ext);
       if (fs.existsSync(f)) keptFiles.set(f, fs.readFileSync(f));
     }
 execFileSync(
   'npx',
-  ['shadcn@latest', 'add', ...list.map((n) => `@nuven/${n}`), '--overwrite', '--yes'],
+  [
+    'shadcn@latest',
+    'add',
+    ...list.map((n) => `@nuven/${n}`),
+    '--overwrite',
+    '--yes',
+  ],
   { cwd: project, stdio: 'inherit' },
 );
 for (const [f, buf] of keptFiles) fs.writeFileSync(f, buf);
@@ -94,7 +116,10 @@ for (const m of mirrors) {
       const res = await fetch(`${BASE}/r/${name}.json`);
       if (!res.ok) throw new Error(`${name}: ${res.status}`);
       const item = await res.json();
-      const content = item.files[0].content.replaceAll("'@/shared/", `'${m.alias}/`);
+      const content = item.files[0].content.replaceAll(
+        "'@/shared/",
+        `'${m.alias}/`,
+      );
       fs.writeFileSync(path.join(dir, f), content);
       n++;
     }

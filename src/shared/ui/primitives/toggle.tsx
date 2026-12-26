@@ -1,7 +1,7 @@
 'use client';
 
-import { Toggle as TogglePrimitive } from 'radix-ui';
 import { cva, type VariantProps } from 'class-variance-authority';
+import { Toggle as TogglePrimitive } from 'radix-ui';
 import * as React from 'react';
 
 import { cn } from '@/shared/lib/utils';
@@ -12,8 +12,7 @@ const toggleVariants = cva(
     variants: {
       variant: {
         default: 'bg-transparent',
-        outline:
-          'border border-border bg-card',
+        outline: 'border border-border bg-card',
       },
       size: {
         default: 'h-9 px-4 min-w-9',

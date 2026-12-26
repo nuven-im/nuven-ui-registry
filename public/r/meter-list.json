@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "meter-list",
+  "title": "Meter List",
+  "description": "Etiketli taralı çubuklar: bir toplamın nasıl bölündüğü.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ui.nuven.im/r/tones.json",
+    "https://ui.nuven.im/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "src/shared/ui/react/meter-list.tsx",
+      "content": "import { hatch, type Tone } from '@/shared/lib/tones';\nimport { cn } from '@/shared/lib/utils';\n\nexport type Meter = {\n  label: string;\n  /** Shown on the right, already formatted. */\n  value: string;\n  /** Bar length, 0–1. */\n  share: number;\n  tone?: Tone;\n};\n\n/** Labelled hatched bars, one per row: how a total splits up. */\nexport function MeterList({\n  items,\n  className,\n}: {\n  items: Meter[];\n  className?: string;\n}) {\n  return (\n    <ul className={cn('flex flex-col gap-6', className)}>\n      {items.map((m) => (\n        <li key={m.label} className=\"flex flex-col gap-3\">\n          <div className=\"flex items-baseline justify-between gap-3\">\n            <span className=\"text-muted-foreground\">{m.label}</span>\n            <span className=\"font-semibold tabular-nums\">{m.value}</span>\n          </div>\n          <div className=\"h-4 overflow-hidden rounded-full bg-muted\">\n            <div\n              className=\"h-full rounded-full\"\n              style={{\n                width: `${Math.max(2, Math.min(1, m.share) * 100)}%`,\n                background: hatch(m.tone ?? 'blue'),\n              }}\n            />\n          </div>\n        </li>\n      ))}\n    </ul>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "src/shared/ui/react/meter-list.tsx"
+    }
+  ],
+  "categories": [
+    "dashboard"
+  ],
+  "type": "registry:component"
+}

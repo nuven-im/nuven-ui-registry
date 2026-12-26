@@ -189,8 +189,12 @@
       "categories": [
         "primitives"
       ],
-      "dependencies": [],
+      "dependencies": [
+        "lucide-react@^0.545.0",
+        "react-day-picker@^10.0.2"
+      ],
       "registryDependencies": [
+        "https://ui.nuven.im/r/button.json",
         "https://ui.nuven.im/r/utils.json"
       ],
       "files": [
@@ -579,7 +583,9 @@
       "categories": [
         "primitives"
       ],
-      "dependencies": [],
+      "dependencies": [
+        "@radix-ui/react-popover"
+      ],
       "registryDependencies": [
         "https://ui.nuven.im/r/utils.json"
       ],
@@ -1299,6 +1305,26 @@
       ]
     },
     {
+      "name": "delta-pill",
+      "type": "registry:component",
+      "title": "Delta Pill",
+      "description": "Değişim etiketi: ▲ yeşil artış, ▼ kırmızı düşüş.",
+      "categories": [
+        "dashboard"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://ui.nuven.im/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/shared/ui/react/delta-pill.tsx",
+          "type": "registry:component",
+          "target": "src/shared/ui/react/delta-pill.tsx"
+        }
+      ]
+    },
+    {
       "name": "design-system",
       "type": "registry:component",
       "title": "Design System",
@@ -1380,6 +1406,27 @@
           "path": "src/shared/ui/react/docs-link.tsx",
           "type": "registry:component",
           "target": "src/shared/ui/react/docs-link.tsx"
+        }
+      ]
+    },
+    {
+      "name": "dot-columns",
+      "type": "registry:component",
+      "title": "Dot Columns",
+      "description": "Nokta matrisi: her öğe için nokta sütunu, zirve etiketli.",
+      "categories": [
+        "dashboard"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://ui.nuven.im/r/tones.json",
+        "https://ui.nuven.im/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/shared/ui/react/dot-columns.tsx",
+          "type": "registry:component",
+          "target": "src/shared/ui/react/dot-columns.tsx"
         }
       ]
     },
@@ -1489,6 +1536,27 @@
       ]
     },
     {
+      "name": "funnel-bars",
+      "type": "registry:component",
+      "title": "Funnel Bars",
+      "description": "Huni grafiği: taralı basamaklı sütunlar, üzerine gelinen adımın dönüşümü.",
+      "categories": [
+        "dashboard"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://ui.nuven.im/r/tones.json",
+        "https://ui.nuven.im/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/shared/ui/react/funnel-bars.tsx",
+          "type": "registry:component",
+          "target": "src/shared/ui/react/funnel-bars.tsx"
+        }
+      ]
+    },
+    {
       "name": "glass-header",
       "type": "registry:component",
       "title": "Glass Header",
@@ -1570,6 +1638,29 @@
           "path": "src/shared/ui/react/inbox-list.tsx",
           "type": "registry:component",
           "target": "src/shared/ui/react/inbox-list.tsx"
+        }
+      ]
+    },
+    {
+      "name": "insight-card",
+      "type": "registry:component",
+      "title": "Insight Card",
+      "description": "Renkli öngörü kartı: büyük rakam, açıklama, kendiliğinden dönen slaytlar.",
+      "categories": [
+        "dashboard"
+      ],
+      "dependencies": [
+        "lucide-react@^0.545.0"
+      ],
+      "registryDependencies": [
+        "https://ui.nuven.im/r/button.json",
+        "https://ui.nuven.im/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/shared/ui/react/insight-card.tsx",
+          "type": "registry:component",
+          "target": "src/shared/ui/react/insight-card.tsx"
         }
       ]
     },
@@ -1782,6 +1873,27 @@
           "path": "src/shared/ui/react/marquee.tsx",
           "type": "registry:component",
           "target": "src/shared/ui/react/marquee.tsx"
+        }
+      ]
+    },
+    {
+      "name": "meter-list",
+      "type": "registry:component",
+      "title": "Meter List",
+      "description": "Etiketli taralı çubuklar: bir toplamın nasıl bölündüğü.",
+      "categories": [
+        "dashboard"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://ui.nuven.im/r/tones.json",
+        "https://ui.nuven.im/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/shared/ui/react/meter-list.tsx",
+          "type": "registry:component",
+          "target": "src/shared/ui/react/meter-list.tsx"
         }
       ]
     },
@@ -2052,6 +2164,30 @@
       ]
     },
     {
+      "name": "product-switcher",
+      "type": "registry:component",
+      "title": "Product Switcher",
+      "description": "Logo ve aktif panelin adı; tıklayınca diğer panellere geçilir.",
+      "categories": [
+        "dashboard"
+      ],
+      "dependencies": [
+        "lucide-react@^0.545.0"
+      ],
+      "registryDependencies": [
+        "https://ui.nuven.im/r/dropdown-menu.json",
+        "https://ui.nuven.im/r/mark.json",
+        "https://ui.nuven.im/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/shared/ui/react/product-switcher.tsx",
+          "type": "registry:component",
+          "target": "src/shared/ui/react/product-switcher.tsx"
+        }
+      ]
+    },
+    {
       "name": "product-tile",
       "type": "registry:component",
       "title": "Product Tile",
@@ -2267,6 +2403,27 @@
       ]
     },
     {
+      "name": "step-line",
+      "type": "registry:component",
+      "title": "Step Line",
+      "description": "Basamaklı çizgi grafik: çizgili dolgu, en yüksek nokta etiketli.",
+      "categories": [
+        "dashboard"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://ui.nuven.im/r/tones.json",
+        "https://ui.nuven.im/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/shared/ui/react/step-line.tsx",
+          "type": "registry:component",
+          "target": "src/shared/ui/react/step-line.tsx"
+        }
+      ]
+    },
+    {
       "name": "surface",
       "type": "registry:component",
       "title": "Surface",
@@ -2418,6 +2575,56 @@
       ]
     },
     {
+      "name": "top-nav",
+      "type": "registry:component",
+      "title": "Top Nav",
+      "description": "Panonun üst menüsü: marka, hap şeklinde bağlantılar (gruplar açılır menü), sağda eylemler; telefonda yan menü.",
+      "categories": [
+        "dashboard"
+      ],
+      "dependencies": [
+        "lucide-react@^0.545.0"
+      ],
+      "registryDependencies": [
+        "https://ui.nuven.im/r/button.json",
+        "https://ui.nuven.im/r/dropdown-menu.json",
+        "https://ui.nuven.im/r/sheet.json",
+        "https://ui.nuven.im/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/shared/ui/react/top-nav.tsx",
+          "type": "registry:component",
+          "target": "src/shared/ui/react/top-nav.tsx"
+        }
+      ]
+    },
+    {
+      "name": "widget-card",
+      "type": "registry:component",
+      "title": "Widget Card",
+      "description": "Pano widget kartı: büyük yuvarlak kart, başlık ve “…” eylem menüsü.",
+      "categories": [
+        "dashboard"
+      ],
+      "dependencies": [
+        "lucide-react@^0.545.0"
+      ],
+      "registryDependencies": [
+        "https://ui.nuven.im/r/button.json",
+        "https://ui.nuven.im/r/card.json",
+        "https://ui.nuven.im/r/dropdown-menu.json",
+        "https://ui.nuven.im/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/shared/ui/react/widget-card.tsx",
+          "type": "registry:component",
+          "target": "src/shared/ui/react/widget-card.tsx"
+        }
+      ]
+    },
+    {
       "name": "wordmark",
       "type": "registry:component",
       "title": "Wordmark",
@@ -2485,6 +2692,23 @@
       "files": [
         {
           "path": "src/shared/lib/format.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "tones",
+      "type": "registry:lib",
+      "title": "Tones",
+      "description": "Grafik tonları ve taralı dolgu (saydamlık yok).",
+      "categories": [
+        "lib"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/shared/lib/tones.ts",
           "type": "registry:lib"
         }
       ]

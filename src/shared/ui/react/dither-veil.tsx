@@ -481,7 +481,8 @@ const DitherVeil = ({
     ).matches;
     // No WebGL (disabled, old device, blocked): leave the tile's plain blue instead of crashing the page.
     const probe = document.createElement('canvas');
-    if (!probe.getContext('webgl2') && !probe.getContext('webgl')) return undefined;
+    if (!probe.getContext('webgl2') && !probe.getContext('webgl'))
+      return undefined;
     const renderer = new Renderer({
       dpr: Math.min(window.devicePixelRatio || 1, 2),
       alpha: false,

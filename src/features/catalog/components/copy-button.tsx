@@ -6,7 +6,13 @@ import { useState } from 'react';
 import { Button } from '@/shared/ui/primitives/button';
 
 /** Copies `text`; shows a tick for a moment. */
-export function CopyButton({ text, label = 'Kopyala' }: { text: string; label?: string }) {
+export function CopyButton({
+  text,
+  label = 'Kopyala',
+}: {
+  text: string;
+  label?: string;
+}) {
   const [done, setDone] = useState(false);
   return (
     <Button

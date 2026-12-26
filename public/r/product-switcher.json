@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "product-switcher",
+  "title": "Product Switcher",
+  "description": "Logo ve aktif panelin adı; tıklayınca diğer panellere geçilir.",
+  "dependencies": [
+    "lucide-react@^0.545.0"
+  ],
+  "registryDependencies": [
+    "https://ui.nuven.im/r/dropdown-menu.json",
+    "https://ui.nuven.im/r/mark.json",
+    "https://ui.nuven.im/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "src/shared/ui/react/product-switcher.tsx",
+      "content": "'use client';\n\nimport { Check, ChevronsUpDown, type LucideIcon } from 'lucide-react';\nimport Link from 'next/link';\n\nimport { cn } from '@/shared/lib/utils';\nimport {\n  DropdownMenu,\n  DropdownMenuContent,\n  DropdownMenuItem,\n  DropdownMenuLabel,\n  DropdownMenuTrigger,\n} from '@/shared/ui/primitives/dropdown-menu';\nimport { Mark } from '@/shared/ui/react/mark';\n\nexport type Product = {\n  key: string;\n  title: string;\n  description?: string;\n  href: string;\n  icon?: LucideIcon;\n  badge?: number;\n};\n\n/** The logo with the current panel's name; a click lists the other panels to switch to. */\nexport function ProductSwitcher({\n  products,\n  current,\n  label = 'Paneller',\n}: {\n  products: Product[];\n  current: string;\n  label?: string;\n}) {\n  const cur = products.find((p) => p.key === current) ?? products[0];\n  return (\n    <DropdownMenu>\n      <DropdownMenuTrigger\n        aria-label=\"Panel seç\"\n        className=\"group flex cursor-pointer items-center gap-3 rounded-full py-1.5 ps-1.5 pe-3 outline-none hover:bg-card\"\n      >\n        <Mark className=\"size-10 shrink-0\" />\n        <span className=\"truncate text-2xl font-semibold tracking-tight\">\n          {cur.title}\n        </span>\n        <ChevronsUpDown\n          className=\"size-4 shrink-0 text-muted-foreground\"\n          aria-hidden\n        />\n      </DropdownMenuTrigger>\n      <DropdownMenuContent\n        align=\"start\"\n        sideOffset={8}\n        className=\"w-72 rounded-3xl p-2\"\n      >\n        <DropdownMenuLabel className=\"px-3 pt-1 pb-2 text-xs font-semibold tracking-wide text-muted-foreground uppercase\">\n          {label}\n        </DropdownMenuLabel>\n        {products.map((p) => (\n          <DropdownMenuItem\n            key={p.key}\n            asChild\n            className={cn(\n              'gap-3 rounded-2xl p-2 pe-3',\n              p.key === cur.key && 'bg-secondary',\n            )}\n          >\n            <Link href={p.href}>\n              <span className=\"flex size-10 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground\">\n                {p.icon ? (\n                  <p.icon className=\"size-5\" aria-hidden />\n                ) : (\n                  p.title.slice(0, 1)\n                )}\n              </span>\n              <span className=\"flex min-w-0 flex-1 flex-col\">\n                <span className=\"truncate font-semibold\">{p.title}</span>\n                {p.description && (\n                  <span className=\"truncate text-xs text-muted-foreground\">\n                    {p.description}\n                  </span>\n                )}\n              </span>\n              {p.badge ? (\n                <span className=\"rounded-full bg-destructive px-1.5 text-xs font-semibold text-destructive-foreground tabular-nums\">\n                  {p.badge}\n                </span>\n              ) : null}\n              {p.key === cur.key && (\n                <Check className=\"text-primary\" aria-hidden />\n              )}\n            </Link>\n          </DropdownMenuItem>\n        ))}\n      </DropdownMenuContent>\n    </DropdownMenu>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "src/shared/ui/react/product-switcher.tsx"
+    }
+  ],
+  "categories": [
+    "dashboard"
+  ],
+  "type": "registry:component"
+}

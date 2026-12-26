@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "dot-columns",
+  "title": "Dot Columns",
+  "description": "Nokta matrisi: her öğe için nokta sütunu, zirve etiketli.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ui.nuven.im/r/tones.json",
+    "https://ui.nuven.im/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "src/shared/ui/react/dot-columns.tsx",
+      "content": "import { TONES, type Tone } from '@/shared/lib/tones';\nimport { cn } from '@/shared/lib/utils';\n\n/**\n * A dot matrix: one column of dots per item (two dots wide), taller for bigger values; the\n * peak column is the deepest tone and carries a small pill naming it.\n */\nexport function DotColumns({\n  items,\n  tone = 'green',\n  peakLabel = 'Zirve',\n  rows = 5,\n  className,\n}: {\n  items: { label: string; value: number }[];\n  tone?: Tone;\n  /** Word before the peak's label in its pill. */\n  peakLabel?: string;\n  rows?: number;\n  className?: string;\n}) {\n  const max = Math.max(1, ...items.map((i) => i.value));\n  const peak = items.findIndex((i) => i.value === max && max > 0);\n  const t = TONES[tone];\n  return (\n    <div className={cn('flex flex-col items-center gap-3', className)}>\n      <span className=\"rounded-full bg-card px-3 py-1 text-sm text-muted-foreground shadow-sm ring-1 ring-border\">\n        {peakLabel}:{' '}\n        <b className=\"font-semibold text-foreground\">\n          {peak >= 0 ? items[peak].label : '—'}\n        </b>\n      </span>\n      <div\n        className=\"flex items-end gap-2\"\n        role=\"img\"\n        aria-label={items.map((i) => `${i.label} ${i.value}`).join(', ')}\n      >\n        {items.map((item, i) => {\n          const h = Math.max(1, Math.round((item.value / max) * rows));\n          const color =\n            i === peak ? t.deep : Math.abs(i - peak) === 1 ? t.solid : t.light;\n          return (\n            <div\n              key={item.label}\n              className=\"grid grid-cols-2 gap-1\"\n              title={`${item.label}: ${item.value}`}\n            >\n              {Array.from({ length: h * 2 }, (_, k) => (\n                <span\n                  key={k}\n                  className=\"size-3 rounded-full\"\n                  style={{ background: color }}\n                />\n              ))}\n            </div>\n          );\n        })}\n      </div>\n    </div>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "src/shared/ui/react/dot-columns.tsx"
+    }
+  ],
+  "categories": [
+    "dashboard"
+  ],
+  "type": "registry:component"
+}

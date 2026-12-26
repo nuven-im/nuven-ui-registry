@@ -30,9 +30,7 @@ const CommandDialog = ({ children, ...props }: DialogProps) => {
         showCloseButton={false}
         className="gap-0 overflow-hidden border-0 p-0 max-sm:pt-6 sm:top-[15%] sm:max-w-xl sm:translate-y-0"
       >
-        <Command>
-          {children}
-        </Command>
+        <Command>{children}</Command>
       </DialogContent>
     </Dialog>
   );
@@ -68,7 +66,10 @@ const CommandList = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <CommandPrimitive.List
     ref={ref}
-    className={cn('max-h-[min(60dvh,520px)] overflow-x-hidden overflow-y-auto p-2', className)}
+    className={cn(
+      'max-h-[min(60dvh,520px)] overflow-x-hidden overflow-y-auto p-2',
+      className,
+    )}
     {...props}
   />
 ));

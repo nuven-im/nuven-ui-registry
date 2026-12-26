@@ -156,13 +156,17 @@ import { CommandPalette } from '@/shared/ui/react/command-palette';
 import { CountryFlag } from '@/shared/ui/react/country-flag';
 import { ErrorState, LoadingRows } from '@/shared/ui/react/data-state';
 import { DatePicker } from '@/shared/ui/react/date-picker';
+import { DeltaPill } from '@/shared/ui/react/delta-pill';
 import { DetailPage } from '@/shared/ui/react/detail-page';
 import { DocsLink } from '@/shared/ui/react/docs-link';
+import { DotColumns } from '@/shared/ui/react/dot-columns';
 import { Field } from '@/shared/ui/react/field';
 import { FormNotice } from '@/shared/ui/react/form-notice';
+import { FunnelBars } from '@/shared/ui/react/funnel-bars';
 import { Heading } from '@/shared/ui/react/heading';
 import { IconTile } from '@/shared/ui/react/icon-tile';
 import { InboxList } from '@/shared/ui/react/inbox-list';
+import { InsightCard } from '@/shared/ui/react/insight-card';
 import {
   KanbanBoard,
   KanbanColumn,
@@ -174,17 +178,22 @@ import { Lead } from '@/shared/ui/react/lead';
 import { LetterMark } from '@/shared/ui/react/letter-mark';
 import { ListPage } from '@/shared/ui/react/list-page';
 import { Mark } from '@/shared/ui/react/mark';
+import { MeterList } from '@/shared/ui/react/meter-list';
 import { CalendarChip, MonthCalendar } from '@/shared/ui/react/month-calendar';
 import { NumberField } from '@/shared/ui/react/number-field';
 import { PageHeader } from '@/shared/ui/react/page-header';
 import { AvatarStack, PersonAvatar } from '@/shared/ui/react/person-avatar';
 import { PhotoPicker } from '@/shared/ui/react/photo-picker';
+import { ProductSwitcher } from '@/shared/ui/react/product-switcher';
 import { ProgressBar } from '@/shared/ui/react/progress-bar';
 import { RichTextEditor } from '@/shared/ui/react/rich-text-editor';
 import { SectionHeader } from '@/shared/ui/react/section-header';
 import { StatTile } from '@/shared/ui/react/stat-tile';
 import { defineStatuses, StatusPill } from '@/shared/ui/react/status-pill';
 import { LoadingScreen, StatusScreen } from '@/shared/ui/react/status-screen';
+import { StepLine } from '@/shared/ui/react/step-line';
+import { TopNav } from '@/shared/ui/react/top-nav';
+import { WidgetCard } from '@/shared/ui/react/widget-card';
 
 import { BreakdownBars } from '@/shared/ui/react/breakdown-bars';
 import { EmptyState } from '@/shared/ui/react/empty-state';
@@ -279,6 +288,16 @@ const TICKET = defineStatuses({
   closed: { label: 'Kapandı', tone: 'neutral' },
 });
 
+const WEEK_DEMO = [
+  { label: 'Pzt', value: 4 },
+  { label: 'Sal', value: 6 },
+  { label: 'Çar', value: 11 },
+  { label: 'Per', value: 7 },
+  { label: 'Cum', value: 5 },
+  { label: 'Cmt', value: 2 },
+  { label: 'Paz', value: 3 },
+];
+
 export const DEMOS: Record<string, () => ReactNode> = {
   'status-pill': () => (
     <div className="flex flex-wrap gap-2">
@@ -354,6 +373,87 @@ export const DEMOS: Record<string, () => ReactNode> = {
           { href: '#', label: 'Ödemeler', active: false },
         ]}
       />
+    </div>
+  ),
+  'top-nav': () => (
+    <TopNav
+      brand={<span className="text-xl font-semibold">nuven</span>}
+      items={[
+        { href: '/', label: 'Genel bakış' },
+        {
+          label: 'Analitik',
+          items: [
+            { href: '/a', label: 'Site' },
+            { href: '/b', label: 'Docs' },
+          ],
+        },
+        { href: '/posta', label: 'Posta', badge: 3 },
+      ]}
+    />
+  ),
+  'product-switcher': () => (
+    <ProductSwitcher
+      current="main"
+      products={[
+        { key: 'main', title: 'Yönetim', href: '#' },
+        { key: 'chat', title: 'Gizli sohbet', href: '#' },
+      ]}
+    />
+  ),
+  'widget-card': () => (
+    <WidgetCard title="Gelir" actions={[{ label: 'Ayrıntılar', href: '#' }]}>
+      <p className="text-5xl font-semibold">$41.540</p>
+    </WidgetCard>
+  ),
+  'funnel-bars': () => (
+    <FunnelBars
+      steps={[
+        { label: 'Ziyaret', value: 65200 },
+        { label: 'İndir sayfası', value: 54800 },
+        { label: 'İlk açılış', value: 48600 },
+        { label: 'Hesap', value: 38300 },
+        { label: 'Ödeme', value: 32900 },
+      ]}
+      active={2}
+    />
+  ),
+  'meter-list': () => (
+    <MeterList
+      items={[
+        { label: 'Online', value: '$26.800', share: 0.7, tone: 'green' },
+        { label: 'Abonelik', value: '$10.400', share: 0.5, tone: 'blue' },
+        { label: 'Mağaza', value: '$4.340', share: 0.35, tone: 'pink' },
+      ]}
+    />
+  ),
+  'dot-columns': () => <DotColumns items={WEEK_DEMO} />,
+  'step-line': () => (
+    <StepLine
+      points={[20, 18, 24, 30, 28, 33, 42, 36, 38, 25, 27, 26]}
+      labels={['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz']}
+      format={(v) => `%${v}`}
+    />
+  ),
+  'insight-card': () => (
+    <InsightCard
+      items={[
+        {
+          value: '%75',
+          title: 'Onay oranı geçen haftaya göre %4 arttı.',
+          body: 'Başarısız işlemler 950 azaldı.',
+        },
+        {
+          value: '+120',
+          title: 'Bu hafta 120 yeni şirket.',
+          body: 'Geçen haftanın iki katı.',
+        },
+      ]}
+    />
+  ),
+  'delta-pill': () => (
+    <div className="flex gap-2">
+      <DeltaPill value={15} />
+      <DeltaPill value={-4} />
     </div>
   ),
   'photo-picker': () => <PhotoPicker name="Mehmet" onSave={() => undefined} />,

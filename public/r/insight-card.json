@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "insight-card",
+  "title": "Insight Card",
+  "description": "Renkli öngörü kartı: büyük rakam, açıklama, kendiliğinden dönen slaytlar.",
+  "dependencies": [
+    "lucide-react@^0.545.0"
+  ],
+  "registryDependencies": [
+    "https://ui.nuven.im/r/button.json",
+    "https://ui.nuven.im/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "src/shared/ui/react/insight-card.tsx",
+      "content": "'use client';\n\nimport { Lightbulb } from 'lucide-react';\nimport { useEffect, useState } from 'react';\n\nimport { cn } from '@/shared/lib/utils';\nimport { Button } from '@/shared/ui/primitives/button';\n\nexport type Insight = { value: string; title: string; body?: string };\n\n/**\n * A bright card of findings that turn over by themselves (and by the bars at the bottom):\n * one big figure, a line about it and a short explanation.\n */\nexport function InsightCard({\n  items,\n  label = 'Öngörüler',\n  interval = 7000,\n  className,\n}: {\n  items: Insight[];\n  label?: string;\n  interval?: number;\n  className?: string;\n}) {\n  const [i, setI] = useState(0);\n  useEffect(() => {\n    if (items.length < 2) return;\n    const id = setInterval(() => setI((n) => (n + 1) % items.length), interval);\n    return () => clearInterval(id);\n  }, [items.length, interval]);\n  const it = items[i % Math.max(1, items.length)];\n  return (\n    <div\n      className={cn(\n        'relative flex min-h-[22rem] flex-col justify-between gap-6 overflow-hidden rounded-[2rem] p-6 text-white shadow-sm',\n        className,\n      )}\n      style={{\n        background:\n          'linear-gradient(160deg, hsl(22 92% 62%) 0%, hsl(14 80% 70%) 22%, hsl(214 60% 52%) 58%, hsl(226 71% 24%) 100%)',\n      }}\n    >\n      <span\n        aria-hidden\n        className=\"absolute -end-24 -top-32 size-60 rotate-[30deg] rounded-[3.5rem] border-[1.25rem] border-[hsl(30_100%_90%)]\"\n      />\n      <span className=\"relative inline-flex w-fit items-center gap-1.5 rounded-full bg-[hsl(24_90%_72%)] px-3 py-1.5 text-sm font-medium text-white\">\n        <Lightbulb className=\"size-4\" aria-hidden /> {label}\n      </span>\n      {it && (\n        <div className=\"relative flex flex-col gap-3\" aria-live=\"polite\">\n          <p className=\"text-6xl font-light tracking-tight tabular-nums sm:text-7xl\">\n            {it.value}\n          </p>\n          <p className=\"text-xl leading-snug font-semibold\">{it.title}</p>\n          {it.body && (\n            <p className=\"text-sm leading-relaxed text-white\">{it.body}</p>\n          )}\n        </div>\n      )}\n      {items.length > 1 && (\n        <div className=\"relative flex gap-1.5\">\n          {items.map((x, k) => (\n            <Button\n              key={x.title}\n              type=\"button\"\n              variant=\"ghost\"\n              aria-label={`${k + 1}. öngörü`}\n              onClick={() => setI(k)}\n              className={cn(\n                'h-1 flex-1 rounded-full p-0 hover:bg-white',\n                k === i ? 'bg-white' : 'bg-[hsl(214_40%_70%)]',\n              )}\n            />\n          ))}\n        </div>\n      )}\n    </div>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "src/shared/ui/react/insight-card.tsx"
+    }
+  ],
+  "categories": [
+    "dashboard"
+  ],
+  "type": "registry:component"
+}

@@ -14,4 +14,3 @@ export function Demo({ name }: { name: string }) {
     </div>
   );
 }
-
