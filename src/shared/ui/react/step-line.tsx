@@ -43,7 +43,7 @@ export function StepLine({
             {format(max)}
           </span>
         )}
-        <div className="relative size-full">
+        <div className="absolute inset-x-0 top-10 bottom-0">
           <svg
             viewBox={`0 0 ${W} ${H}`}
             preserveAspectRatio="none"
