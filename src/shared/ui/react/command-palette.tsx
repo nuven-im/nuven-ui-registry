@@ -136,49 +136,51 @@ export function CommandPalette({
         variant="soft"
         shape="rounded"
         onClick={() => setOpen(true)}
-        className="h-11 justify-start gap-2.5 rounded-full bg-card px-4 text-muted-foreground shadow-sm ring-1 ring-border hover:bg-card hover:text-foreground max-sm:w-11 max-sm:px-0 sm:w-64 xl:w-80"
+        className="h-11 w-11 shrink-0 justify-center gap-2.5 rounded-full bg-card px-0 text-muted-foreground shadow-sm ring-1 ring-border hover:bg-card hover:text-foreground 2xl:w-72 2xl:justify-start 2xl:px-4"
       >
         <Search className="size-4 shrink-0" aria-hidden />
-        <span className="flex-1 text-start max-sm:sr-only">
+        <span className="flex-1 truncate text-start max-2xl:sr-only">
           {placeholder}
         </span>
-        <kbd className="rounded-md bg-muted px-1.5 py-0.5 font-sans text-xs text-muted-foreground max-sm:hidden">
+        <kbd className="rounded-md bg-muted px-1.5 py-0.5 font-sans text-xs text-muted-foreground max-2xl:hidden">
           ⌘K
         </kbd>
       </Button>
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent className="gap-0 overflow-hidden p-0 sm:max-w-xl [&>button]:hidden">
+        <DialogContent className="gap-0 overflow-hidden rounded-[2rem] border-0 p-0 shadow-2xl sm:top-[12%] sm:max-w-2xl sm:translate-y-0 [&>button]:hidden">
           <DialogTitle className="sr-only">Ara</DialogTitle>
           <DialogDescription className="sr-only">
             {description}
           </DialogDescription>
-          <div className="flex items-center gap-3 border-b border-border px-4">
-            <Search
-              className="size-5 shrink-0 text-muted-foreground"
-              aria-hidden
-            />
-            <Input
-              autoFocus
-              value={query}
-              onChange={(e) => {
-                setQuery(e.target.value);
-                setActive(0);
-              }}
-              onKeyDown={onKeyDown}
-              placeholder={placeholder}
-              aria-label="Ara"
-              className="h-14 rounded-none border-0 bg-transparent px-0 text-base focus:border-transparent focus:ring-0 md:text-base"
-            />
-            {pending && (
-              <span className="shrink-0 text-xs text-muted-foreground">
-                Aranıyor…
-              </span>
-            )}
+          <div className="p-3 pb-0">
+            <div className="flex items-center gap-3 rounded-full bg-muted px-5 focus-within:ring-2 focus-within:ring-primary">
+              <Search
+                className="size-5 shrink-0 text-muted-foreground"
+                aria-hidden
+              />
+              <Input
+                autoFocus
+                value={query}
+                onChange={(e) => {
+                  setQuery(e.target.value);
+                  setActive(0);
+                }}
+                onKeyDown={onKeyDown}
+                placeholder={placeholder}
+                aria-label="Ara"
+                className="h-14 rounded-none border-0 bg-transparent px-0 text-base focus:border-transparent focus:ring-0 md:text-base"
+              />
+              {pending && (
+                <span className="shrink-0 text-xs text-muted-foreground">
+                  Aranıyor…
+                </span>
+              )}
+            </div>
           </div>
           <div
             ref={listRef}
             role="listbox"
-            className="max-h-[60vh] overflow-y-auto p-2"
+            className="max-h-[min(60vh,32rem)] overflow-y-auto p-3"
           >
             {rows.length === 0 ? (
               <p className="px-3 py-10 text-center text-sm text-muted-foreground">
@@ -188,7 +190,7 @@ export function CommandPalette({
               rows.map((row, i) => (
                 <div key={row.key}>
                   {row.group !== rows[i - 1]?.group && (
-                    <p className="px-3 pt-3 pb-1 text-xs font-medium text-muted-foreground">
+                    <p className="px-3 pt-4 pb-2 text-xs font-semibold tracking-wide text-muted-foreground uppercase">
                       {row.group}
                     </p>
                   )}
@@ -201,22 +203,31 @@ export function CommandPalette({
                     onMouseMove={() => setActive(i)}
                     onClick={() => go(row)}
                     className={cn(
-                      'h-auto w-full justify-start gap-3 rounded-xl px-3 py-2.5 text-left text-sm text-foreground hover:bg-transparent hover:text-foreground active:scale-100',
+                      'h-auto w-full justify-start gap-3.5 rounded-2xl px-2.5 py-2 text-left text-[15px] text-foreground hover:bg-transparent hover:text-foreground active:scale-100',
                       i === active &&
                         'bg-primary text-primary-foreground hover:bg-primary hover:text-primary-foreground',
                     )}
                   >
-                    <row.icon className="size-4 shrink-0" aria-hidden />
+                    <span
+                      className={cn(
+                        'flex size-10 shrink-0 items-center justify-center rounded-xl',
+                        i === active
+                          ? 'bg-primary-foreground text-primary'
+                          : 'bg-secondary text-foreground',
+                      )}
+                    >
+                      <row.icon className="size-[18px]" aria-hidden />
+                    </span>
                     <span className="min-w-0 flex-1 truncate font-medium">
                       {row.label}
                     </span>
                     {row.hint && (
                       <span
                         className={cn(
-                          'truncate text-xs',
+                          'truncate rounded-full px-2.5 py-1 text-xs',
                           i === active
-                            ? 'text-primary-foreground'
-                            : 'text-muted-foreground',
+                            ? 'bg-primary-foreground text-primary'
+                            : 'bg-muted text-muted-foreground',
                         )}
                       >
                         {row.hint}
@@ -235,10 +246,19 @@ export function CommandPalette({
               ))
             )}
           </div>
-          <div className="flex gap-4 border-t border-border px-4 py-2.5 text-xs text-muted-foreground">
-            <span>↑↓ seç</span>
-            <span>↵ aç</span>
-            <span>esc kapat</span>
+          <div className="flex gap-5 bg-muted px-6 py-3.5 text-xs text-muted-foreground">
+            {[
+              ['↑↓', 'seç'],
+              ['↵', 'aç'],
+              ['esc', 'kapat'],
+            ].map(([k, l]) => (
+              <span key={l} className="flex items-center gap-1.5">
+                <kbd className="rounded-md bg-card px-1.5 py-0.5 font-sans font-medium text-foreground shadow-sm">
+                  {k}
+                </kbd>
+                {l}
+              </span>
+            ))}
           </div>
         </DialogContent>
       </Dialog>

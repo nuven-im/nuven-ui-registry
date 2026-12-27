@@ -72,7 +72,7 @@ const TILE_TONES: Tone[] = ['blue', 'green', 'pink', 'orange'];
 
 const pill = (on: boolean) =>
   cn(
-    'h-11 rounded-full px-4 text-[15px] font-medium',
+    'h-11 shrink-0 whitespace-nowrap rounded-full px-4 text-[15px] font-medium',
     on
       ? 'bg-foreground text-background shadow-md hover:bg-foreground hover:text-background'
       : 'text-foreground hover:bg-card hover:text-foreground',
@@ -105,7 +105,7 @@ export function TopNav({
         containerClassName="flex h-20 items-center gap-4"
       >
         <div className="flex min-w-0 shrink-0 items-center">{brand}</div>
-        <div className="hidden flex-1 justify-center lg:flex">
+        <div className="hidden flex-1 justify-center xl:flex">
           <NavigationMenu aria-label="Ana menü">
             <NavigationMenuList className="gap-1">
               {items.map((item) =>
@@ -247,14 +247,14 @@ export function TopNav({
             </NavigationMenuList>
           </NavigationMenu>
         </div>
-        <div className="ms-auto flex shrink-0 items-center gap-2 lg:ms-0">
+        <div className="ms-auto flex shrink-0 items-center gap-2 xl:ms-0">
           {actions}
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger asChild>
               <Button
                 variant="outline"
                 size="icon"
-                className="size-11 rounded-full lg:hidden"
+                className="size-11 rounded-full xl:hidden"
                 aria-label="Menüyü aç"
               >
                 <Menu aria-hidden />
