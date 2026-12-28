@@ -81,7 +81,7 @@ export function MetricTabsCard({
   const current = metrics.find((m) => m.key === selected) ?? metrics[0];
 
   return (
-    <Card className="gap-0 overflow-hidden py-0">
+    <Card className="gap-0 overflow-hidden rounded-[2rem] py-0 shadow-sm">
       <Tabs value={current?.key} onValueChange={setSelected} className="gap-0">
         <TabsList
           aria-label="Metrik"
@@ -109,7 +109,7 @@ export function MetricTabsCard({
                 {m.label}
               </span>
               <span className="flex flex-wrap items-baseline gap-2.5">
-                <span className="font-sans text-3xl leading-none font-bold text-foreground tabular-nums">
+                <span className="font-sans text-4xl leading-none font-medium tracking-tight text-foreground tabular-nums">
                   {m.value}
                 </span>
                 <Delta metric={m} />

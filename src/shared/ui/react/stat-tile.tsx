@@ -17,19 +17,21 @@ export function StatTile({
   className?: string;
 }) {
   return (
-    <Card className={cn('min-w-0 gap-1 rounded-2xl p-4 sm:p-6', className)}>
-      <span className="text-sm text-muted-foreground">{label}</span>
+    <Card
+      className={cn('min-w-0 gap-2 rounded-[2rem] p-6 shadow-sm', className)}
+    >
+      <span className="text-lg font-semibold tracking-tight">{label}</span>
       <span
         className={cn(
-          'font-sans font-semibold tracking-tight text-foreground tabular-nums',
+          'font-sans font-medium tracking-tight text-foreground tabular-nums',
           emphasis
-            ? 'text-3xl leading-tight sm:text-4xl'
-            : 'text-2xl leading-tight sm:text-3xl',
+            ? 'text-4xl leading-tight sm:text-5xl'
+            : 'text-4xl leading-tight',
         )}
       >
         {value}
       </span>
-      {hint && <span className="text-xs text-muted-foreground">{hint}</span>}
+      {hint && <span className="text-sm text-muted-foreground">{hint}</span>}
     </Card>
   );
 }

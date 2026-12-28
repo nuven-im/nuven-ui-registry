@@ -44,7 +44,7 @@ export function TopListCard({
   const visible = expanded ? rows : rows.slice(0, LIMIT);
 
   return (
-    <Card className="gap-0 py-0">
+    <Card className="gap-0 overflow-hidden rounded-[2rem] py-0 shadow-sm">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border px-5 py-3.5">
         {tabs.length > 1 ? (
           <>
@@ -66,7 +66,9 @@ export function TopListCard({
             </Tabs>
           </>
         ) : (
-          <h2 className="font-sans text-base font-semibold">{title}</h2>
+          <h2 className="font-sans text-xl font-semibold tracking-tight">
+            {title}
+          </h2>
         )}
         <span className="text-xs text-muted-foreground">{unit}</span>
       </div>
@@ -80,7 +82,7 @@ export function TopListCard({
           {visible.map((r) => (
             <li
               key={r.label}
-              className="relative flex items-center justify-between gap-3 overflow-hidden rounded-lg px-3 py-2 text-sm"
+              className="relative flex items-center justify-between gap-3 overflow-hidden rounded-2xl px-3 py-2.5 text-sm"
             >
               <span
                 aria-hidden

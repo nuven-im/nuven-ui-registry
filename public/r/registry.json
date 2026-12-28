@@ -1236,13 +1236,11 @@
       "categories": [
         "charts"
       ],
-      "dependencies": [
-        "recharts@^2.15.4"
-      ],
+      "dependencies": [],
       "registryDependencies": [
         "https://ui.nuven.im/r/card.json",
-        "https://ui.nuven.im/r/chart.json",
         "https://ui.nuven.im/r/format.json",
+        "https://ui.nuven.im/r/tones.json",
         "https://ui.nuven.im/r/utils.json"
       ],
       "files": [
