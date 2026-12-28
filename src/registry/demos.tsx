@@ -857,7 +857,7 @@ export const DEMOS: Record<string, () => ReactNode> = {
   field: () => (
     <OnCard>
       <Field label="Şirket adı" hint="Faturada görünür.">
-        <Input defaultValue="Kahve Dükkanı" />
+        <Input placeholder="Mağaza adı" defaultValue="Kahve Dükkanı" />
       </Field>
     </OnCard>
   ),
@@ -1090,6 +1090,7 @@ export const DEMOS: Record<string, () => ReactNode> = {
   'text-field': () => (
     <OnCard>
       <TextField
+        placeholder="Örn. Ayşe"
         label="Görünen ad"
         hint="Ziyaretçiler bu adı görür."
         defaultValue="Ayşe"
