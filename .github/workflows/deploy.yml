@@ -1,5 +1,5 @@
 # Ships every push to main: builds the arm64 image, pushes nuven/ui-registry:<short sha> to ECR,
-# writes the tag to SSM /nuven/prod/image/ui-registry and rolls out Nuven-prod-Compute (nuven-aws-cdk).
+# writes the tag to SSM /nuven/prod/image/ui-registry; the nuven-rollout Lambda then updates Nuven-prod-Compute.
 # AWS access is keyless (GitHub OIDC -> role nuven-github-ship).
 name: Deploy
 
@@ -19,7 +19,6 @@ permissions:
 env:
   AWS_REGION: eu-central-1
   ECR_REPO: ui-registry
-  STACK: Nuven-prod-Compute
 
 jobs:
   deploy:
@@ -51,24 +50,9 @@ jobs:
               -t "$IMAGE" --push .
           fi
 
-      - name: Roll out
+      - name: Release
+        # Writing the tag is all this repo may do. The nuven-rollout Lambda (nuven-aws-cdk, Cicd stack)
+        # sees the change and updates Nuven-prod-Compute; GitHub has no rights on the stack.
         run: |
           aws ssm put-parameter --name "/nuven/prod/image/$ECR_REPO" --type String --value "$TAG" --overwrite >/dev/null
-          ROLE=arn:aws:iam::932432120848:role/cdk-hnb659fds-cfn-exec-role-932432120848-eu-central-1
-          for i in $(seq 1 90); do
-            STATUS=$(aws cloudformation describe-stacks --stack-name "$STACK" --query 'Stacks[0].StackStatus' --output text)
-            case "$STATUS" in *_IN_PROGRESS) echo "$STACK is $STATUS, waiting"; sleep 20; continue;; esac
-            PARAMS=$(aws cloudformation describe-stacks --stack-name "$STACK" --query 'Stacks[0].Parameters[].ParameterKey' --output text \
-              | tr '\t' '\n' | sed 's/.*/ParameterKey=&,UsePreviousValue=true/')
-            if OUT=$(aws cloudformation update-stack --stack-name "$STACK" --use-previous-template --role-arn "$ROLE" \
-                --capabilities CAPABILITY_IAM CAPABILITY_NAMED_IAM CAPABILITY_AUTO_EXPAND --parameters $PARAMS 2>&1); then
-              echo "rolling out $ECR_REPO:$TAG"
-              aws cloudformation wait stack-update-complete --stack-name "$STACK"
-              echo "live: $ECR_REPO:$TAG"
-              exit 0
-            fi
-            if echo "$OUT" | grep -q "No updates are to be performed"; then echo "already live: $ECR_REPO:$TAG"; exit 0; fi
-            if echo "$OUT" | grep -q "_IN_PROGRESS state"; then sleep 20; continue; fi
-            echo "$OUT"; exit 1
-          done
-          echo "timed out waiting for $STACK"; exit 1
+          echo "released $ECR_REPO:$TAG (rollout runs in AWS)"
